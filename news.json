@@ -1,5 +1,109 @@
 [
  {
+  "date": "12/27 05:04",
+  "ch": "hololive FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「FLOW GLOW Station 2.0」",
+  "id": "3KAQNVt6YIk",
+  "type": "live"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "hololive FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/27 18:00 開始：「風のアンセム(feat. suis from ヨルシカ) / 虎金妃笑虎 × 輪堂千速(cover)【Eve /歌ってみた】」",
+  "id": "forjBPOk6LI",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/28 17:30 開始：「【ホロじゃん】今年最後のガチャだあああああ【水宮枢／ホロライブ】」",
+  "id": "NEBApr1VhYU",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/27 21:30 開始：「【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】」",
+  "id": "4YU9h5Oz7oY",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 06/30 22:30 開始：「【freechat】💬💙／フリーチャット【水宮枢／ホロライブDEV_IS】」",
+  "id": "TWM-l7T1ih8",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/28 16:00 開始：「【Vlog】世界最高峰のバイクレース『MotoGP』見てきた～～！！！」",
+  "id": "EvZOJQCFQLY",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/30 23:00 開始：「🎧フリーチャット🔧schedule＆free chat」",
+  "id": "Pd9VYQtr2c4",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/31 22:45 開始：「free chat【 #綺々羅々ヴィヴィ #hololiveDEV_IS #FLOWGLOW】」",
+  "id": "wnjd9XuuXg0",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "UNIT B (Pre-Debut) - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/27 18:00 開始：「【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】」",
+  "id": "zIVM52jwdhc",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "UNIT B (Pre-Debut) - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/28 14:00 開始：「【 スーパーマリオブラザーズ3 】音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】」",
+  "id": "RRzunGKx9a0",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/27 17:00 開始：「【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり」",
+  "id": "oD_2qS_vmHg",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/27 13:30 開始：「【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間」",
+  "id": "5ZWKQl7Wh9E",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/27 05:04",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/27 21:00 開始：「【メン限定ASMR】今年もあと少しで終わっちゃうね！ゆっくりお話しよ🥰　#墨汐さやな ＃さやな時間」",
+  "id": "3-FPCt07sME",
+  "type": "upcoming"
+ },
+ {
   "date": "12/27 01:05",
   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
   "title": "預約新直播",
@@ -293,110 +397,6 @@
   "title": "直播結束，存檔上架",
   "text": "「『ホロ新春ゲーム祭2027』のための練習＆練習＆練習！！！！  | 利用規約に同意したい【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 1:49:52",
   "id": "ad1knoqtz4U",
-  "type": "ended"
- },
- {
-  "date": "12/23 01:50",
-  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/23 21:30 開始：「【４０万人耐久】初の凸待ち！？　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」",
-  "id": "f1RWt-_ZPrY",
-  "type": "upcoming"
- },
- {
-  "date": "12/23 01:50",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/23 11:00 開始：「【EN】I’M BACK WITH MORE FEARS TO FATHOM!!! | Fears to Fathom® - Scratch Creek【Hyakuto Kyoko/Hololive】」",
-  "id": "PmakPVK0Big",
-  "type": "upcoming"
- },
- {
-  "date": "12/23 01:50",
-  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/24 16:00 開始：「【#ホロクリスマス歌枠リレー】そぴサンタから歌のプレゼントですっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "uvDbq6opDdA",
-  "type": "upcoming"
- },
- {
-  "date": "12/23 01:50",
-  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/23 19:00 開始：「【らでピク】まったりピクロスチャレンジ！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "rfrwYabF6_w",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 19:48",
-  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/22 21:00 開始：「【#VALORANT年末くじ 】　今年最後の運試し！！　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊 #つづり配達中」",
-  "id": "P7dL18RAMH4",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 19:48",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/23 18:00 開始：「【JSP2】ジャンプスケアが多すぎるJSP2の特別手当なのじゃ！【ホロライブ/アソビ★まわり隊！/熱千めら】」",
-  "id": "9imkQEoF1LI",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 12:51",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【EN】Can I get a whole bunch of pizza!?  | Pizza Tower【Hyakuto Kyoko/Hololive】」已結束，存檔長度 2:42:26",
-  "id": "B66XidVkKnU",
-  "type": "ended"
- },
- {
-  "date": "12/22 11:58",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/23 06:00 開始：「【のじゃEnglish】通勤通学のお供に！English studyのじゃ！【ホロライブ/熱千めら】」",
-  "id": "AgJEPWlaSA4",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 10:56",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【EN】Can I get a whole bunch of pizza!?  | Pizza Tower【Hyakuto Kyoko/Hololive】」",
-  "id": "B66XidVkKnU",
-  "type": "live"
- },
- {
-  "date": "12/22 03:35",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/22 21:00 開始：「『ホロ新春ゲーム祭2027』のための練習＆練習＆練習！！！！  | 利用規約に同意したい【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "ad1knoqtz4U",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 03:35",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/22 10:00 開始：「【EN】Can I get a whole bunch of pizza!?  | Pizza Tower【Hyakuto Kyoko/Hololive】」",
-  "id": "B66XidVkKnU",
-  "type": "upcoming"
- },
- {
-  "date": "12/22 01:15",
-  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【Minecraft】初心者によるホロ鯖マイクラ【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 4:19:53",
-  "id": "xA6_jaRvMEU",
-  "type": "ended"
- },
- {
-  "date": "12/21 15:47",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【EN】I AM BACK HERE ALREADY!!!  | Warframe【Hyakuto Kyoko/Hololive】」已結束，存檔長度 4:05:02",
-  "id": "Uhch7ywCt1E",
   "type": "ended"
  }
 ]

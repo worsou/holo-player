@@ -1,19 +1,143 @@
 {
- "live": [],
+ "live": [
+  {
+   "id": "3KAQNVt6YIk",
+   "ch": "hololive FLOW GLOW",
+   "title": "FLOW GLOW Station 2.0",
+   "status": "live",
+   "start": "2026-11-09T14:04:49Z",
+   "topic": "Music_Station",
+   "collab": true,
+   "partners": [
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+    "Su Ch. 水宮枢 - FLOW GLOW",
+    "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+    "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+    "Riona Ch. 響咲リオナ - FLOW GLOW"
+   ],
+   "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
+  }
+ ],
  "upcoming": [
+  {
+   "id": "5ZWKQl7Wh9E",
+   "ch": "ACHRORA - mekPark",
+   "title": "【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間",
+   "status": "upcoming",
+   "start": "2026-12-27T05:30:00Z",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "oD_2qS_vmHg",
+   "ch": "ACHRORA - mekPark",
+   "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
+   "status": "upcoming",
+   "start": "2026-12-27T09:00:00Z",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "forjBPOk6LI",
+   "ch": "hololive FLOW GLOW",
+   "title": "風のアンセム(feat. suis from ヨルシカ) / 虎金妃笑虎 × 輪堂千速(cover)【Eve /歌ってみた】",
+   "status": "upcoming",
+   "start": "2026-12-27T10:00:00Z",
+   "topic": "Music_Cover",
+   "collab": true,
+   "partners": [
+    "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW"
+   ],
+   "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
+  },
+  {
+   "id": "zIVM52jwdhc",
+   "ch": "UNIT B (Pre-Debut) - mekPark",
+   "title": "【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】",
+   "status": "upcoming",
+   "start": "2026-12-27T10:00:00Z",
+   "topic": "nier",
+   "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+  },
   {
    "id": "HvBduMeEw44",
    "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
    "title": "アーニャ先輩、レイネ先輩と寒色組ではじめましてのBIG WALKなのじゃ！【ホロライブ/熱千めら】",
    "status": "upcoming",
    "start": "2026-12-27T11:00:00Z",
-   "topic": "Big_Walk",
    "collab": true,
    "partners": [
     "Pavolia Reine Ch. hololive",
     "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
     "Anya Melfissa Ch. hololive"
-   ]
+   ],
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
+   "id": "3-FPCt07sME",
+   "ch": "ACHRORA - mekPark",
+   "title": "【メン限定ASMR】今年もあと少しで終わっちゃうね！ゆっくりお話しよ🥰　#墨汐さやな ＃さやな時間",
+   "status": "upcoming",
+   "start": "2026-12-27T13:00:00Z",
+   "member": true,
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "4YU9h5Oz7oY",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-27T13:30:00Z",
+   "topic": "Don't_Drop_the_Cake",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "RRzunGKx9a0",
+   "ch": "UNIT B (Pre-Debut) - mekPark",
+   "title": "【 スーパーマリオブラザーズ3 】音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】",
+   "status": "upcoming",
+   "start": "2026-12-28T06:00:00Z",
+   "topic": "Super_Mario",
+   "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+  },
+  {
+   "id": "EvZOJQCFQLY",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【Vlog】世界最高峰のバイクレース『MotoGP』見てきた～～！！！",
+   "status": "upcoming",
+   "start": "2026-12-28T08:00:00Z",
+   "topic": "Vlog",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
+   "id": "NEBApr1VhYU",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【ホロじゃん】今年最後のガチャだあああああ【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-28T09:30:00Z",
+   "topic": "Mahjong",
+   "collab": true,
+   "partners": [
+    "Roboco Ch. - ロボ子"
+   ],
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "Pd9VYQtr2c4",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "🎧フリーチャット🔧schedule＆free chat",
+   "status": "upcoming",
+   "start": "2026-12-30T15:00:00Z",
+   "topic": "FreeChat",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
+   "id": "wnjd9XuuXg0",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "free chat【 #綺々羅々ヴィヴィ #hololiveDEV_IS #FLOWGLOW】",
+   "status": "upcoming",
+   "start": "2027-12-31T14:45:00Z",
+   "topic": "FreeChat",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
   },
   {
    "id": "XRJ-pUOo7gU",
@@ -21,7 +145,16 @@
    "title": "【フリーチャット】そぴあのお知らせ掲示板【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
    "status": "upcoming",
    "start": "2028-06-12T15:00:00Z",
-   "topic": "FreeChat"
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "TWM-l7T1ih8",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【freechat】💬💙／フリーチャット【水宮枢／ホロライブDEV_IS】",
+   "status": "upcoming",
+   "start": "2028-06-30T14:30:00Z",
+   "topic": "FreeChat",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   }
  ]
 }
