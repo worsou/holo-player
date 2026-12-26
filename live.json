@@ -1,13 +1,14 @@
 {
- "live": [],
- "upcoming": [
+ "live": [
   {
    "id": "qVc25xvjlHE",
    "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
    "title": "#12 レベル上げ禁止！死んだら最初から！の縛りでダークソウル！！※ネタバレ注意【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-26T14:00:00Z"
-  },
+   "status": "live",
+   "start": "2026-12-26T13:58:52Z"
+  }
+ ],
+ "upcoming": [
   {
    "id": "XRJ-pUOo7gU",
    "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
