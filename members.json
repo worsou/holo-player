@@ -1,83 +1,39 @@
 [
  {
-    "name": "hololive FLOW GLOW",
-    "ja": "FLOW GLOW(公式)",
-    "zh": "FLOW GLOW(官台)",
-    "alias": [
-      "DEV_IS_FLOWGLOW"
-    ],
-    "org": "官方",
-    "avatar": "https://yt3.ggpht.com/f9oGulIUN9RbJyNpc-WT3d5aJGJ_9p1Mug3WV6ZkBBQtImvYSusfmMbW03KMY8jZf1kJsHu3jOs=s240-c-k-c0x00ffffff-no-rj"
- },
- {
-    "name": "Riona Ch. 響咲リオナ ‐ FLOW GLOW",
-    "ja": "響咲リオナ",
-    "zh": "響咲莉歐娜",
-    "alias": [
-      "IsakiRiona"
-    ],
-    "org": "Hololive",
-    "branch": "JP",
-    "unit": "FLOW GLOW",
-    "avatar": "https://yt3.ggpht.com/qufYdKqJ9VaUNhkP3_Wv0RranzAiwtvtOoxI_NRNMP6pCFa3lMnUKXRPd7EL4x-5OlDFp1BSpFE=s240-c-k-c0x00ffffff-no-rj"
-  },
-  {
-    "name": "Niko Ch. 虎金妃笑虎 ‐ FLOW GLOW",
-    "ja": "虎金妃笑虎",
-    "zh": "虎金妃笑虎",
-    "alias": [
-      "KoganeiNiko"
-    ],
-    "org": "Hololive",
-    "branch": "JP",
-    "unit": "FLOW GLOW",
-    "avatar": "https://yt3.ggpht.com/CCOEFxhq858A_1QNu0VF9Y5vvXm9V4l7klSdL4FfMsOAAnVxoiAcxAlQO9RV0lCib6Fi_EkVrA=s240-c-k-c0x00ffffff-no-rj"
-  },
-  {
-    "name": "Su Ch. 水宮枢 ‐ FLOW GLOW",
-    "ja": "水宮枢",
-    "zh": "水宮樞",
-    "alias": [
-      "MizumiyaSu"
-    ],
-    "org": "Hololive",
-    "branch": "JP",
-    "unit": "FLOW GLOW",
-    "avatar": "https://yt3.ggpht.com/N30qJOGhVGBgUiGF9R63P-TGeMXUwhVwx8FZ-4cmilivjqM1qTyqyrTZS0LznCWIahSJT_ZeXw=s240-c-k-c0x00ffffff-no-rj"
-  },
-  {
-    "name": "Chihaya Ch. 輪堂千速 ‐ FLOW GLOW",
-    "ja": "輪堂千速",
-    "zh": "輪堂千速",
-    "alias": [
-      "RindoChihaya"
-    ],
-    "org": "Hololive",
-    "branch": "JP",
-    "unit": "FLOW GLOW",
-    "avatar": "https://yt3.ggpht.com/r_CG1_hNQIcnrbXOzIKbdq23Dt7lo_QGvdkVT_q1fzSOWPZxFyvlei5N4bJSeTUhwcn3JVmsh_I=s240-c-k-c0x00ffffff-no-rj"
-  },
-  {
-    "name": "Vivi Ch. 綺々羅々ヴィヴィ ‐ FLOW GLOW",
-    "ja": "綺々羅々ヴィヴィ",
-    "zh": "綺綺羅羅薇薇",
-    "alias": [
-      "KikiraraVivi"
-    ],
-    "org": "Hololive",
-    "branch": "JP",
-    "unit": "FLOW GLOW",
-    "avatar": "https://yt3.ggpht.com/0NYd0NnC9mCjdu6t_i-JylPkwpz-o3IZ1eLqgG4MdXS-KUPrP36e71UysuoV9eZA1-TRG3gZ=s240-c-k-c0x00ffffff-no-rj"
-  },
- {
-  "name": "hololive Dreams ホロライブドリームス",
-  "ja": "hololive Dreams",
-  "zh": "hololive Dreams",
+  "name": "hololive FLOW GLOW",
+  "ja": "FLOW GLOW(公式)",
+  "zh": "FLOW GLOW(官台)",
   "alias": [
-   "hololivedreams"
+   "DEV_IS_FLOWGLOW"
   ],
   "org": "官方",
-  "avatar": "https://yt3.ggpht.com/xYBZ3SRfI0dFYmNmUCSvZJ19Jsr6ax6TZQA6Q4ynehOOmNS5TwlFaYXLHeaEEs7w11PtC6VmFu8=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/f9oGulIUN9RbJyNpc-WT3d5aJGJ_9p1Mug3WV6ZkBBQtImvYSusfmMbW03KMY8jZf1kJsHu3jOs=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCu2n3qHuOuQIygREMnWeQWg"
+ },
+ {
+  "name": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "id": "UC9LSiN9hXI55svYEBrrK-tw",
+  "avatar": "https://yt3.ggpht.com/4eNoZ3izogRHDyK8Bsoaz8rQwOGqCn6oumnmOr9GJ5RW4aD_lD03FSAnm7XNdmDFbuqM9mje=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+  "id": "UCuI_opAVX6qbxZY-a-AxFuQ",
+  "avatar": "https://yt3.ggpht.com/YuUoz9D6C6cKCujiVYy_sWYYfLGPl52L4KKnq00SsKVzeBjAmN-NzHZFMx8niLhe_31qV5E9=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Su Ch. 水宮枢 - FLOW GLOW",
+  "id": "UCjk2nKmHzgH5Xy-C5qYRd5A",
+  "avatar": "https://yt3.ggpht.com/dJtIwdARWIYw-6PVluASVT4Ugn1XvK-C8FTbWBU_niWacqOAtdfB4uvSiqmme-vJ65TO9KbeHA=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "id": "UCKMWFR6lAstLa7Vbf5dH7ig",
+  "avatar": "https://yt3.ggpht.com/Stp3Ku6cyXyfOfhe-_QQQItPbBTKSUDm0ySR-VsbzbMxqJtGoyrIlI-O_rjqFB0F391WMBFA7A=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "id": "UCGzTVXqMQHa4AgJVJIVvtDQ",
+  "avatar": "https://yt3.ggpht.com/GoNhfGdAjTpVy0Ej1lHd1Sg42DZgyfwMD-E0Kt2QcjWV9RrKVEO9cxPFqOmxjGvB_pUAPugOSg=s240-c-k-c0x00ffffff-no-rj"
  },
  {
   "name": "hololive OFFICIAL CARD GAME【公式】",
@@ -87,7 +43,19 @@
    "hololiveocgch"
   ],
   "org": "官方",
-  "avatar": "https://yt3.ggpht.com/auWUDx657AsLAGf8xx-NDUgiWGd9DOxM9qTYI_nMCZktK7OOdz_CT0xYSLKONO2H8IzlUkaEig=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/auWUDx657AsLAGf8xx-NDUgiWGd9DOxM9qTYI_nMCZktK7OOdz_CT0xYSLKONO2H8IzlUkaEig=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCmms2EE02mK4zdECwrHBpaA"
+ },
+ {
+  "name": "hololive Dreams ホロライブドリームス",
+  "ja": "hololive Dreams",
+  "zh": "hololive Dreams",
+  "alias": [
+   "hololivedreams"
+  ],
+  "org": "官方",
+  "avatar": "https://yt3.ggpht.com/xYBZ3SRfI0dFYmNmUCSvZJ19Jsr6ax6TZQA6Q4ynehOOmNS5TwlFaYXLHeaEEs7w11PtC6VmFu8=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCawGfU44CZxd2ZVf_VGijbA"
  },
  {
   "name": "mekPark",
@@ -97,7 +65,8 @@
    "mekpark_official"
   ],
   "org": "mekPark",
-  "avatar": "https://yt3.ggpht.com/obK4i1k_VYN4OofE0IlLAM9a6HjfnCAImaIBj3CVCb_dyXs3d__dLgMPZCj4sHNguXnjGnb2=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/obK4i1k_VYN4OofE0IlLAM9a6HjfnCAImaIBj3CVCb_dyXs3d__dLgMPZCj4sHNguXnjGnb2=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCLGFMR7JOmPUuLXRh0hliTQ"
  },
  {
   "name": "UNIT B (Pre-Debut) - mekPark",
@@ -107,7 +76,8 @@
    "unit_b_pre_debut"
   ],
   "org": "mekPark",
-  "avatar": "https://yt3.ggpht.com/F891KmsWcmA-_LLQJuh0lQXn-gSf1CXnOgzvyoNYdm07e0BqldmGwX1RQe9Rpg3WavqKEMAREw=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/F891KmsWcmA-_LLQJuh0lQXn-gSf1CXnOgzvyoNYdm07e0BqldmGwX1RQe9Rpg3WavqKEMAREw=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UC3OH5FKQ3qtl4uRme_vZTgA"
  },
  {
   "name": "ACHRORA - mekPark",
@@ -117,7 +87,8 @@
    "achrora_official"
   ],
   "org": "mekPark",
-  "avatar": "https://yt3.ggpht.com/wGOGR-OteUl35wY-H92dK1GHFf8SrYHHmgVrp7WjBNlykURyVTKS1hU-RmnhF1Y8_8tDerT4=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/wGOGR-OteUl35wY-H92dK1GHFf8SrYHHmgVrp7WjBNlykURyVTKS1hU-RmnhF1Y8_8tDerT4=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UChpRPsAeSZn5DistGacR3iA"
  },
  {
   "name": "アソビ★まわり隊!",
@@ -127,7 +98,8 @@
    "hololive_ASOBIMAWARITAI"
   ],
   "org": "官方",
-  "avatar": "https://yt3.ggpht.com/dq_Yzt9WRv6MhuF04AKL6TR-Rm6cXE36D8WCtFcWx2J6ZQ5tTf_9Cno6Nb4-KiNsGJlBeG-_hg=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/dq_Yzt9WRv6MhuF04AKL6TR-Rm6cXE36D8WCtFcWx2J6ZQ5tTf_9Cno6Nb4-KiNsGJlBeG-_hg=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCAHwWUotyS3l2qBetFDsjgQ"
  },
  {
   "name": "『おでかけホロライブ』アニメ公式チャンネル",
@@ -137,7 +109,8 @@
    "odeholo"
   ],
   "org": "官方",
-  "avatar": "https://yt3.ggpht.com/LFo-GyAhe_dAKJ4rXSw8ubvPT4h_mxpEXbZtJTUHkAW0p5ZIiiSIAa2nO1rOMcXTPOKtOYgTNg=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/LFo-GyAhe_dAKJ4rXSw8ubvPT4h_mxpEXbZtJTUHkAW0p5ZIiiSIAa2nO1rOMcXTPOKtOYgTNg=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCMyuwtApj--U6jm-NFzZMOw"
  },
  {
   "name": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
@@ -149,7 +122,8 @@
   "org": "Hololive",
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/w-0D87KiPH6FgFtJKtuodQYepQYJ-XHWMprRBNysqXpWN4FsyRZ4eweLg0xDgIHqThnWt7fD6w=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/w-0D87KiPH6FgFtJKtuodQYepQYJ-XHWMprRBNysqXpWN4FsyRZ4eweLg0xDgIHqThnWt7fD6w=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UC8eitCE9Z6EwUCs-VUi1blg"
  },
  {
   "name": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
@@ -161,7 +135,8 @@
   "org": "Hololive",
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/YXxYUbMUyZJoaXHM6o6t5DrJKypsgFxrLoQofAa6gUlBpahlVI4fhcskR53XfzDahQkH_PsjaUY=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/YXxYUbMUyZJoaXHM6o6t5DrJKypsgFxrLoQofAa6gUlBpahlVI4fhcskR53XfzDahQkH_PsjaUY=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCROQtXcp2loQEmvpe5rhJzQ"
  },
  {
   "name": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
@@ -173,7 +148,8 @@
   "org": "Hololive",
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/XcXvmoDV0Cx77O7Lh730dwbR-f2-XlSwPSdvcfh_zS5jBY3R2Qe0NWEGeJTWVXDY025ShlmER2o=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/XcXvmoDV0Cx77O7Lh730dwbR-f2-XlSwPSdvcfh_zS5jBY3R2Qe0NWEGeJTWVXDY025ShlmER2o=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCy9mgxB8pn2C4aNK_MPthDQ"
  },
  {
   "name": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
@@ -185,7 +161,8 @@
   "org": "Hololive",
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/ICKlWnk7O6HXu8Y46SJhzgTUvCAwGWaEaGrrrT88VpGOerP9BOpZtYOKZ7MB5fIgAa4_R4u1ncM=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/ICKlWnk7O6HXu8Y46SJhzgTUvCAwGWaEaGrrrT88VpGOerP9BOpZtYOKZ7MB5fIgAa4_R4u1ncM=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCSjQDxud2HkAO2DVD3lwxmw"
  },
  {
   "name": "ホロライブ麻雀 -ホロじゃん-",
@@ -195,6 +172,67 @@
    "hololive_mahjong"
   ],
   "org": "官方",
-  "avatar": "https://yt3.ggpht.com/xJDTUDHg0nwMoITiU_Rke3z3DLpHKolEIfg1schIgYE7VcEkQ79SReNU2int8-O-3gkOf5tzQA=s240-c-k-c0x00ffffff-no-rj"
+  "avatar": "https://yt3.ggpht.com/xJDTUDHg0nwMoITiU_Rke3z3DLpHKolEIfg1schIgYE7VcEkQ79SReNU2int8-O-3gkOf5tzQA=s240-c-k-c0x00ffffff-no-rj",
+  "id": "UCIvJ2ws0x3ulxR5EZ8ZzA2A"
+ },
+ {
+  "name": "Riona Ch. 響咲リオナ ‐ FLOW GLOW",
+  "ja": "響咲リオナ",
+  "zh": "響咲莉歐娜",
+  "alias": [
+   "IsakiRiona"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "FLOW GLOW",
+  "avatar": "https://yt3.ggpht.com/qufYdKqJ9VaUNhkP3_Wv0RranzAiwtvtOoxI_NRNMP6pCFa3lMnUKXRPd7EL4x-5OlDFp1BSpFE=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Niko Ch. 虎金妃笑虎 ‐ FLOW GLOW",
+  "ja": "虎金妃笑虎",
+  "zh": "虎金妃笑虎",
+  "alias": [
+   "KoganeiNiko"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "FLOW GLOW",
+  "avatar": "https://yt3.ggpht.com/CCOEFxhq858A_1QNu0VF9Y5vvXm9V4l7klSdL4FfMsOAAnVxoiAcxAlQO9RV0lCib6Fi_EkVrA=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Su Ch. 水宮枢 ‐ FLOW GLOW",
+  "ja": "水宮枢",
+  "zh": "水宮樞",
+  "alias": [
+   "MizumiyaSu"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "FLOW GLOW",
+  "avatar": "https://yt3.ggpht.com/N30qJOGhVGBgUiGF9R63P-TGeMXUwhVwx8FZ-4cmilivjqM1qTyqyrTZS0LznCWIahSJT_ZeXw=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Chihaya Ch. 輪堂千速 ‐ FLOW GLOW",
+  "ja": "輪堂千速",
+  "zh": "輪堂千速",
+  "alias": [
+   "RindoChihaya"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "FLOW GLOW",
+  "avatar": "https://yt3.ggpht.com/r_CG1_hNQIcnrbXOzIKbdq23Dt7lo_QGvdkVT_q1fzSOWPZxFyvlei5N4bJSeTUhwcn3JVmsh_I=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Vivi Ch. 綺々羅々ヴィヴィ ‐ FLOW GLOW",
+  "ja": "綺々羅々ヴィヴィ",
+  "zh": "綺綺羅羅薇薇",
+  "alias": [
+   "KikiraraVivi"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "FLOW GLOW",
+  "avatar": "https://yt3.ggpht.com/0NYd0NnC9mCjdu6t_i-JylPkwpz-o3IZ1eLqgG4MdXS-KUPrP36e71UysuoV9eZA1-TRG3gZ=s240-c-k-c0x00ffffff-no-rj"
  }
 ]
