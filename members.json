@@ -1,5 +1,39 @@
 [
  {
+  "name": "アソビ★まわり隊!",
+  "ja": "アソビ★まわり隊",
+  "zh": "玩樂★巡遊隊！（官台）",
+  "alias": [
+   "hololive_ASOBIMAWARITAI"
+  ],
+  "org": "官方",
+  "avatar": "https://yt3.ggpht.com/dq_Yzt9WRv6MhuF04AKL6TR-Rm6cXE36D8WCtFcWx2J6ZQ5tTf_9Cno6Nb4-KiNsGJlBeG-_hg=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+  "ja": "熱千めら",
+  "zh": "熱千玫拉",
+  "alias": [
+   "AchichiMela"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "玩樂★巡遊隊！",
+  "avatar": "https://yt3.ggpht.com/w-0D87KiPH6FgFtJKtuodQYepQYJ-XHWMprRBNysqXpWN4FsyRZ4eweLg0xDgIHqThnWt7fD6w=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+  "ja": "宙科そぴあ",
+  "zh": "宙科索菲婭",
+  "alias": [
+   "SorashinaSopia"
+  ],
+  "org": "Hololive",
+  "branch": "JP",
+  "unit": "玩樂★巡遊隊！",
+  "avatar": "https://yt3.ggpht.com/YXxYUbMUyZJoaXHM6o6t5DrJKypsgFxrLoQofAa6gUlBpahlVI4fhcskR53XfzDahQkH_PsjaUY=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
   "name": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
   "ja": "鈴鳴つづり",
   "zh": "鈴鳴綴",
@@ -22,39 +56,5 @@
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
   "avatar": "https://yt3.ggpht.com/ICKlWnk7O6HXu8Y46SJhzgTUvCAwGWaEaGrrrT88VpGOerP9BOpZtYOKZ7MB5fIgAa4_R4u1ncM=s240-c-k-c0x00ffffff-no-rj"
- },
- {
-  "name": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "ja": "宙科そぴあ",
-  "zh": "宙科索菲婭",
-  "alias": [
-   "SorashinaSopia"
-  ],
-  "org": "Hololive",
-  "branch": "JP",
-  "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/YXxYUbMUyZJoaXHM6o6t5DrJKypsgFxrLoQofAa6gUlBpahlVI4fhcskR53XfzDahQkH_PsjaUY=s240-c-k-c0x00ffffff-no-rj"
- },
- {
-  "name": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "ja": "熱千めら",
-  "zh": "熱千玫拉",
-  "alias": [
-   "AchichiMela"
-  ],
-  "org": "Hololive",
-  "branch": "JP",
-  "unit": "玩樂★巡遊隊！",
-  "avatar": "https://yt3.ggpht.com/w-0D87KiPH6FgFtJKtuodQYepQYJ-XHWMprRBNysqXpWN4FsyRZ4eweLg0xDgIHqThnWt7fD6w=s240-c-k-c0x00ffffff-no-rj"
- },
- {
-  "name": "アソビ★まわり隊!",
-  "ja": "アソビ★まわり隊",
-  "zh": "玩樂★巡遊隊！（官台）",
-  "alias": [
-   "hololive_ASOBIMAWARITAI"
-  ],
-  "org": "官方",
-  "avatar": "https://yt3.ggpht.com/dq_Yzt9WRv6MhuF04AKL6TR-Rm6cXE36D8WCtFcWx2J6ZQ5tTf_9Cno6Nb4-KiNsGJlBeG-_hg=s240-c-k-c0x00ffffff-no-rj"
  }
 ]
