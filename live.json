@@ -14,7 +14,6 @@
     "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
     "Riona Ch. 響咲リオナ - FLOW GLOW"
    ],
-   "topic": "Music_Station",
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   }
  ],
@@ -25,7 +24,6 @@
    "title": "【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間",
    "status": "upcoming",
    "start": "2026-12-27T05:30:00Z",
-   "topic": "Horse_racing",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
@@ -34,7 +32,6 @@
    "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
    "status": "upcoming",
    "start": "2026-12-27T09:00:00Z",
-   "topic": "Dragon_Quest",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
@@ -48,7 +45,6 @@
     "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
     "Chihaya Ch. 輪堂 千速 - FLOW GLOW"
    ],
-   "topic": "Music_Cover",
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   },
   {
@@ -57,7 +53,6 @@
    "title": "【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】",
    "status": "upcoming",
    "start": "2026-12-27T10:00:00Z",
-   "topic": "nier",
    "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
   },
   {
@@ -72,7 +67,6 @@
     "Pavolia Reine Ch. hololive",
     "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!"
    ],
-   "topic": "Big_Walk",
    "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
@@ -82,7 +76,6 @@
    "status": "upcoming",
    "start": "2026-12-27T13:00:00Z",
    "member": true,
-   "topic": "membersonly",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
@@ -91,7 +84,6 @@
    "title": "【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】",
    "status": "upcoming",
    "start": "2026-12-27T13:30:00Z",
-   "topic": "Don't_Drop_the_Cake",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
@@ -100,7 +92,6 @@
    "title": "【 スーパーマリオブラザーズ3 】音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】",
    "status": "upcoming",
    "start": "2026-12-28T06:00:00Z",
-   "topic": "Super_Mario",
    "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
   },
   {
@@ -109,7 +100,6 @@
    "title": "【Vlog】世界最高峰のバイクレース『MotoGP』見てきた～～！！！",
    "status": "upcoming",
    "start": "2026-12-28T08:00:00Z",
-   "topic": "Vlog",
    "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
   },
   {
@@ -122,7 +112,6 @@
    "partners": [
     "Roboco Ch. - ロボ子"
    ],
-   "topic": "Mahjong",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
@@ -131,7 +120,6 @@
    "title": "【フリーチャット】そぴあのお知らせ掲示板【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
    "status": "upcoming",
    "start": "2028-06-12T15:00:00Z",
-   "topic": "FreeChat",
    "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
   }
  ]
