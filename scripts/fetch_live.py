@@ -827,9 +827,10 @@ def translate_chat(m):
 def merge_members(old, new):
     """更新頭像時保留手動填的欄位（ja、zh、alias 等）；手動加、不在 channels.json 的成員也保留。"""
     prev = {x["name"]: x for x in old if isinstance(x, dict) and x.get("name")} if isinstance(old, list) else {}
+    byid = {x["id"]: n for n, x in prev.items() if x.get("id")}   # 頻道改名時用 ID 找回手填資料
     out = []
     for x in new:
-        o = prev.pop(x["name"], {})
+        o = prev.pop(byid.get(x.get("id"), x["name"]), {})
         out.append({**o, **x, "avatar": x.get("avatar") or o.get("avatar", "")})
     return out + list(prev.values())
 
@@ -886,7 +887,7 @@ def main():
                 continue
             if override:
                 c["name"] = override
-            members.append({"name": c["name"], "avatar": c.get("avatar", "")})
+            members.append({"name": c["name"], "id": "UC" + c["uploads"][2:], "avatar": c.get("avatar", "")})
             chids[c["name"]] = "UC" + c["uploads"][2:]   # 上傳清單 ID 就是頻道 ID 把 UC 換成 UU
             for i in list_ids(c["uploads"], everything=not c.get("boot")):  # 新頻道第一次抓全部，之後只看最新 50 支
                 if i not in seen:
@@ -984,6 +985,11 @@ def main():
             update_summary(m, state, now)
         except Exception as e:
             print("摘要略過：", type(e).__name__, e, file=sys.stderr)
+    idmap = {x["name"]: x["id"] for x in read("members.json", []) if isinstance(x, dict) and x.get("name") and x.get("id")}
+    idmap.update(chids)                 # 寫入頻道 ID（舊存檔一併回補），網頁優先用 ID 認人
+    for v in [*m.values(), *live, *upcoming]:
+        if v.get("ch") in idmap:
+            v["channel_id"] = idmap[v["ch"]]
     live.sort(key=lambda v: v["start"], reverse=True)
     upcoming.sort(key=lambda v: v["start"])
     hist = sorted(m.values(), key=lambda v: (v.get("upload_date", ""), v["id"]), reverse=True)
