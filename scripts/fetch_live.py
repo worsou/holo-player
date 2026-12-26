@@ -881,6 +881,8 @@ def main():
     members = []                        # 頻道名稱＋頭像，給網頁用
     mem = set()                         # 這輪在會限清單裡的影片 ID
     if full:
+        official = {k for x in read("members.json", []) if isinstance(x, dict) and x.get("org") == "官方"
+                    for k in (x.get("id"), x.get("name")) if k}
         for h, override in load_channels():
             c = resolve(h, state)
             if not c:
@@ -893,6 +895,9 @@ def main():
                 if i not in seen:
                     owner[i] = c["name"]
             c["boot"] = True
+            cid = chids[c["name"]]
+            if cid in official or c["name"] in official:   # 官方台不抓會限影片
+                continue
             got, ok = member_ids(c["uploads"], everything=not c.get("mboot"))
             print(f"會限清單：{c['name']} {len(got)} 支")
             for i in got:
