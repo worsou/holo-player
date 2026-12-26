@@ -1,5 +1,15 @@
 [
  {
+  "name": "mekPark",
+  "ja": "mekPark",
+  "zh": "mekPark",
+  "alias": [
+   "mekpark_official"
+  ],
+  "org": "mekPark",
+  "avatar": "https://yt3.ggpht.com/obK4i1k_VYN4OofE0IlLAM9a6HjfnCAImaIBj3CVCb_dyXs3d__dLgMPZCj4sHNguXnjGnb2=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
   "name": "UNIT B (Pre-Debut) - mekPark",
   "ja": "UNIT B",
   "zh": "UNIT B",
@@ -8,6 +18,16 @@
   ],
   "org": "mekPark",
   "avatar": "https://yt3.ggpht.com/F891KmsWcmA-_LLQJuh0lQXn-gSf1CXnOgzvyoNYdm07e0BqldmGwX1RQe9Rpg3WavqKEMAREw=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "ACHRORA - mekPark",
+  "ja": "ACHRORA",
+  "zh": "ACHRORA",
+  "alias": [
+   "achrora_official"
+  ],
+  "org": "mekPark",
+  "avatar": "https://yt3.ggpht.com/wGOGR-OteUl35wY-H92dK1GHFf8SrYHHmgVrp7WjBNlykURyVTKS1hU-RmnhF1Y8_8tDerT4=s240-c-k-c0x00ffffff-no-rj"
  },
  {
   "name": "アソビ★まわり隊!",
