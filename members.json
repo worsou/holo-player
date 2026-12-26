@@ -11,8 +11,8 @@
  },
  {
   "name": "アソビ★まわり隊!",
-  "ja": "アソビ★まわり隊（公式）",
-  "zh": "玩樂★巡遊隊！（官台）",
+  "ja": "アソビ★まわり隊(公式)",
+  "zh": "玩樂★巡遊隊！(官台)",
   "alias": [
    "hololive_ASOBIMAWARITAI"
   ],
@@ -66,5 +66,15 @@
   "branch": "JP",
   "unit": "玩樂★巡遊隊！",
   "avatar": "https://yt3.ggpht.com/ICKlWnk7O6HXu8Y46SJhzgTUvCAwGWaEaGrrrT88VpGOerP9BOpZtYOKZ7MB5fIgAa4_R4u1ncM=s240-c-k-c0x00ffffff-no-rj"
+ },
+ {
+  "name": "ホロライブ麻雀 -ホロじゃん-",
+  "ja": "ホロライブ麻雀",
+  "zh": "hololive麻將",
+  "alias": [
+   "hololive_mahjong"
+  ],
+  "org": "官方",
+  "avatar": "https://yt3.ggpht.com/xJDTUDHg0nwMoITiU_Rke3z3DLpHKolEIfg1schIgYE7VcEkQ79SReNU2int8-O-3gkOf5tzQA=s240-c-k-c0x00ffffff-no-rj"
  }
 ]
