@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>holo Stream Hub</title>
+<style>
+:root{--bg:#0a1024;--panel:#121b3d;--card:#141d42;--line:#2a3770;--fg:#eef2ff;--mute:#8e9ac8;--acc:#4a8bff;--cy:#35c8ff;--pu:#a99bff;--live:#ff3d63;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 600px at 20% -10%,#17265a 0,transparent 60%),var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+button,select,input{font:inherit;color:var(--fg)}
+button{background:none;border:0;cursor:pointer}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- 頂部 ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;padding-top:calc(12px + env(safe-area-inset-top));background:linear-gradient(#0a1024 70%,#0a102400)}
+.logo{display:flex;align-items:center;gap:10px;flex:none;cursor:pointer}
+.logo svg{width:44px;height:44px;filter:drop-shadow(0 0 10px #2b5cff88)}
+.logo b{display:block;font-size:22px;line-height:1.05}
+.logo small{display:block;font-size:11px;color:var(--cy);margin-top:2px}
+#btnBack{display:none;width:40px;height:40px;border-radius:50%;place-items:center;font-size:24px;background:#ffffff12;flex:none}
+body.v-watch #btnBack{display:grid}
+.search{flex:1;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;height:46px;padding:0 18px;border-radius:99px;background:#0d1634;border:1.5px solid #3a4aa0;box-shadow:0 0 18px #2b4cff30 inset}
+.search:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px #3d7bff33}
+.search svg{font-size:20px;color:#c9d3ff}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0}
+.search input::placeholder{color:var(--mute)}
+.tools{display:flex;gap:6px;margin-left:auto;flex:none}
+.tools button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:26px;color:var(--pu)}
+.tools button:hover{background:#ffffff12}
+
+/* ---------- 導覽 ---------- */
+nav.side{position:fixed;left:8px;top:96px;bottom:12px;width:92px;z-index:10;display:flex;flex-direction:column;gap:14px;padding-top:4px}
+nav.side button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-radius:16px;font-size:14px;color:#c4cdf5;border:1.5px solid transparent}
+nav.side button svg{font-size:30px}
+nav.side button.on{background:linear-gradient(#1d3b9a,#14285f);border-color:#4a7dff;color:#fff;box-shadow:0 0 20px #3d7bff55}
+nav.side button:not(.on):hover{background:#ffffff0d}
+nav.bottom{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b1230ee;backdrop-filter:blur(12px);border-top:1.5px solid #2b3a85;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px #2b4cff30}
+nav.bottom button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 8px;font-size:12.5px;color:#aeb9ea;position:relative}
+nav.bottom button svg{font-size:26px}
+nav.bottom button.on{color:#fff}
+nav.bottom button.on svg{color:#4aa0ff;filter:drop-shadow(0 0 8px #3d7bffaa)}
+nav.bottom button.on::after{content:"";position:absolute;bottom:-2px;left:22%;right:22%;height:3px;border-radius:3px;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+
+main{padding:92px 22px 40px 116px;max-width:1500px;margin:0 auto}
+@media (max-width:719px){
+  nav.side{display:none}nav.bottom{display:flex}
+  main{padding:132px 14px calc(100px + env(safe-area-inset-bottom))}
+  header{flex-wrap:wrap;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+  .logo svg{width:36px;height:36px}.logo b{font-size:18px}
+  .search{order:3;flex:1 1 100%;max-width:none;height:42px}
+  .tools button{width:38px;height:38px;font-size:23px}
+}
+
+/* ---------- 首頁內容 ---------- */
+.banner{position:relative;height:190px;border-radius:26px;border:1.5px solid #3a4aa0;margin-bottom:56px;background:radial-gradient(500px 220px at 85% 10%,#ffffff55,transparent 70%),linear-gradient(120deg,#a9d8ff 0%,#6fa8ff 35%,#7a62ff 70%,#d79bff 100%);box-shadow:0 10px 40px #2b4cff30}
+.banner .orbs{position:absolute;left:18px;right:18px;bottom:-30px;display:flex;overflow:hidden;padding:0 0 4px}
+.orb{width:92px;height:92px;border-radius:50%;margin-right:-14px;flex:none;display:grid;place-items:center;font-size:38px;font-weight:700;color:#fff;border:4px solid #fffc;box-shadow:0 6px 16px #0003;background:linear-gradient(135deg,var(--a),var(--b))}
+.banner h2{position:absolute;right:26px;top:22px;text-align:right;font-size:28px;line-height:1.15;color:#fff;text-shadow:0 2px 14px #2b1c8a99}
+.banner h2 small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:6px}
+@media (max-width:719px){.banner{height:130px;border-radius:20px;margin-bottom:44px}.orb{width:60px;height:60px;font-size:24px;border-width:3px}.banner h2{font-size:19px;right:16px;top:14px}}
+.sec{margin-top:30px}
+.sec:first-child{margin-top:0}
+.sec h2{display:flex;align-items:center;gap:12px;font-size:26px}
+.sec h2 svg{font-size:36px}
+.sec h2.live svg{color:var(--live);filter:drop-shadow(0 0 8px #ff3d6388)}
+.sec h2.soon svg{color:var(--cy)}
+.cnt{margin-left:4px;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:500;background:#8b6cff30;color:#c9bcff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:14px}
+@media (max-width:719px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sec h2{font-size:21px}.sec h2 svg{font-size:28px}}
+.day{margin-top:22px;color:var(--pu);font-weight:600;font-size:14px;letter-spacing:.5px}
+.subnote{color:var(--mute);font-size:13px;margin:4px 0 0 48px}
+.rows{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.row{display:flex;gap:12px;align-items:center;padding:8px;background:linear-gradient(#141d42,#10183a);border:1.5px solid var(--line);border-radius:14px;cursor:pointer;min-width:0;transition:border-color .15s}
+.row:hover{border-color:#5a86ff}
+.row .rt{position:relative;flex:none;width:136px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b))}
+.row .rt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.row .ghost{position:absolute;right:-4%;bottom:-24%;font-size:64px;font-weight:800;line-height:1;color:#ffffff40}
+.row .rb{flex:1;min-width:0}
+.row .rb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;font-weight:600;line-height:1.4;word-break:break-word}
+.row .rb small{display:block;margin-top:2px;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rs{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font-size:12px;color:var(--mute);padding-right:6px}
+.row .rs b{font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .rs .badge{position:static;font-size:13px;padding:2px 9px 2px 7px}
+.row .sm{margin-top:5px;color:#b9c4ee;font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nw{padding:14px 16px;background:linear-gradient(#171f4a,#10183a);border:1.5px solid var(--line);border-left:4px solid var(--cy);border-radius:14px;margin-top:10px}
+.nw.lk{cursor:pointer}.nw.lk:hover{border-color:#5a86ff}
+.nw small{color:var(--cy);font-size:12px}
+.nw b{display:block;font-size:16px;margin:2px 0 4px}
+.nw p{color:#c9d2f7;font-size:14px;line-height:1.65;white-space:pre-line}
+.stag{background:var(--acc);color:#001;font-weight:700;font-size:11px;padding:0 7px;border-radius:5px}
+@media (max-width:719px){.row .rt{width:96px}.subnote{margin-left:0}.row .rs b{font-size:13px}}
+.empty{margin-top:14px;padding:30px 18px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:18px}
+.empty code{background:#1a2552;padding:1px 6px;border-radius:4px}
+#liveMsg{color:#ff8a8a;font-size:13px;padding:14px 2px}
+.ltools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ltools select,.ltools button,.pill{background:#121b3d;border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+.ltools button.on,.pill.on{border-color:var(--acc);color:var(--acc)}
+.ltools select{max-width:100%}
+
+/* ---------- 資料庫：單排大卡片＋日期切換 ---------- */
+.grid.one{grid-template-columns:minmax(0,720px);justify-content:center}
+.grid.one .card h3{display:block;overflow:visible;-webkit-line-clamp:unset;min-height:0;font-size:14px}
+.grid.one .who{font-size:12px}
+@media (min-width:901px), (orientation:landscape) and (max-height:600px){   /* 電腦版、手機橫向：兩欄並列 */
+  .grid.one{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.dbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.dbar button{width:44px;height:44px;border-radius:50%;background:#121b3d;border:1px solid var(--line);font-size:24px}
+.dbar button:disabled{opacity:.3;cursor:default}
+.dbar button.dsort{width:auto;height:auto;padding:8px 14px;border-radius:99px;font-size:13px}
+.dbar b{display:block;min-width:11em;text-align:center}
+.dbar button.dpick{width:auto;height:auto;padding:8px 14px;border-radius:99px;font-size:15px}
+dialog.cal{margin:auto;width:min(96vw,420px);max-height:94dvh;overflow-y:auto;padding:12px}
+dialog.cal select{width:100%;background:#121b3d;border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.chead{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
+dialog.cal .chead button{width:40px;padding:4px 0;font-size:20px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cgrid>small{color:var(--mute)}
+dialog.cal button{touch-action:manipulation}
+dialog.cal .cday:active:not(:disabled){background:#2c4aa8}
+.cinfo{min-height:120px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#131d3d}
+.cinfo>b{font-size:17px;font-weight:800}
+dialog.cal .cfold,.lfil .cfold{display:flex;align-items:center;gap:8px;width:100%;margin-bottom:6px;border-radius:99px;font-size:13px;text-align:left}
+.dbar.pager select{background:#121b3d;border:1px solid var(--line);border-radius:99px;padding:10px 14px}
+.dmode{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dmode .dlatest{margin-left:auto}
+.dmode :is(.dsort,.dlatest){transition:transform .1s,background .15s;touch-action:manipulation}
+.dmode :is(.dsort:active,.dsort.hit,.dlatest:active,.dlatest.hit){background:var(--acc);color:#001;transform:scale(.92)}
+.dmode .dsort{padding:6px 10px;background:#121b3d;border:1px solid var(--line);border-radius:99px;font-size:13px;white-space:nowrap}
+@media (max-width:419px){.seg button{padding:6px 9px}.dlatest{padding:8px 9px;font-size:12px}.dmode .dsort{padding:6px 8px;font-size:12px}}
+.seg{display:flex;padding:3px;background:#121b3d;border:1px solid var(--line);border-radius:99px}
+.seg button{padding:6px 14px;border-radius:99px;font-size:13px}
+.seg button.on{background:var(--acc);color:#001;font-weight:700}
+.dlatest{padding:8px 14px;background:#121b3d;border:1px solid var(--line);border-radius:99px;font-size:13px}
+.cfold svg{color:var(--acc)}
+.cfold b{flex:none}
+.cfold span{flex:1;display:flex;gap:6px}
+.cfold em{font-style:normal;padding:0 10px;border-radius:99px;background:#1d3b9a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:2.5em}
+.lfil{width:100%;min-width:0}
+.lfil .cfold{padding:8px 16px}
+.cfold span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfold i{font-style:normal}
+.cplus{align-self:center;margin-left:1px;font-style:normal;font-size:10px;font-weight:700}
+.chips.picked{align-items:center;padding-top:6px;border-top:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+dialog.cal .chips button,.lfil .chips button{padding:4px 12px;border-radius:99px;font-size:13px}
+dialog.cal .chips button.on,.lfil .chips button.on{background:var(--acc);border-color:var(--acc);color:#001;font-weight:700}
+dialog.cal .clatest{align-self:flex-end;display:block;margin:0 0 6px auto;padding:4px 14px;border-radius:99px;font-size:13px}
+.curmem{flex-wrap:wrap;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:14px}
+dialog.cal .cday:disabled{opacity:.35;cursor:default}
+dialog.cal .cday{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;padding:2px 0;border-radius:8px;font-size:12px;overflow:hidden}
+dialog.cal .cday.today{border-color:var(--cy)}
+dialog.cal .cday.on{border-color:var(--acc);background:#1d3b9a}
+.cavs{display:flex;justify-content:center;min-height:20px}
+.cavs .av{width:20px;height:20px;font-size:10px;border-width:1px}
+.cavs .av+.av{margin-left:-9px}
+.cmk{font-size:10px;line-height:1.2;max-width:100%;overflow-wrap:anywhere}
+.cdot{width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--cy)}
+.cinfo{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:8px}
+.cinfo .pstack{align-self:center}
+.ptag{position:absolute;left:8px;bottom:8px;background:#000c;font-size:12px;padding:1px 7px;border-radius:6px}
+.clegend{display:block;margin:8px 0;color:var(--mute);text-align:center}
+dialog.cal .cclose{width:100%}
+
+.mtag{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#ffd36b;color:#1a1400;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px}
+.mtag.r{left:auto;right:8px;transform:none}
+.mtag.r.two{right:50px}   /* 同時是聯動：排在聯動左邊 */
+
+/* ---------- 卡片 ---------- */
+.card{position:relative;background:linear-gradient(#141d42,#10183a);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#5a86ff;box-shadow:0 10px 30px #2b4cff40}
+.card.cur{border-color:var(--acc)}
+.pstack{display:flex;align-items:center;align-self:flex-start;margin:0 12px;padding:2px 0 4px}
+.pstack .av{width:28px;height:28px;font-size:12px;border-width:2px}
+.pstack .av+.av{margin-left:-8px}
+.pmore{margin-left:6px;font-size:18px;font-weight:700;color:var(--mute)}
+dialog.plist[open]{display:flex;flex-direction:column;gap:10px;margin:auto;width:min(90vw,360px);max-height:80vh;overflow-y:auto}
+.prow{display:flex;align-items:center;gap:10px;font-size:14px}
+.card{display:flex;flex-direction:column}
+.card .when{margin-top:auto}   /* 日期固定貼在左下角 */
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--a),var(--b));overflow:hidden}
+.thumb .ghost{position:absolute;right:-4%;bottom:-24%;font-size:110px;font-weight:800;line-height:1;color:#ffffff40}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:3px 11px 3px 8px;border-radius:8px;background:var(--live);color:#fff;font-weight:700;font-size:15px;box-shadow:0 0 14px #ff3d6380}
+.badge i{width:9px;height:9px;border-radius:50%;background:#fff;animation:pl 1.4s infinite}
+@keyframes pl{50%{opacity:.3}}
+.count{position:absolute;right:8px;top:8px;padding:5px 12px 4px;border-radius:12px;background:#0b1230b8;backdrop-filter:blur(6px);border:1px solid #ffffff30;text-align:center;line-height:1.2}
+.count small{display:block;font-size:11px;color:#cfd8ff}
+.count b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.5px;white-space:nowrap}
+.ctag{position:absolute;right:8px;top:8px;background:var(--pu);color:#10113a;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px}
+.ctag.l{right:auto;left:8px}
+.dur{position:absolute;right:8px;bottom:8px;background:#000c;font-size:12px;padding:1px 7px;border-radius:6px}
+.tag{position:absolute;left:8px;top:8px;background:var(--acc);color:#001;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px}
+.pg{height:3px;background:var(--line)}.pg i{display:block;height:100%;background:var(--acc)}
+.card h3{font-size:15px;font-weight:600;line-height:1.45;padding:10px 12px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em;word-break:break-word}
+.who{display:flex;align-items:center;gap:8px;padding:4px 44px 4px 12px;color:#c9d2f7;font-size:14px}
+.who .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.when{padding:0 44px 12px 12px;color:var(--mute);font-size:12px}
+.av,.orb{position:relative;overflow:hidden}
+.av img,.orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));border:2px solid #ffffff55}
+.vf{width:17px;height:17px;flex:none}
+.fav{position:absolute;right:6px;bottom:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--mute)}
+.fav:hover{background:#ffffff14}
+.fav.on{color:#ff6b9a}.fav.on svg{fill:#ff6b9a}
+.mem{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 10px;text-align:center}
+.mem .av{width:84px;height:84px;font-size:34px;border-width:3px}
+.mem b{display:flex;align-items:center;gap:6px;max-width:100%}
+.mem small{color:var(--mute)}
+.mem .live{color:#ff8a9c;font-size:12px}
+
+/* ---------- 播放頁 ---------- */
+body.v-watch #pageBody{display:none}
+body.v-watch .wl{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){body.v-watch .wl{grid-template-columns:1fr}}
+#stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:var(--mute);font-size:13px}
+#box{position:absolute;inset:0;background:#000;border-radius:16px;overflow:hidden;border:1.5px solid var(--line)}
+#box iframe,#box #yt{width:100%;height:100%;border:0}
+#box.mini{position:fixed;inset:auto;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(62vw,340px);height:auto;aspect-ratio:16/9;z-index:50;border-radius:12px;box-shadow:0 8px 30px #000a;border:1.5px solid #4a7dff}
+@media (max-width:719px){#box.mini{bottom:calc(86px + env(safe-area-inset-bottom))}}
+.mbar{display:none;position:absolute;top:0;left:0;right:0;height:30px;z-index:2;background:linear-gradient(#000c,#0000);touch-action:none;cursor:grab;justify-content:flex-end;gap:2px;padding:2px}
+#box.mini .mbar{display:flex}
+.mbar button{background:#0008;border:0;padding:2px 9px;border-radius:6px;color:#fff}
+#now{padding:12px 2px 0;font-weight:700;font-size:18px;line-height:1.4}
+#nowMeta{padding:2px 2px 8px;color:var(--mute);font-size:13px}
+#err{color:#ff8a8a;padding:0 2px 8px;font-size:13px}
+#ctrl{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 12px}
+#ctrl button,#ctrl select{background:#121b3d;border:1px solid var(--line);border-radius:99px;padding:8px 16px}
+#ctrl button:active{background:#1d2a66}
+#ctrl button.on{border-color:var(--acc);color:var(--acc)}
+#btnFav.on{border-color:#ff6b9a;color:#ff6b9a}
+#btnFav svg{vertical-align:-2px;margin-right:4px}
+#btnFav.on svg{fill:#ff6b9a}
+body.v-list #now,body.v-list #nowMeta,body.v-list #err,body.v-list #ctrl,body.v-list #subs,body.v-list #stage>span{display:none!important}
+body.v-list #stage{aspect-ratio:auto;height:0;overflow:visible}
+body.v-list #box:not(.mini){display:none}
+#subs{border:1.5px solid var(--line);border-radius:16px;background:#0e1633;overflow:hidden}
+#subHead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+#subHead label{margin-left:12px;color:var(--mute);font-size:13px}
+/* PTT 推文 */
+.rc{display:flex;flex-direction:column;gap:14px;min-width:0}
+#ptt{border:1.5px solid var(--line);border-radius:16px;background:#0e1633;overflow:hidden}
+#pttHead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+#cTabs:not([hidden]){display:inline-flex;flex-wrap:wrap;align-items:center;row-gap:6px}
+.ctab,#dmLabel{white-space:nowrap}
+#pttRight{margin-left:auto;flex:none;display:flex;align-items:center;gap:10px}
+#dmLabel{font-size:13px;color:var(--mute);cursor:pointer}
+#dmLabel input{vertical-align:-2px}
+#pttInfo a,#ytInfo a{color:var(--pu);font-size:12px;margin-left:10px}
+.ctab{padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:#121b3d;font-size:13px;margin-right:6px}
+.ctab.on{border-color:var(--acc);color:var(--acc)}
+#pttBody,#memBody,#sumBody{height:320px;overflow-y:auto;padding:6px 0;overscroll-behavior:contain}
+#ytChat{display:block;width:100%;height:320px;border:0;background:#0e1633}
+#ytChat[hidden],#pttBody[hidden],#memBody[hidden],#sumBody[hidden],.ctab[hidden]{display:none}
+.mr{cursor:pointer}.mr:hover{background:#1a2650}
+.mr small{min-width:4em}
+.mr.own .ui,.mr.own .tx{color:#ffd36b}
+@media (max-width:900px){#pttBody,#memBody,#sumBody,#ytChat{height:260px}}
+.pu{display:flex;gap:8px;padding:3px 14px;font-size:14px;line-height:1.5}
+.pu .tg{flex:none;width:1.5em;text-align:center;font-weight:700}
+.pu .tg.p{color:#fff}.pu .tg.d{color:#ff6b6b}.pu .tg.n{color:#e6a23c}
+.pu .ui{flex:none;color:var(--pu);font-size:12px;padding-top:2px;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.pu .tx{flex:1;min-width:0;word-break:break-word}
+.pu small{flex:none;color:var(--mute);font-size:11px;padding-top:3px}
+.pu.new{animation:pin .35s}
+@keyframes pin{from{opacity:0;transform:translateY(6px)}}
+body.v-list #ptt{display:none!important}
+/* 播放頁（窄螢幕）：影片 → 字幕對照 → PTT 推文 → 按鈕；不顯示標題，省下空間 */
+@media (max-width:900px){
+  body.v-watch .wl{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  body.v-watch .wl>div{display:contents}
+  body.v-watch #now,body.v-watch #nowMeta{display:none}
+  body.v-watch #stage{order:1}
+  body.v-watch #err{order:2}
+  body.v-watch #subs{order:3;margin-top:8px}
+  body.v-watch #ptt{order:4;margin-top:8px}
+  body.v-watch #ctrl{order:5;gap:6px;padding:8px 0 0}
+  body.v-watch #ctrl button{padding:5px 12px;font-size:13px}
+}
+@media (max-width:719px) and (orientation:portrait){   /* 推文面板高度＝螢幕高度 扣掉 頂欄、影片、字幕區、底部導覽列 */
+  body.v-watch main{padding-top:118px}
+  #pttBody,#memBody,#sumBody,#ytChat{height:200px;height:clamp(110px,calc(100dvh - 368px - (100vw - 28px)*9/16),360px)}
+}
+#btnTr{margin-left:10px;padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:#121b3d;font-size:13px}
+#btnTr.on{border-color:var(--acc);color:var(--acc)}
+#subNow{min-height:104px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center}
+#subNow .ja{font-size:18px;line-height:1.5}
+#subNow .zh{font-size:17px;line-height:1.5;color:#9fd0ff}
+#subs.tr #subNow{border-bottom:1px solid var(--line)}
+#subBody{display:none}
+#subs.tr #subBody{display:block}
+#subBody{max-height:62vh;overflow-y:auto;position:relative;overscroll-behavior:contain}
+@media (max-width:900px){#subBody{max-height:260px}}
+@media (max-width:900px) and (orientation:portrait){   /* 直式：字幕區縮小一點，讓影片、字幕、推文同一屏 */
+  #subHead{padding:6px 12px}
+  #subNow{min-height:64px;padding:8px 12px;gap:2px}
+  #subNow .ja{font-size:15px;line-height:1.4}
+  #subNow .zh{font-size:14px;line-height:1.4}
+  #subNow .ja:empty,#subNow .zh:empty,#subMsg:empty{display:none}
+  #subMsg.nosub{padding:6px 4px}
+}
+.cue{padding:8px 14px;cursor:pointer;border-left:3px solid transparent;border-bottom:1px solid #1b2552}
+.cue.act{background:#1a2650;border-left-color:var(--acc)}
+.cue .ja{color:var(--fg)}
+.cue .zh{color:#9fd0ff;margin-top:1px}
+.cue small{color:var(--mute);font-size:11px;margin-right:6px}
+.nosub{padding:22px 14px;color:var(--mute);font-size:13px}
+#subs.hja .ja,#subs.hzh .zh{display:none}
+#subs.streaming{display:none!important}
+#subs.off #subNow,#subs.off #subBody,#subs.off #subHead span>label:not(:last-of-type),#subs.off #btnTr{display:none}
+#subs.off #subHead{border-bottom:0}
+
+/* ---------- 匯入視窗 ---------- */
+dialog{background:#0e1633;color:var(--fg);border:1.5px solid #3a4aa0;border-radius:18px;width:min(92vw,520px);padding:18px}
+dialog::backdrop{background:#050816cc}
+dialog button{background:#1a2552;border:1px solid #34439a;border-radius:10px;padding:8px 14px}
+dialog code{background:#1a2552;padding:1px 6px;border-radius:4px}
+textarea{width:100%;height:160px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px;font:13px monospace}
+@media (min-width:901px){#subs+#ctrl{margin-top:8px}}
+/* ---------- 劇場模式：隱藏頂欄與導覽列，影片放到最大；寬螢幕時聊天室／PTT 固定在右側 ---------- */
+body.v-watch.theater header,body.v-watch.theater nav.side,body.v-watch.theater nav.bottom{display:none}
+body.v-watch.theater main{padding:12px 14px calc(24px + env(safe-area-inset-bottom));max-width:none}
+#btnTheater.on{border-color:var(--acc);color:var(--acc)}
+@media (min-width:901px){
+  body.v-watch.theater .wl{grid-template-columns:minmax(0,1fr) 360px}
+  body.v-watch.theater #stage{width:min(100%,calc((100vh - 64px)*16/9));margin:0 auto}
+  body.v-watch.theater .rc{position:sticky;top:48px}
+  body.v-watch.theater #pttBody,body.v-watch.theater #memBody,body.v-watch.theater #sumBody,body.v-watch.theater #ytChat{height:calc(100vh - 120px)}
+}
+#sumBody{box-sizing:border-box;padding:10px 14px;font-size:14px;line-height:1.7}
+.mc{position:relative;overflow:hidden;margin:6px 8px;padding:8px 10px;border-radius:10px;background:#131d3d;border:1px solid #3a4a94;transition:transform .12s,border-color .2s,box-shadow .2s}
+.mc:hover{border-color:#5a86ff}
+.mc:active{transform:scale(.97)}
+.mc.sl{margin:6px 0;color:var(--acc)}
+.mc.hit{border-color:var(--cy);box-shadow:0 0 14px #35c8ff80}
+.rip{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#6fd6ff;opacity:0;pointer-events:none;animation:rip .5s ease-out}
+@keyframes rip{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(18)}}
+.mc.own{border:1px solid #ffd36b}
+.mh{display:flex;align-items:center;gap:8px;font-size:13px}
+.mh small{min-width:4em;color:var(--mute);cursor:pointer}
+.mh .av{width:24px;height:24px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:11px}
+.mh .av img{width:100%;height:100%;object-fit:cover}
+.mh .tag{position:static;flex:none;font-weight:700;font-size:11px;padding:0 6px;border-radius:6px;background:#ffd36b;color:#1a1400}
+.mtx{margin-top:4px;font-size:14px;line-height:1.55;word-break:break-word}
+#dm{position:absolute;top:8px;right:8px;width:min(62%,340px);z-index:5;pointer-events:none;display:flex;flex-direction:column;gap:4px;max-height:70%;overflow:hidden;justify-content:flex-end;text-align:left}
+#dm .mc{pointer-events:auto;margin:0;background:rgba(10,16,40,.82);color:#fff;font-size:12px;padding:6px 8px}
+#dm .mtx{font-size:13px}
+body.v-list #dm{display:none}
+#box.mini #dm{width:75%;top:4px;right:4px}#box.mini #dm .mtx{font-size:11px}#box.mini #dm .orig,#box.mini #dm .mh{display:none}
+.mtx .orig{display:block;margin-top:2px;font-size:11px;line-height:1.45;color:#9aa5cc}.mc{cursor:pointer}
+/* ---------- 手機直式播放頁：整頁一屏不捲動，只有字幕清單／留言框內捲動 ---------- */
+@media (max-width:719px) and (orientation:portrait){
+  body.v-watch header{flex-wrap:nowrap;gap:8px;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top));background:var(--bg)}
+  body.v-watch header .search{display:none}
+  body.v-watch .logo svg{width:26px;height:26px}
+  body.v-watch .logo b{font-size:15px}
+  body.v-watch .logo b br,body.v-watch .logo small{display:none}
+  body.v-watch .logo b{white-space:nowrap}
+  body.v-watch #btnBack{width:34px;height:34px;font-size:21px}
+  body.v-watch .tools{gap:2px}
+  body.v-watch .tools button{width:34px;height:34px;font-size:21px}
+  body.v-watch nav.bottom{padding:2px 8px calc(2px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+  body.v-watch nav.bottom button{gap:0;padding:4px 0 5px;font-size:11px}
+  body.v-watch nav.bottom button svg{font-size:21px}
+
+  body.v-watch main{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;padding:calc(48px + env(safe-area-inset-top)) 8px calc(52px + env(safe-area-inset-bottom))}
+  body.v-watch.theater main{padding:calc(6px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom))}
+  body.v-watch main .wl{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto auto minmax(150px,1fr);gap:0 8px}
+  body.v-watch main #stage{grid-area:1/1/2/-1}
+  body.v-watch main #now{display:block;grid-area:2/1;padding:6px 2px 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch main #nowMeta{display:block;grid-area:3/1;padding:0 2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch main #ctrl{grid-area:2/2/4/3;align-self:center;flex-wrap:nowrap;gap:6px;padding:4px 0 0}
+  body.v-watch main #ctrl button{padding:5px 10px;font-size:12px;white-space:nowrap}
+  body.v-watch main #btnFav span,body.v-watch main #btnAuto{display:none}  /* 一屏版面不會捲動，自動縮小用不到 */
+  body.v-watch main #btnFav svg{margin:0;font-size:16px}
+  body.v-watch main #err{grid-area:4/1/5/-1}
+  body.v-watch main #err:empty{display:none}
+  body.v-watch main #subs{grid-area:5/1/6/-1;margin-top:6px}
+  body.v-watch main #ptt{grid-area:6/1/7/-1;margin-top:6px;min-height:0}
+  body.v-watch main #ptt:not([hidden]){display:flex;flex-direction:column}
+  body.v-watch main :is(#pttBody,#memBody,#sumBody,#ytChat){flex:1;min-height:0;height:auto}
+
+  body.v-watch #subHead{padding:4px 10px;font-size:13px}
+  body.v-watch #subHead label{margin-left:8px;font-size:12px}
+  body.v-watch #btnTr{margin-left:8px;padding:1px 9px;font-size:12px}
+  body.v-watch #subNow{min-height:0;height:62px;overflow-y:auto;justify-content:safe center;padding:4px 10px}
+  body.v-watch #subNow:has(#subMsg:not(:empty)){height:auto}
+  body.v-watch #subMsg.nosub{padding:2px}
+  body.v-watch #subBody{max-height:24dvh}
+  body.v-watch #pttHead{padding:5px 8px;font-size:13px;gap:4px}
+  body.v-watch #memBody .mc{margin:4px 6px;padding:4px 8px}
+  body.v-watch #memBody .mtx{margin-top:1px;font-size:13px;line-height:1.4}
+  body.v-watch .ctab{padding:2px 9px;margin-right:4px;font-size:12px}
+}
+/* ---------- 電腦版播放頁（寬螢幕）：左右兩欄填滿一個畫面，只有字幕清單／留言框內捲動 ---------- */
+@media (min-width:901px) and (min-height:500px){
+  body.v-watch:not(.theater) main{height:100vh;height:100dvh;padding-bottom:14px;overflow-y:auto}
+  body.v-watch:not(.theater) .wl{height:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  body.v-watch:not(.theater) .wl>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto minmax(90px,1fr);min-width:0;min-height:0}
+  body.v-watch:not(.theater) #stage{grid-area:1/1;justify-self:center;width:min(100%,calc((100dvh - 350px)*16/9))}
+  body.v-watch:not(.theater) #now{grid-area:2/1;padding-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch:not(.theater) #nowMeta{grid-area:3/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch:not(.theater) #ctrl{grid-area:4/1;margin:0;padding:6px 0 8px}
+  body.v-watch:not(.theater) #ctrl button{padding:4px 14px;font-size:13px}
+  body.v-watch:not(.theater) #btnAuto{display:none}  /* 一屏版面不會捲動，自動縮小用不到 */
+  body.v-watch:not(.theater) #err{grid-area:5/1}
+  body.v-watch:not(.theater) #subs{grid-area:6/1;align-self:start;max-height:100%;min-height:0;overflow-y:auto}
+  body.v-watch:not(.theater) #subs:not([hidden]){display:flex;flex-direction:column}
+  body.v-watch:not(.theater) #subHead,body.v-watch:not(.theater) #subNow{flex:none}
+  body.v-watch:not(.theater) #subNow{min-height:84px;padding:10px 14px}
+  body.v-watch:not(.theater) #subNow:has(#subMsg:not(:empty)){min-height:0;padding:4px}
+  body.v-watch:not(.theater) #subMsg.nosub{padding:6px}
+  body.v-watch:not(.theater) #subs.tr:not(.off){align-self:stretch}
+  body.v-watch:not(.theater) #subs.tr:not(.off) #subBody{flex:1;min-height:60px;max-height:none}
+  body.v-watch:not(.theater) .rc{min-height:0}
+  @media (max-height:800px){body.v-watch:not(.theater) #subs.tr #subNow{display:none}}  /* 矮螢幕：逐字稿本身會標示目前這句 */
+  body.v-watch:not(.theater) #ptt:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+  body.v-watch:not(.theater) :is(#pttBody,#memBody,#sumBody,#ytChat){flex:1;min-height:0;height:auto}
+}
+/* ---------- 多視窗 ---------- */
+#multi{display:none}
+body.v-multi .wl,body.v-multi #pageBody,body.v-multi nav.side,body.v-multi nav.bottom,body.v-multi header .search{display:none}
+body.v-multi #btnBack{display:grid}
+body.v-multi header .tools{margin-left:auto}
+body.v-multi main{height:100vh;height:100dvh;max-width:none;padding:calc(92px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+body.v-multi #multi{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,340px);grid-template-rows:auto minmax(0,1fr);gap:8px 12px;height:100%}
+#multi.nochat{grid-template-columns:minmax(0,1fr)!important}
+#multi.nochat #mChat{display:none}
+#mTools{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#mTools button,.mbtn{background:#121b3d;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:13px}
+#mTools button.on{border-color:var(--acc);color:var(--acc)}
+#mTools small{color:#ffd36b}
+#mGrid{display:grid;gap:8px;overflow-y:auto;align-content:start;justify-content:center;min-width:0;min-height:0}
+.mcell{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#000;min-width:0}
+.mcell.main{border-color:var(--acc);box-shadow:0 0 12px #3d7bff66}
+.mvid{aspect-ratio:16/9;width:100%}.mvid iframe{display:block;width:100%;height:100%;border:0}
+.mbar2{display:flex;align-items:center;gap:6px;height:30px;padding:0 6px;background:#0e1633;font-size:12px}
+.mbar2 span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar2 button{flex:none;font-size:12px;padding:1px 8px;border-radius:6px;background:#1a2552}
+.mbar2 .moff{display:none;flex:none;align-items:center;gap:2px}
+#mGrid.fine .mcell:not(.main) .moff{display:flex}
+.mcell.main .mbar2 .mset{background:var(--acc);color:#001;font-weight:700}
+#mChat{display:flex;flex-direction:column;min-height:0;border:1.5px solid var(--line);border-radius:14px;background:#0e1633;overflow:hidden}
+#mSub{flex:none;border-bottom:1px solid var(--line)}
+#mSub[hidden]{display:none}
+#mSub .mh2{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-size:13px}
+#mSub label{margin-left:8px;font-size:12px}
+#mSub .now{height:84px;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:2px;padding:4px 10px;text-align:center;line-height:1.4}
+#mSub .ja{font-size:15px}#mSub .zh{font-size:14px;color:#9fd0ff}
+#mSub.hja .ja,#mSub.hzh .zh,#mSub.off .now,#mSub.off label:not(:last-of-type){display:none}
+@media (max-width:900px) and (orientation:portrait){#mSub{display:none}}
+#mChatHead{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid var(--line)}
+#mChatHead a{margin-left:auto;color:var(--pu);font-size:12px}
+#mYt{flex:1;min-height:0;width:100%;border:0}
+#mPtt{flex:1;min-height:0;overflow-y:auto;padding:6px 0}
+#mYt[hidden],#mPtt[hidden]{display:none}
+#mYt[hidden],.mtab[hidden]{display:none}
+.madd{position:absolute;right:44px;bottom:6px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:var(--mute)}
+.madd:hover{background:#ffffff14}.madd.on{background:var(--acc);color:#001;font-weight:700}
+.card .who,.card .when{padding-right:80px}
+.card.sel{border-color:var(--acc);box-shadow:0 0 16px #3d7bff66}
+#mSel{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 18px;border-radius:99px;background:#0b1230f2;border:1.5px solid var(--acc);box-shadow:0 8px 30px #000a;white-space:nowrap}
+#mSel[hidden]{display:none}
+body.v-list:has(#mSel:not([hidden])) main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+#mSel button{padding:5px 14px;border-radius:99px;font-size:13px;background:#1a2552}
+#mSel #mSelGo{background:var(--acc);color:#001;font-weight:700}
+@media (max-width:719px){#mSel{bottom:calc(92px + env(safe-area-inset-bottom))}}
+#mList label{display:flex;gap:8px;padding:6px 0;font-size:14px;align-items:flex-start}
+#mList{max-height:45vh;overflow-y:auto;margin:8px 0}
+#mUrl{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+@media (max-width:900px){
+  body.v-multi main{padding:calc(62px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))}
+  body.v-multi header{flex-wrap:nowrap;padding:8px 12px}
+}
+@media (max-width:900px) and (orientation:portrait){
+  body.v-multi #multi{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  #multi.nochat{grid-template-rows:auto minmax(0,1fr)!important}
+  #mGrid{overflow-y:auto;max-height:calc(100dvh - 300px)}
+  #multi.nochat #mGrid{max-height:none}
+}
+.mtab{padding:3px 12px;border-radius:99px;border:1px solid var(--line);background:#121b3d;font-size:13px}
+.mtab.on{border-color:var(--acc);color:var(--acc)}
+@media (max-width:719px){body.v-multi header .logo small{display:none}body.v-multi header .logo b br{display:none}body.v-multi header .logo b{font-size:15px}}
+#mTools button{width:40px;height:40px;padding:0;display:grid;place-items:center}
+#mTools button[hidden]{display:none}
+#mTools #mKeep{width:auto;padding:0 14px;white-space:nowrap}
+#mTools #mKeep[hidden]{display:none}
+#mTools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mtab[data-m="sub"]{display:none}
+@media (max-width:900px) and (orientation:portrait){
+  #mTools #mAdd,#mTools #mToggle,#mTools #mBig{display:none}
+  .mtab[data-m="sub"]:not([hidden]){display:block}
+  #mChat.sub #mSub:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;order:1;border:0}
+  #mChat.sub #mSub .now{flex:1;min-height:0;height:auto}
+}
+#mTools button{transition:transform .1s,background .1s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#mTools button:active,#mTools button.hit{background:var(--acc);color:#001;transform:scale(.9)}
+#mGrid{grid-auto-rows:max-content}
+@media (orientation:landscape) and (max-height:600px){
+  body.v-multi header{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px;flex-wrap:nowrap}
+  body.v-multi header .logo small,body.v-multi header .logo b br{display:none}
+  body.v-multi header .logo b{font-size:15px}
+  body.v-multi header .logo svg{width:26px;height:26px}
+  body.v-multi main{padding:calc(52px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom))}
+  body.v-multi #multi{gap:6px 8px}
+  #mSub .now{height:56px}
+  #mTools button{width:34px;height:34px}
+  /* 高度固定用「網址列展開時」的最小可視高度，下拉時畫面不再縮放 */
+  html:has(body.v-multi),body.v-multi{overflow:hidden;overscroll-behavior:none;min-height:0}
+  body.v-multi main{height:100vh;height:100dvh;min-height:0}
+  /* 工具列併進標題列，省下一整行高度 */
+  #mTools{position:fixed;z-index:60;top:calc(8px + env(safe-area-inset-top));left:calc(240px + env(safe-area-inset-left));flex-wrap:nowrap;gap:6px;white-space:nowrap}
+  body.v-multi #multi{grid-template-rows:minmax(0,1fr)}
+  #mGrid{overscroll-behavior:contain}
+  .mbar2{height:26px;gap:3px;padding:0 3px;font-size:11px}
+  .mbar2 button{font-size:11px;padding:0 5px;white-space:nowrap}
+}
+/* 手機橫向播放頁：收藏、劇場模式比照直向，放在影片下方、標題右邊 */
+@media (orientation:landscape) and (max-height:600px){
+  body.v-watch .wl>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:8px;min-width:0}
+  body.v-watch .wl>div:first-child>:is(#stage,#err,#subs){grid-column:1/-1}
+  body.v-watch #stage{grid-row:1}
+  body.v-watch #now{display:block;grid-area:2/1;padding-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch #nowMeta{display:block;grid-area:3/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.v-watch #ctrl{grid-area:2/2/4/3;align-self:center;flex-wrap:nowrap;margin:0;padding:4px 0 0}
+  body.v-watch #ctrl button{padding:5px 12px;font-size:13px;white-space:nowrap}
+  body.v-watch #btnAuto{display:none}
+  body.v-watch #err{grid-row:4}
+  body.v-watch #subs{grid-row:5}
+}
+/* 側邊導覽列：高度不夠時可上下滑 */
+nav.side{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+nav.side>*{flex-shrink:0}
+@media (max-height:600px){
+  nav.side{top:calc(72px + env(safe-area-inset-top));bottom:6px;gap:4px}
+  nav.side button{padding:7px 0;gap:2px;font-size:12px}
+  nav.side button svg{font-size:22px}
+}
+/* 手機橫向播放頁：字幕移到右上，聊天室在下 */
+@media (orientation:landscape) and (max-height:600px){
+  body.v-watch .wl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px;align-items:start}
+  body.v-watch .wl>div.rc{display:block;min-width:0}
+  body.v-watch .rc #subs{margin:0 0 8px}
+  body.v-watch .rc #subBody{max-height:32dvh}
+  body.v-watch .rc #ptt{margin-top:0}
+}
+/* 有「開始觀看」列時，小視窗往上讓開 */
+body.v-list:has(#mSel:not([hidden])) #box.mini{bottom:calc(76px + env(safe-area-inset-bottom))}
+@media (max-width:719px){body.v-list:has(#mSel:not([hidden])) #box.mini{bottom:calc(150px + env(safe-area-inset-bottom))}}
+/* 手機橫向劇場模式：影片靠左拉滿、整頁不捲動 */
+@media (orientation:landscape) and (max-height:600px){
+  html:has(body.v-watch.theater),body.v-watch.theater{overflow:hidden;overscroll-behavior:none}
+  body.v-watch.theater main{position:fixed;inset:0;height:auto;min-height:0;overflow:hidden;padding:6px 8px}
+  body.v-watch.theater .wl{height:100%;min-height:0;grid-template-columns:min(68vw,calc((var(--th,100dvh) - 12px)*16/9)) minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch}
+  body.v-watch.theater .wl>div:first-child{display:flex;flex-direction:column;justify-content:center;min-height:0}
+  body.v-watch.theater #stage{width:100%;margin:0}
+  body.v-watch.theater #now,body.v-watch.theater #nowMeta{display:none}
+  body.v-watch.theater .wl>div.rc{display:flex;flex-direction:column;position:static;min-height:0;padding-top:38px}
+  body.v-watch.theater .rc #subs{flex:none}
+  body.v-watch.theater .rc #subBody{max-height:22dvh}
+  body.v-watch.theater .rc #ptt:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+  body.v-watch.theater :is(#pttBody,#memBody,#sumBody,#ytChat){flex:1;min-height:0;height:auto}
+  body.v-watch.theater #ctrl{position:fixed;top:6px;right:8px;z-index:30;padding:0}
+}
+/* 手機橫向：字幕框與聊天室框靠在一起 */
+@media (orientation:landscape) and (max-height:600px){
+  body.v-watch .wl>div.rc #subs{margin:0 0 4px!important}
+  body.v-watch .wl>div.rc #ptt{margin:0!important}
+  body.v-watch .wl>div.rc{gap:0!important}
+}
+/* 電腦版：影片標題、推薦影片標題完整顯示 */
+@media (min-width:901px) and (min-height:500px){
+  body.v-watch #now,body.v-watch #nowMeta{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+  body.v-watch #more .rb b{display:block;white-space:normal;overflow:visible;-webkit-line-clamp:unset}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="lib" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><polygon points="10 8 16 12 10 16"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="hist" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/><polyline points="12 7 12 12 15 14"/></symbol>
+<symbol id="set" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee0ff"/><stop offset="1" stop-color="#2b5cff"/></linearGradient>
+</defs>
+</svg>
+
+<header>
+  <button id="btnBack" aria-label="返回"><svg class="i"><use href="#back"/></svg></button>
+  <div class="logo" id="logo" role="link" tabindex="0" aria-label="回今日直播">
+    <svg viewBox="0 0 48 48"><path d="M8 6l34 18L8 42z" fill="url(#lg)"/><path d="M8 6l34 18-6 3z" fill="#fff3"/></svg>
+    <div><b>holo <br>Stream Hub</b><small>Hololive Live &amp; Archive</small></div>
+  </div>
+  <label class="search"><svg class="i"><use href="#search"/></svg><input id="q" type="search" placeholder="搜尋成員、直播、影片…" autocomplete="off"></label>
+  <div class="tools">
+    <button id="btnFavs" aria-label="收藏"><svg class="i" style="fill:currentColor"><use href="#star"/></svg></button>
+    <button id="btnHist" aria-label="觀看紀錄"><svg class="i"><use href="#hist"/></svg></button>
+    <button id="btnImport" aria-label="匯入清單／設定"><svg class="i"><use href="#set"/></svg></button>
+  </div>
+</header>
+
+<nav class="side" id="side"></nav>
+<nav class="bottom" id="bottom"></nav>
+
+<main>
+  <div class="wl">
+    <div>
+      <div id="stage">
+        <span>選一支影片開始播放</span>
+        <div id="box">
+          <div class="mbar" id="mbar"><button id="mbExpand" title="回到大畫面">⤢</button><button id="mbClose" title="關閉子母畫面">✕</button></div>
+          <div id="yt"></div><div id="dm"></div>
+        </div>
+      </div>
+      <div id="now">—</div>
+      <div id="nowMeta"></div>
+      <div id="err"></div>
+      <section id="subs" hidden>
+      <div id="subHead"><b>字幕對照</b><span><label><input type="checkbox" id="showJa" checked> 日文</label><label><input type="checkbox" id="showZh" checked> 繁中</label><label><input type="checkbox" id="showSubs" checked> 顯示</label><button id="btnTr" title="顯示整支影片的字幕清單">逐字稿</button></span></div>
+      <div id="subNow"><div class="ja"></div><div class="zh"></div><div id="subMsg" class="nosub"></div></div>
+      <div id="subBody"></div>
+    </section>
+      <div id="ctrl">
+        <button id="btnFav"><svg class="i"><use href="#heart"/></svg><span>收藏</span></button>
+        <button id="btnAuto" class="on" title="捲到播放器之外時自動縮成小視窗">自動縮小</button>
+        <button id="btnTheater" title="隱藏頂欄與導覽列，影片放到最大（Esc 退出）">劇場模式</button>
+      </div>
+      <div id="more" hidden><div id="clipInfo" hidden></div><div id="latest" hidden></div><div id="series" hidden></div><div id="collab" hidden></div><div id="newest" hidden></div><div id="clips" hidden></div></div>
+    </div>
+    <div class="rc">
+    <section id="ptt" hidden>
+      <div id="pttHead"><span><b id="pttTitle">PTT 推文</b><span id="cTabs" hidden><button class="ctab" data-c="yt">YT 聊天室</button><button class="ctab" data-c="ptt">PTT</button><button class="ctab" data-c="mem">成員留言</button><button class="ctab" data-c="sum">摘要</button><button class="ctab" data-c="rec" hidden>推薦影片</button></span></span><span id="pttRight"><span id="pttInfo"></span><span id="ytInfo" hidden></span><label id="dmLabel" hidden><input type="checkbox" id="showDm"> 彈幕</label></span></div>
+      <div id="recBody" hidden></div>
+      <div id="memBody" hidden></div>
+      <div id="sumBody" hidden></div>
+      <div id="pttBody"></div>
+      <iframe id="ytChat" title="YouTube 聊天室" hidden></iframe>
+    </section>
+    </div>
+  </div>
+  <div id="pageBody"></div>
+  <div id="mSel" hidden><span id="mSelN"></span><button id="mSelClear">取消</button><button id="mSelGo">⊞ 開始觀看</button></div>
+  <div id="multi">
+    <div id="mTools"><button id="mAdd" title="加入影片" aria-label="加入影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="mToggle" class="on" title="聊天室" aria-label="聊天室"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button><button id="mBig" title="一大多小" aria-label="一大多小"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v16H3zM18 4h3v7h-3zM18 13h3v7h-3z"/></svg></button><button id="mPlay" title="全部播放" aria-label="全部播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button><button id="mPause" title="全部暫停" aria-label="全部暫停"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button><button id="mSyncBtn" title="同步對時" aria-label="同步對時"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4-4 4M21 7H3M7 21l-4-4 4-4M3 17h18"/></svg></button><button id="mFine" title="微調" aria-label="微調"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></svg></button><button id="mKeep" hidden>記住目前位置</button><small id="mWarn"></small></div>
+    <div id="mGrid"></div>
+    <aside id="mChat">
+      <div id="mSub" hidden><div class="mh2"><b>字幕對照</b><span><label><input type="checkbox" data-s="showJa"> 日文</label><label><input type="checkbox" data-s="showZh"> 繁中</label><label><input type="checkbox" data-s="showSubs"> 顯示</label></span></div><div class="now"><div class="ja"></div><div class="zh"></div></div></div>
+      <div id="mChatHead"><button class="mtab on" data-m="yt">YT 聊天室</button><button class="mtab" data-m="ptt">PTT</button><button class="mtab" data-m="sub" hidden>字幕</button><a id="mPop" target="_blank" rel="noopener">彈出聊天室</a></div>
+      <iframe id="mYt" title="YouTube 聊天室"></iframe>
+      <div id="mPtt" hidden></div>
+    </aside>
+  </div>
+</main>
+
+<dialog id="mdlg">
+  <b>多視窗觀看</b> <small id="mLimit" style="color:var(--mute)"></small>
+  <input id="mFind" type="search" placeholder="搜尋資料庫影片（成員、標題）" style="display:block;width:100%;margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px">
+  <div id="mList"></div>
+  <input id="mUrl" placeholder="也可以貼 YouTube 網址（多個用空格分開）">
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+    <button id="mCancel">取消</button><button id="mGo">開始觀看</button>
+  </div>
+</dialog>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <p style="margin-top:0">貼上 <code>streams.json</code>（影片清單）或字幕 JSON 的內容，或一行一個 YouTube 網址／影片 ID：</p>
+    <textarea id="ta"></textarea>
+    <p><input type="file" id="file" accept=".json,.txt,.csv" multiple> <small style="color:var(--mute)">可一次選多個字幕檔，選完立刻匯入</small></p>
+    <p id="impMsg" style="color:var(--acc);margin:0 0 8px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button value="x">取消</button>
+      <button type="button" id="btnExport">匯出字幕</button>
+      <button id="ok" value="ok">匯入（合併）</button>
+      <button id="clear" value="x" style="color:#ff8a8a">清空全部</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e };
+const ico = n => `<svg class="i"><use href="#${n}"/></svg>`;
+const LS = {
+  get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+let videos = LS.get('hs_videos', []), prog = LS.get('hs_prog', {});
+let favs = LS.get('hs_fav', []), hist = LS.get('hs_hist', []);
+let chFilter = LS.get('hs_ch', ''), order = LS.get('hs_order', 'new'), autoMini = LS.get('hs_auto', true);
+let collabOnly = LS.get('hs_collab', false), pFilter = LS.get('hs_partner', '');
+let viewMode = 'list', page = 'home', query = '', pushed = false, hasSubs = new Set();
+let libDay = '';   // 資料庫目前看的日期（YYYYMMDD），空字串＝昨天
+const TZ = 'Asia/Taipei';
+const VIEWS = ['home', 'members', 'recent', 'music', 'favorites', 'library', 'history'];
+const NAV = [['home', '今日直播', 'home'], ['members', '成員', 'users'], ['recent', '近期直播', 'cal'], ['music', '音樂', 'music'], ['library', '資料庫', 'lib']];
+/* 音樂：標題含這些字就算（也可在 streams.json 的影片加 "music": true 強制算，或 false 強制排除） */
+const MUSIC_RE = /歌|ライブ|MV|cover|original|オリジナル|カラオケ|karaoke|music|弾き語り|sing/i;
+const isMusic = v => v.music === true || (v.music !== false && MUSIC_RE.test(v.title || ''));
+let liveList = [], liveStamp = 0, liveMsg = '', newsList = [], avatars = {};
+let curId = null, player = null, apiReady = false, pending = null, outOfView = false, started = false;
+
+const fmtWhen = iso => new Date(iso).toLocaleString('zh-TW', { timeZone: TZ, month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+const fmtDay = iso => new Date(iso).toLocaleDateString('zh-TW', { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'long' });
+const fmtDate = d => d && d.length === 8 ? `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}` : (d || '');
+const fmtDur = s => { if (!s) return ''; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(x).padStart(2,'0') };
+let clipMap = LS.get('hs_clips', {});
+const byId = id => videos.find(v => v.id === id) || liveList.find(v => v.id === id) || clipMap[id];
+const kindOf = v => v.status === 'live' ? 'live' : v.status === 'upcoming' ? 'up' : 'arch';
+const isFav = id => favs.includes(id);
+const STALE_MS = 12 * 3600 * 1000; // 預約時間已過超過 12 小時的（多半是沒開成的空殼預約）不顯示
+
+/* 頻道頭像：用名字算顏色，第一個字當圖示 */
+const initial = ch => [...(ch || '?')][0];
+const avStyle = ch => { let h = 0; for (const c of (ch || '?')) h = (h * 31 + c.codePointAt(0)) % 360; return `--a:hsl(${h} 80% 68%);--b:hsl(${(h + 50) % 360} 75% 52%)` };
+/* 有頭像網址（members.json）就蓋在首字圖示上；載入失敗會自動退回首字 */
+function avatarize(node, ch){
+  const u = avatars[ch]; if (!u) return node;
+  const i = el('img'); i.alt = ''; i.referrerPolicy = 'no-referrer'; i.src = u; i.onerror = () => i.remove();
+  node.append(i); return node;
+}
+
+const cd = sec => {
+  if (sec <= 0) return '即將開始';
+  const p = n => String(n).padStart(2, '0'), d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return (d ? d + '天 ' : '') + p(h) + ':' + p(m) + ':' + p(s);
+};
+const tick = () => document.querySelectorAll('[data-t]').forEach(e => { e.textContent = cd(Math.round((+e.dataset.t - Date.now()) / 1000)) });
+setInterval(tick, 1000);
+
+const upcoming = () => liveList.filter(v => v.status === 'upcoming' && new Date(v.start) > Date.now() - STALE_MS).sort((a, b) => new Date(a.start) - new Date(b.start));
+const lives = () => liveList.filter(v => v.status === 'live').sort((a, b) => new Date(b.start) - new Date(a.start));
+const hit = v => ((v.title || v.id) + ' ' + (v.ch || '') + ' ' + (v.partners || []).join(' ')).toLowerCase().includes(query);
+
+/* 排序用的開台時間；沒有 start 的用上傳日期（當成當天 00:00 台北時間） */
+const timeOf = v => Date.parse(v.start || '') || (v.upload_date ? Date.parse(`${v.upload_date.slice(0,4)}-${v.upload_date.slice(4,6)}-${v.upload_date.slice(6)}T00:00:00+08:00`) : 0);
+/* 資料庫清單（頻道篩選、排序、隱藏已看；有搜尋字時也套用） */
+function view(){
+  let a = videos.filter(v => (!query || hit(v)) && (!chFilter || (pinDay ? inMember(v, chFilter) : v.ch === chFilter)) && (!collabOnly || v.collab) && (!pFilter || (v.partners || []).includes(pFilter)));
+  const cmp = {
+    new: (x, y) => timeOf(y) - timeOf(x),
+    old: (x, y) => timeOf(x) - timeOf(y),
+    title: (x, y) => (x.title || x.id).localeCompare(y.title || y.id, 'zh-Hant'),
+    dur: (x, y) => (y.duration_sec || 0) - (x.duration_sec || 0)
+  };
+  a.sort(cmp[order] || cmp.new);
+  return a;
+}
+function searchAll(){
+  const liveIds = new Set(liveList.map(v => v.id));
+  const L = [...lives(), ...upcoming()].filter(hit);
+  const A = videos.filter(v => !liveIds.has(v.id) && hit(v)).sort((x, y) => (y.upload_date || '').localeCompare(x.upload_date || ''));
+  return [...L, ...A];
+}
+
+const openYT = id => window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');   // 會限影片直接開 YouTube
+
+/* ---- 卡片 ---- */
+function mkCard(v, kind){
+  const d = el('article', 'card' + (v.id === curId ? ' cur' : ''));
+  d.tabIndex = 0;
+  const th = el('div', 'thumb'); th.style.cssText = avStyle(v.ch);
+  th.append(el('span', 'ghost', initial(v.ch)));
+  const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+  img.onerror = () => { img.style.display = 'none' }; th.append(img);
+  if (kind === 'live'){ const b = el('div', 'badge'); b.append(el('i'), document.createTextNode('LIVE')); th.append(b) }
+  if (kind === 'up'){
+    const c = el('div', 'count'), t = el('b'); t.dataset.t = Date.parse(v.start); t.textContent = cd(Math.round((Date.parse(v.start) - Date.now()) / 1000));
+    c.append(el('small', null, '距離開始'), t); th.append(c);
+  }
+  if (kind === 'arch'){
+    if (hasSubs.has(v.id)) th.append(el('span', 'tag', '字幕'));
+    if (v.collab) th.append(el('span', 'ctag', '聯動'));
+    if (v.duration_sec) th.append(el('span', 'dur', fmtDur(v.duration_sec)));
+  }
+  if (v.collab && kind !== 'arch') th.append(el('span', 'ctag l', '聯動'));
+  d.append(th);
+  if (kind === 'arch' && prog[v.id] && v.duration_sec){
+    const pg = el('div', 'pg'), i = el('i'); i.style.width = Math.min(100, prog[v.id] / v.duration_sec * 100) + '%'; pg.append(i); d.append(pg);
+  }
+  d.append(el('h3', null, v.title || v.id));
+  const w = el('div', 'who'), av = el('span', 'av', initial(v.ch)); av.style.cssText = avStyle(v.ch); avatarize(av, v.ch);
+  w.append(av, el('span', 'name', v.ch || '—'));
+  d.append(w);
+  const ps = (v.partners || []).filter(p => !sameName(p, v.ch || ''));
+  if (ps.length) d.append(partnerStack(ps));
+  const when = kind === 'arch' ? (Date.parse(v.start || '') ? new Date(v.start).toLocaleString('sv-SE', { timeZone: TZ }).slice(0, 16) : fmtDate(v.upload_date)) : (kind === 'live' ? '開始於 ' : '預計 ') + fmtWhen(v.start);
+  d.append(el('div', 'when', when || ' '));
+  const f = el('button', 'fav' + (isFav(v.id) ? ' on' : '')); f.dataset.fav = v.id; f.setAttribute('aria-label', '收藏'); f.innerHTML = ico('heart');
+  f.onclick = e => { e.stopPropagation(); toggleFav(v.id) };
+  d.append(f);
+  const ma = el('button', 'madd', mChosen.has(v.id) ? '✓' : '⊞'); ma.dataset.add = v.id; ma.title = '加入多視窗'; ma.setAttribute('aria-label', '加入多視窗');
+  if (mChosen.has(v.id)){ ma.classList.add('on'); d.classList.add('sel') }
+  ma.onclick = e => { e.stopPropagation(); mToggleSel(v.id) }; ma.onkeydown = e => e.stopPropagation();
+  d.append(ma);
+  if (v.private) th.append(el('span', 'ptag', '非公開'));
+  if (v.member){ th.append(el('span', 'mtag' + (kind === 'arch' ? (v.collab ? ' r two' : ' r') : ''), '會限 ↗')); ma.remove() }   // 會限嵌入播不了，也不能加入多視窗
+  d.onclick = () => { if (v.member) return openYT(v.id); pushed = true; location.hash = '#v=' + v.id };
+  d.onkeydown = e => { if (e.key === 'Enter') d.click() };
+  return d;
+}
+/* 聯動成員頭像：微微交疊，超過 5 位顯示「…」，點一下看完整名單 */
+function memberAv(p){
+  const who = memWho(p), a = el('span', 'av', initial(who.label)); a.style.cssText = avStyle(who.key); avatarize(a, who.key);
+  a.title = who.label; return a;
+}
+function partnerStack(ps, label = '聯動成員'){
+  const b = el('button', 'pstack'); b.setAttribute('aria-label', '查看' + label + '名單（' + ps.length + ' 位）');
+  ps.slice(0, 5).forEach(p => b.append(memberAv(p)));
+  if (ps.length > 5) b.append(el('span', 'pmore', '…'));
+  b.onclick = e => { e.stopPropagation(); showPartners(ps, label) };
+  b.onkeydown = e => e.stopPropagation();
+  return b;
+}
+function showPartners(ps, label){
+  const d = el('dialog', 'plist'), x = el('button', null, '關閉');
+  d.append(el('b', null, label + '（' + ps.length + ' 位）'));
+  ps.forEach(p => { const r = el('div', 'prow'); r.append(memberAv(p), el('span', null, memWho(p).label)); d.append(r) });
+  x.onclick = () => d.close(); d.append(x);
+  d.onclick = e => { if (e.target === d) d.close() };   // 點視窗外面也能關
+  d.onclose = () => d.remove();
+  document.body.append(d); d.showModal();
+}
+function toggleFav(id){
+  favs = isFav(id) ? favs.filter(x => x !== id) : [id, ...favs]; LS.set('hs_fav', favs);
+  document.querySelectorAll('[data-fav="' + id + '"]').forEach(b => b.classList.toggle('on', isFav(id)));
+  updateFavBtn();
+  if (viewMode === 'list' && page === 'favorites' && !query) render();
+}
+function updateFavBtn(){
+  const on = !!curId && isFav(curId), b = $('#btnFav');
+  b.classList.toggle('on', on); b.querySelector('span').textContent = on ? '已收藏' : '收藏';
+}
+
+/* ---- 月曆：選成員看哪幾天有開台，標示 3D LIVE／生日／新衣裝 ---- */
+let pinDay = true;   // 從月曆選了日期：即使有選成員也只看那一天
+try { const k = JSON.parse(sessionStorage.getItem('hs_day2')); if (k){ libDay = k.d || ''; pinDay = !!k.p; if (k.f) calF = k.f } } catch {}   // 重新整理後保留選的日期
+addEventListener('pagehide', () => { try { sessionStorage.setItem('hs_day2', JSON.stringify({ d: libDay, p: pinDay, f: calF })) } catch {} });
+const dayOf = v => Date.parse(v.start || '') ? ymd(Date.parse(v.start)) : (v.upload_date || '');
+const inMember = (v, ch) => v.ch === ch || (v.partners || []).some(p => sameName(p, ch));
+/* 只依 Holodex 主題（topic）判斷；可在 streams.json 的影片加 "event": ["3d"｜"bd"｜"outfit"｜"anniv"｜"sing"] 手動指定（空陣列＝不標示） */
+const EVENTS = [
+  ['3d', '✨', '3D LIVE'],
+  ['bd', '🎂', '生日'],
+  ['outfit', '👗', '新衣裝'],
+  ['anniv', '🎉', '週年'],
+  ['sing', '🎤', '歌回']
+];
+const TOPICS = { '3d': /^concert$/i, bd: /birthday/i, outfit: /^outfit_reveal$/i, anniv: /anniversary/i, sing: /^singing$/i };
+const eventsOf = v => Array.isArray(v.event) ? v.event : Object.keys(TOPICS).filter(k => TOPICS[k].test(v.topic || ''));
+/* 分層篩選：事務所 → 分部 → 小組 → 成員（可複選）。分類寫在 members.json 的 org／branch／unit */
+let calF = { org: '', branch: '', unit: '', picks: [] };
+const calLevel = f => roster.filter(r => (!f.org || r.org === f.org) && (!f.branch || r.branch === f.branch) && (!f.unit || r.unit === f.unit));
+const calNames = f => f.picks.length ? f.picks : f.org ? calLevel(f).map(r => r.name) : null;   // null＝全部
+const inCal = (v, f = calF) => { const n = calNames(f); return !n || n.some(x => inMember(v, x)) };
+const calReset = () => { calF = { org: '', branch: '', unit: '', picks: [] } };
+/* 月曆與資料庫共用的篩選：回傳 [收合鈕, 分層按鈕, 已選列]。f 直接改；toggle＝只開合，draw＝條件有變 */
+function filterUI(f, st, toggle, draw){
+  const foldBtn = () => {   // 篩選列：標籤限一行，複選成員只列前 2 位＋N
+    const names = f.picks.map(p => memWho(p).label), path = [f.org, f.branch, f.unit].filter(Boolean);
+    const tags = names.length ? [...names.slice(0, 2), ...(names.length > 2 ? ['+' + (names.length - 2)] : [])] : path.length ? path : ['全部'];
+    const b = el('button', 'cfold'); b.setAttribute('aria-expanded', st.open);
+    const box = el('span'); tags.forEach(t => box.append(el('em', null, t)));
+    b.insertAdjacentHTML('afterbegin', '<svg class="i" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg>');
+    b.append(el('b', null, '篩選'), box, el('i', null, st.open ? '▴' : '▾'));
+    b.onclick = () => { st.open = !st.open; toggle() };
+    return b;
+  };
+  const chips = (items, isOn, pick) => {
+    const row = el('div', 'chips');
+    for (const [val, txt] of items){ const b = el('button', isOn(val) ? 'on' : '', txt); b.setAttribute('aria-pressed', isOn(val)); b.onclick = () => { pick(val); draw() }; row.append(b) }
+    return row;
+  };
+  const filters = () => {
+    const box = el('div', 'cfil');
+    box.append(chips([['', '全部'], ...['Hololive', 'Holostar', 'mekPark', '官方'].map(x => [x, x])], v => f.org === v,
+      v => Object.assign(f, { org: v, branch: '', unit: '', picks: v ? f.picks : [] })));
+    if (!f.org) return box;
+    if (f.org === 'Hololive'){
+      box.append(chips([['', '全部'], ['JP', 'JP'], ['EN', 'EN'], ['ID', 'ID']], v => f.branch === v,
+        v => Object.assign(f, { branch: v, unit: '' })));
+      if (!f.branch) return box;
+    }
+    const units = [...new Set(calLevel({ ...f, unit: '' }).map(r => r.unit).filter(Boolean))];
+    if (units.length){
+      box.append(chips([['', '全部'], ...units.map(u => [u, u])], v => f.unit === v, v => Object.assign(f, { unit: v })));
+      if (!f.unit) return box;
+    }
+    const ms = calLevel(f);
+    if (!ms.length) box.append(el('small', null, '這個分類還沒有成員資料'));
+    else box.append(chips([['', '全部'], ...ms.map(r => [r.name, memWho(r.name).label])], v => v ? f.picks.includes(v) : !ms.some(r => f.picks.includes(r.name)),
+      v => { f.picks = !v ? f.picks.filter(x => !ms.some(r => r.name === x)) : f.picks.includes(v) ? f.picks.filter(x => x !== v) : [...f.picks, v] }));
+    return box;
+  };
+  const picked = () => {   // 跨分類已選的成員，點一下移除
+    if (!f.picks.length) return '';
+    const box = el('div', 'chips picked');
+    box.append(el('small', null, '已選'));
+    f.picks.forEach(p => { const b = el('button', 'on', memWho(p).label + ' ✕'); b.onclick = () => { f.picks = f.picks.filter(x => x !== p); draw() }; box.append(b) });
+    return box;
+  };
+  return [foldBtn(), ...(st.open ? [filters(), picked()] : [])];
+}
+const libFold = { open: false };
+const flash = q => {   // 按鍵回饋：重畫後讓新按鈕亮一下
+  const b = document.querySelector(q); if (!b) return;
+  b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 250);
+};
+const PAGE_SIZE = 30;
+let libPage = 0, libKey = '';
+function openCal(day){
+  const d = el('dialog', 'cal'); let y = +day.slice(0, 4), m = +day.slice(4, 6);
+  const f = { ...calF, picks: [...calF.picks] };
+  const cur = chFilter && roster.find(r => sameName(r.name, chFilter));   // 從成員頁進來的，預先選好
+  if (cur && !f.org) Object.assign(f, { org: cur.org, branch: cur.branch, unit: cur.unit, picks: [cur.name] });
+  const live = [...lives(), ...upcoming()], ids = new Set(live.map(v => v.id));
+  const all = [...live, ...videos.filter(v => !ids.has(v.id) && !/^(live|upcoming)$/.test(v.status || ''))];
+  const keys = new Map(all.map(v => [v, dayOf(v)]));   // 日期換算較慢，每支只算一次
+  let byDate = new Map();
+  const group = () => {
+    byDate = new Map();
+    for (const v of all) if (inCal(v, f)){ const k = keys.get(v); if (!byDate.has(k)) byDate.set(k, []); byDate.get(k).push(v) }
+  };
+  const info = el('div', 'cinfo'), st = { open: false };   // 篩選區預設收合
+  const showDay = () => {   // 只更新月曆下方
+    info.textContent = '';
+    const mine = byDate.get(day) || [];
+    info.append(el('b', null, dayLabel(day)));
+    if (!mine.length){ info.append(el('small', null, '這天沒有開台')); return }
+    if (f.picks.length !== 1) info.append(partnerStack([...new Set(mine.map(v => v.ch).filter(Boolean))], '當天開台者'));
+    const go = el('button', null, '查看直播');
+    go.onclick = () => { calF = { ...f, picks: [...f.picks] }; chFilter = ''; LS.set('hs_ch', ''); libDay = day; pinDay = true; d.close(); render() };
+    info.append(go);
+  };
+  const draw = () => {
+    d.textContent = ''; group();
+    const nav = el('div', 'chead'), prev = el('button', null, '‹'), next = el('button', null, '›');
+    const move = n => { const t = new Date(y, m - 1 + n, 1); y = t.getFullYear(); m = t.getMonth() + 1; draw() };
+    prev.setAttribute('aria-label', '上個月'); next.setAttribute('aria-label', '下個月');
+    prev.onclick = () => move(-1); next.onclick = () => move(1);
+    nav.append(prev, el('b', null, y + ' 年 ' + m + ' 月'), next);
+    const g = el('div', 'cgrid'), mm = String(m).padStart(2, '0');
+    [...'日一二三四五六'].forEach(w => g.append(el('small', null, w)));
+    for (let i = new Date(y, m - 1, 1).getDay(); i > 0; i--) g.append(el('span'));
+    const names = calNames(f), shown = names ? roster.filter(r => names.includes(r.name)) : roster;
+    for (let n = 1; n <= new Date(y, m, 0).getDate(); n++){
+      const dd = String(n).padStart(2, '0'), key = '' + y + mm + dd;
+      const vs = byDate.get(key) || [];
+      const marks = new Set(vs.flatMap(eventsOf));
+      if (shown.some(r => r.birthday === mm + '-' + dd)) marks.add('bd');
+      if (shown.some(r => r.anniversary === mm + '-' + dd)) marks.add('anniv');
+      const c = el('button', 'cday' + (key === day ? ' on' : '') + (key === ymd(Date.now()) ? ' today' : ''));
+      c.append(el('span', null, n));
+      const avs = el('span', 'cavs');
+      if (f.picks.length) {   // 超過 3 位：2 個頭像＋+N
+        const on = f.picks.filter(p => vs.some(v => inMember(v, p))), n2 = on.length > 3 ? 2 : on.length;
+        on.slice(0, n2).forEach(p => avs.append(memberAv(p)));
+        if (on.length > n2) avs.append(el('em', 'cplus', '+' + (on.length - n2)));
+      }
+      else if (vs.length) avs.append(el('i', 'cdot'));
+      c.append(avs, el('span', 'cmk', EVENTS.filter(e => marks.has(e[0])).map(e => e[1]).join('')));
+      c.setAttribute('aria-label', m + '月' + n + '日，' + vs.length + ' 場' + EVENTS.filter(e => marks.has(e[0])).map(e => '，' + e[2]).join(''));
+      c.disabled = key >= ymd(Date.now());   // 只能選昨天（含）以前
+      c.onclick = () => { g.querySelector('.cday.on')?.classList.remove('on'); c.classList.add('on'); day = key; showDay() };
+      g.append(c);
+    }
+    const x = el('button', 'cclose', '關閉'); x.onclick = () => d.close();
+    const latest = el('button', 'clatest', '最新（昨天）');
+    latest.onclick = () => { day = ymd(Date.now() - 864e5); y = +day.slice(0, 4); m = +day.slice(4, 6); draw() };
+    showDay();
+    d.append(...filterUI(f, st, draw, draw), nav, latest, g, el('small', 'clegend', EVENTS.map(e => e[1] + ' ' + e[2]).join('　')), info, x);
+  };
+  draw();
+  d.onclick = e => { if (e.target === d) d.close() };
+  d.onclose = () => d.remove();
+  document.body.append(d); d.showModal();
+}
+
+/* ---- 各頁面 ---- */
+function sec(cls, icon, title, items, kindFn, emptyMsg, count){
+  const s = el('section', 'sec'), h = el('h2', cls);
+  h.innerHTML = ico(icon); h.append(document.createTextNode(title));
+  if (count) h.append(el('span', 'cnt', items.length + ' 筆'));
+  s.append(h);
+  if (!items.length){ if (emptyMsg) s.append(el('div', 'empty', emptyMsg)) }
+  else { const g = el('div', 'grid'); items.forEach(v => g.append(mkCard(v, kindFn(v)))); s.append(g) }
+  return s;
+}
+const liveWait = () => liveStamp ? null : (liveMsg ? '' : '讀取中…');
+function liveMsgEl(){ return el('div', null, liveMsg) }
+
+/* 概要頁用的精簡橫列 */
+const ymdFmt = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });   // 格式器只建一次
+const ymd = t => ymdFmt.format(t).replace(/-/g, '');
+const dayLabel = u => u && u.length === 8 ? new Date(`${u.slice(0,4)}-${u.slice(4,6)}-${u.slice(6)}T12:00:00+08:00`).toLocaleDateString('zh-TW', { timeZone: TZ, month: 'long', day: 'numeric', weekday: 'long' }) : '日期不明';
+function mkRow(v, kind){
+  const d = el('div', 'row'); d.tabIndex = 0;
+  const th = el('div', 'rt'); th.style.cssText = avStyle(v.ch);
+  const img = el('img'); img.loading = 'lazy'; img.alt = ''; img.src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; img.onerror = () => { img.style.display = 'none' };
+  th.append(el('span', 'ghost', initial(v.ch)), img);
+  const b = el('div', 'rb');
+  b.append(el('b', null, v.title || v.id));
+  const when = kind === 'arch' ? '' : ' · ' + (kind === 'live' ? '開始於 ' : '預計 ') + fmtWhen(v.start);
+  b.append(el('small', null, (v.ch || '—') + (v.partners && v.partners.length ? ' × ' + v.partners.join('、') : '') + when));
+  if (v.summary) b.append(el('p', 'sm', v.summary));
+  const st = el('div', 'rs');
+  if (kind === 'live'){ const x = el('div', 'badge'); x.append(el('i'), document.createTextNode('LIVE')); st.append(x) }
+  else if (kind === 'up'){ const t = el('b'); t.dataset.t = Date.parse(v.start); t.textContent = cd(Math.round((Date.parse(v.start) - Date.now()) / 1000)); st.append(el('small', null, '距離開始'), t) }
+  else { if (v.duration_sec) st.append(el('b', null, fmtDur(v.duration_sec))); if (hasSubs.has(v.id)) st.append(el('span', 'stag', '字幕')); if (v.collab) st.append(el('span', 'stag', '聯動')) }
+  if (v.collab && kind !== 'arch') st.append(el('span', 'stag', '聯動'));
+  if (v.member) st.append(el('span', 'stag', '會限 ↗'));
+  d.append(th, b, st);
+  d.onclick = () => { if (v.member) return openYT(v.id); pushed = true; location.hash = '#v=' + v.id };
+  d.onkeydown = e => { if (e.key === 'Enter') d.click() };
+  return d;
+}
+
+function mkNews(n){
+  const d = el('article', 'nw');
+  d.append(el('small', null, [n.date, n.ch].filter(Boolean).join(' · ')), el('b', null, n.title || ''), el('p', null, n.text || ''));
+  if (n.id && /^[\w-]{11}$/.test(n.id)){ d.classList.add('lk'); d.onclick = () => { pushed = true; location.hash = '#v=' + n.id } }
+  return d;
+}
+
+function members(){
+  const m = new Map();
+  for (const v of videos) if (v.ch){ const o = m.get(v.ch) || { n: 0, live: false }; o.n++; m.set(v.ch, o) }
+  for (const v of liveList) if (v.ch){ const o = m.get(v.ch) || { n: 0, live: false }; if (v.status === 'live') o.live = true; m.set(v.ch, o) }
+  return [...m].sort((a, b) => a[0].localeCompare(b[0], 'zh-Hant'));
+}
+
+/* 單排大卡片（寬螢幕兩欄），放大後換高解析縮圖，沒有就退回原本的 */
+function bigGrid(s, items){
+  const g = s.querySelector('.grid'); if (!g) return;
+  g.classList.add('one');
+  g.querySelectorAll('.thumb img').forEach((img, i) => {
+    const low = img.src, back = () => { img.onload = null; img.onerror = () => { img.style.display = 'none' }; img.src = low };
+    img.onerror = back; img.onload = () => { if (img.naturalWidth <= 120) back() };
+    img.src = 'https://i.ytimg.com/vi/' + items[i].id + '/maxresdefault.jpg';
+  });
+}
+const homeF = { org: '', branch: '', unit: '', picks: [] }, homeFold = { open: false };   // 今日直播的篩選，和資料庫分開記
+function render(){
+  fixCh();
+  const root = $('#pageBody'); root.textContent = '';
+  const act = query ? '' : page;
+  document.querySelectorAll('#side button,#bottom button').forEach(b => b.classList.toggle('on', viewMode === 'list' && b.dataset.p === act));
+  updateFavBtn(); layoutChat();
+  if (viewMode === 'watch' && curId) showInfo(curId);
+  if (viewMode === 'multi') mLabels();
+  mMarks();
+  if (viewMode !== 'list') return;
+  const wait = liveWait();
+
+  if (query){
+    const r = searchAll();
+    root.append(sec('', 'search', '搜尋「' + $('#q').value.trim() + '」', r, kindOf, '找不到相符的成員或影片', true));
+  } else if (page === 'home'){
+    const b = el('div', 'banner');
+    b.innerHTML = '<h2>holo Stream Hub<small id="today"></small></h2>';
+    const orbs = el('div', 'orbs');
+    members().slice(0, 12).forEach(([ch]) => { const o = el('span', 'orb', initial(ch)); o.style.cssText = avStyle(ch); avatarize(o, ch); orbs.append(o) });
+    b.append(orbs); root.append(b);
+    const today = ymd(Date.now()), liveIds = new Set(liveList.map(v => v.id));
+    const endDay = v => Date.parse(v.start || '') && v.duration_sec ? ymd(Date.parse(v.start) + v.duration_sec * 1000) : dayOf(v);   // 跨日直播算結束那天
+    const t = el('div', 'ltools'), fbox = el('div', 'lfil'); fbox.append(...filterUI(homeF, homeFold, render, render)); t.append(fbox); root.append(t);
+    const narrowed = !!calNames(homeF);
+    for (const [cls, icon, title, list, empty] of [
+      ['live', 'radio', '正在直播', lives(), wait ?? '目前沒有直播'],
+      ['soon', 'clock', '即將開始', upcoming().filter(v => rosterHit(v.ch)?.org === '官方' || Date.parse(v.start) <= Date.now() + 30 * 864e5), wait ?? '目前沒有預約的直播'],
+      ['', 'hist', '已結束', videos.filter(v => !liveIds.has(v.id) && !/^(live|upcoming)$/.test(v.status || '') && endDay(v) === today).sort((x, y) => timeOf(y) - timeOf(x)), '今天還沒有結束的直播']]){
+      const a = list.filter(v => inCal(v, homeF)), sc = sec(cls, icon, title, a, kindOf, narrowed && list.length ? '沒有符合條件的影片' : empty, true);
+      bigGrid(sc, a); root.append(sc);
+    }
+    root.append(liveMsgEl()); root.lastChild.id = 'liveMsg';
+    setToday();
+  } else if (page === 'members'){
+    const s = el('section', 'sec'), h = el('h2'); h.innerHTML = ico('users') + '成員'; s.append(h);
+    const ms = members();
+    if (!ms.length) s.append(el('div', 'empty', '還沒有成員資料（影片清單需要有 ch 頻道名稱欄位）'));
+    else {
+      const g = el('div', 'grid');
+      for (const [ch, o] of ms){
+        const c = el('article', 'card mem'); c.tabIndex = 0;
+        const av = el('span', 'av', initial(ch)); av.style.cssText = avStyle(ch); avatarize(av, ch);
+        const nm = el('b', null, ch);
+        c.append(av, nm, el('small', null, o.n + ' 支存檔'));
+        if (o.live) c.append(el('small', 'live', '● 直播中'));
+        c.onclick = () => { pinDay = false; calReset(); chFilter = ch; LS.set('hs_ch', chFilter); go('library') };
+        c.onkeydown = e => { if (e.key === 'Enter') c.click() };
+        g.append(c);
+      }
+      s.append(g);
+    }
+    root.append(s);
+  } else if (page === 'recent'){
+    const s = el('section', 'sec'), h = el('h2'); h.innerHTML = ico('cal') + '近期直播概要'; s.append(h);
+    const liveIds = new Set(liveList.map(v => v.id));
+    const newest = (x, y) => (y.upload_date || '').localeCompare(x.upload_date || '');
+    const cutoff = ymd(Date.now() - 14 * 864e5);
+    let R = videos.filter(v => !liveIds.has(v.id) && (v.upload_date || '') >= cutoff).sort(newest), note = '新聞、正在直播、即將開始，以及最近 14 天的存檔（有摘要的會顯示在標題下）';
+    if (!R.length && videos.length){ R = videos.filter(v => !liveIds.has(v.id)).sort(newest).slice(0, 10); note = '新聞、正在直播、即將開始，以及最新的 10 支存檔（有摘要的會顯示在標題下）' }
+    s.append(el('div', 'subnote', note));
+    if (newsList.length){ s.append(el('div', 'day', '新聞')); newsList.slice(0, 8).forEach(n => s.append(mkNews(n))) }
+    const L = lives(), U = upcoming();
+    if (L.length){ s.append(el('div', 'day', '正在直播')); const r = el('div', 'rows'); L.forEach(v => r.append(mkRow(v, 'live'))); s.append(r) }
+    if (U.length){
+      let day = '', r = null;
+      for (const v of U){
+        const dk = '即將開始 · ' + fmtDay(v.start);
+        if (dk !== day){ day = dk; s.append(el('div', 'day', dk)); r = el('div', 'rows'); s.append(r) }
+        r.append(mkRow(v, 'up'));
+      }
+    }
+    let day = '', r = null;
+    for (const v of R){
+      const dk = '存檔 · ' + dayLabel(v.upload_date);
+      if (dk !== day){ day = dk; s.append(el('div', 'day', dk)); r = el('div', 'rows'); s.append(r) }
+      r.append(mkRow(v, 'arch'));
+    }
+    if (!newsList.length && !L.length && !U.length && !R.length) s.append(el('div', 'empty', wait ?? '目前沒有直播，也還沒有存檔'));
+    root.append(s); root.append(liveMsgEl()); root.lastChild.id = 'liveMsg';
+  } else if (page === 'music'){
+    const seen = new Set(), M = [];
+    for (const v of [...lives(), ...upcoming(), ...videos.slice().sort((x, y) => (y.upload_date || '').localeCompare(x.upload_date || ''))])
+      if (!seen.has(v.id) && isMusic(v)){ seen.add(v.id); M.push(v) }
+    const s = sec('', 'music', '音樂', M, kindOf, '還沒有音樂相關的影片（標題要有「歌」「ライブ」「cover」等字，或在 streams.json 的影片加 "music": true）', true);
+    s.querySelector('h2').after(el('div', 'subnote', '歌枠、歌ってみた、ライブ等，依標題自動挑出'));
+    root.append(s);
+  } else if (page === 'favorites'){
+    const a = favs.map(byId).filter(Boolean);
+    root.append(sec('', 'heart', '收藏', a, kindOf, '還沒有收藏，點卡片右下角的愛心加入'));
+  } else if (page === 'history'){
+    const a = hist.map(byId).filter(Boolean);
+    root.append(sec('', 'hist', '觀看紀錄', a, kindOf, '尚無觀看紀錄'));
+  } else if (page === 'library'){
+    collabOnly = false; pFilter = ''; if (order !== 'old') order = 'new';   // 排序只在「全部日期」時可選；不再提供聯動篩選
+    if (chFilter){   // 從成員頁點進來：轉成同一套篩選
+      const r = roster.find(x => sameName(x.name, chFilter));
+      calF = { org: r?.org || '', branch: r?.branch || '', unit: r?.unit || '', picks: [r?.name || chFilter] };
+      chFilter = ''; LS.set('hs_ch', '');
+    }
+    const vDay = v => Date.parse(v.start || '') ? ymd(Date.parse(v.start)) : (v.upload_date || '');   // 有開播時間就換算台北日期
+    const shift = (d, n) => ymd(Date.parse(`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}T12:00:00+08:00`) + n * 864e5);
+    const yesterday = ymd(Date.now() - 864e5), today = ymd(Date.now()), day = libDay || yesterday;
+    const byDay = pinDay;   // 有選成員／聯動篩選時看全部日期
+    const liveIds = new Set(liveList.map(v => v.id));
+    let a = view().filter(v => !liveIds.has(v.id) && !/^(live|upcoming)$/.test(v.status || ''));
+    a = a.filter(v => inCal(v));
+    if (byDay) a = a.filter(v => vDay(v) === day);
+    if (byDay) a = [...[...lives(), ...upcoming()].filter(v => dayOf(v) === day && inCal(v) && (!query || hit(v)) && (!chFilter || inMember(v, chFilter)) && (!collabOnly || v.collab) && (!pFilter || (v.partners || []).includes(pFilter))), ...a];
+    const dir = !byDay && order === 'old' ? -1 : 1;   // 單日固定新→舊
+    a.sort((x, y) => (timeOf(y) - timeOf(x)) * dir);   // 直播中的和存檔一起照時間排
+    const key = [day, byDay, order, JSON.stringify(calF), query].join();
+    if (key !== libKey){ libKey = key; libPage = 0 }   // 條件一變就回第 1 頁
+    const total = a.length, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    libPage = Math.min(libPage, pages - 1);
+    a = a.slice(libPage * PAGE_SIZE, (libPage + 1) * PAGE_SIZE);
+    const s = sec('', 'lib', '資料庫', a, kindOf, null, true);
+    bigGrid(s, a);
+    if (!videos.length){ const e = el('div', 'empty'); e.innerHTML = '還沒有清單。等排程產生 <code>streams.json</code>。'; s.append(e) }
+    else if (!a.length) s.append(el('div', 'empty', byDay ? '這一天沒有已結束的直播' : '沒有符合條件的影片'));
+    s.querySelector('.cnt').textContent = total + ' 筆';
+    if (pages > 1){
+      const bar = el('div', 'dbar pager'), prev = el('button', null, '‹'), next = el('button', null, '›'), sel = el('select');
+      prev.setAttribute('aria-label', '上一頁'); next.setAttribute('aria-label', '下一頁'); sel.setAttribute('aria-label', '選擇頁數');
+      for (let n = 0; n < pages; n++){ const o = el('option', null, '第 ' + (n + 1) + ' / ' + pages + ' 頁'); o.value = n; sel.append(o) }
+      sel.value = libPage; prev.disabled = !libPage; next.disabled = libPage >= pages - 1;
+      const goPage = n => { libPage = n; render(); $('#pageBody').scrollIntoView(); window.scrollTo(0, 0) };
+      prev.onclick = () => goPage(libPage - 1); next.onclick = () => goPage(libPage + 1); sel.onchange = () => goPage(+sel.value);
+      bar.append(prev, sel, next); s.append(bar);
+    }
+    const t = el('div', 'ltools');
+    const fbox = el('div', 'lfil'); fbox.append(...filterUI(calF, libFold, render, render)); t.append(fbox);
+    s.querySelector('h2').after(t);
+    const mode = el('div', 'dmode'), seg = el('div', 'seg');
+    for (const [one, txt] of [[true, '指定日期'], [false, '全部日期']]){
+      const b = el('button', pinDay === one ? 'on' : '', txt); b.setAttribute('aria-pressed', pinDay === one);
+      b.onclick = () => { pinDay = one; render() }; seg.append(b);
+    }
+    const latest = el('button', 'dlatest', '最新'); latest.onclick = () => { libDay = yesterday; pinDay = true; render(); flash('.dlatest') };
+    mode.append(seg, latest);
+    const bar = el('div', 'dbar');
+    if (byDay){
+      const prev = el('button', null, '‹'), next = el('button', null, '›'), pick = el('button', 'dpick');
+      prev.setAttribute('aria-label', '前一天'); next.setAttribute('aria-label', '後一天');
+      prev.onclick = () => { libDay = shift(day, -1); render() };
+      next.onclick = () => { libDay = shift(day, 1); render() };
+      next.disabled = day >= yesterday;
+      pick.onclick = () => openCal(day);
+      pick.append(el('b', null, (day === yesterday ? '昨天 · ' : day === today ? '今天 · ' : '') + dayLabel(day) + ' ▾'));
+      bar.append(prev, pick, next);
+    } else {   // 全部日期：日期列換成排序鈕
+      const sort = el('button', 'dsort', order === 'old' ? '舊 → 新' : '新 → 舊'); sort.setAttribute('aria-label', '切換排序');
+      sort.onclick = () => { order = order === 'old' ? 'new' : 'old'; LS.set('hs_order', order); render(); flash('.dsort') };
+      seg.after(sort);   // 緊接在「全部日期」右邊
+    }
+    t.after(mode); if (byDay) mode.after(bar);
+    root.append(s);
+  }
+  $('#btnAuto').classList.toggle('on', autoMini);
+  tick();
+}
+const setToday = () => { const t = $('#today'); if (t) t.textContent = '今天 ' + new Date().toLocaleDateString('zh-TW', { timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }) };
+setInterval(setToday, 60000);
+
+/* ---- 導覽 ---- */
+for (const box of [$('#side'), $('#bottom')])
+  for (const [p, txt, ic] of NAV){ const b = el('button'); b.dataset.p = p; b.innerHTML = ico(ic) + '<span>' + txt + '</span>'; b.onclick = () => go(p); box.append(b) }
+function go(p){
+  query = ''; $('#q').value = '';
+  if (location.hash === '#' + p || (!location.hash && p === 'home')) route(); else location.hash = '#' + p;
+  window.scrollTo(0, 0);
+}
+$('#logo').onclick = () => go('home');
+$('#btnFavs').onclick = () => go('favorites');
+$('#btnHist').onclick = () => go('history');
+$('#q').oninput = e => {
+  query = e.target.value.trim().toLowerCase();
+  if (viewMode !== 'list') location.hash = '#' + page; else render();
+};
+
+/* ---- 路由：清單頁 / 播放頁（用網址 # 切換，手機返回鍵可回清單） ---- */
+let theater = LS.get('hs_theater', false);
+const applyBody = () => { document.body.className = 'v-' + viewMode + (theater ? ' theater' : ''); $('#btnTheater').classList.toggle('on', theater); $('#btnTheater').textContent = theater ? '✕ 退出劇場' : '劇場模式' };
+/* 劇場模式同時進入瀏覽器全螢幕（網址列才會收起來）；iPhone Safari 不支援網頁全螢幕，會自動略過 */
+let fsMine = false;
+const fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+const fsCall = (o, a, b) => { const f = o[a] || o[b]; if (!f) return; try { const r = f.call(o); r && r.catch && r.catch(() => {}) } catch {} };
+const setTheater = on => {
+  theater = on; LS.set('hs_theater', on); applyBody(); window.scrollTo(0, 0);
+  if (on) fsCall(document.documentElement, 'requestFullscreen', 'webkitRequestFullscreen');
+  else { fsMine = false; if (fsOn()) fsCall(document, 'exitFullscreen', 'webkitExitFullscreen') }
+};
+for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(ev, () => {
+  if (fsOn() === document.documentElement) fsMine = true;
+  else if (!fsOn() && fsMine){ fsMine = false; if (theater) setTheater(false) }   // 在全螢幕裡按 Esc／手勢退出：一起退出劇場模式
+});
+$('#btnTheater').onclick = () => setTheater(!theater);
+
+addEventListener('keydown', e => { if (e.key === 'Escape' && theater && viewMode === 'watch' && !$('#dlg').open) setTheater(false) });
+function route(){
+  const m = location.hash.match(/^#v=([\w-]{11})$/);
+  const mm = location.hash.match(/^#m=([\w-]{11}(?:,[\w-]{11})*)$/);
+  viewMode = m ? 'watch' : mm ? 'multi' : 'list';
+  if (mm){
+    mIds = [...new Set(mm[1].split(','))].slice(0, mMax());
+    pending = null; if (started){ try { player.stopVideo() } catch {} started = false }
+    applyBody(); updateMini(); render(); mSync(); return;
+  }
+  mClear();
+  if (!m){ const p = location.hash.slice(1); page = VIEWS.includes(p) ? p : 'home' }
+  applyBody();
+  if (m && (m[1] !== curId || !started)) play(m[1]);
+  updateMini(); render();
+  if (m) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+$('#btnBack').onclick = () => { if (pushed) history.back(); else location.hash = '#' + page };
+
+/* 用 replace 換網址，聊天室才不會在瀏覽紀錄裡多塞一筆（否則返回鍵會按不動） */
+const mFrame = u => { const f = $('#mYt'); try { f.contentWindow.location.replace(u) } catch { f.src = u } };
+/* ---- 多視窗：網址 #m=ID,ID ；只有主畫面有聲音，聊天室／PTT 跟著主畫面 ---- */
+let mIds = [], mMain = '', mTab = 'yt', mChatFor = '', mChatOn = true;
+const mCells = new Map();   // id -> { el, player, ready, ended }
+const isPhone = () => matchMedia('(max-width:719px)').matches;
+const mMax = () => isPhone() ? 2 : Infinity;
+const mName = id => { const v = byId(id); return v ? (v.ch || v.title || id) : id };
+
+function mAudio(){
+  for (const [id, c] of mCells){
+    const main = id === mMain;
+    c.el.classList.toggle('main', main);
+    c.el.querySelector('.mset').textContent = main ? '🔊 主畫面' : '設為主畫面';
+    if (!c.ready) continue;
+    try { if (main){ c.player.unMute(); if (!mPaused) c.player.playVideo() } else c.player.mute() } catch {}
+  }
+}
+function mSetMain(id){ mMain = id; mAudio(); mLoadChat(); mLoadSubs(); mLayout(); mShowOff() }
+/* ---- 連動：同步對時、全部播放／暫停 ---- */
+let mOff = LS.get('hs_sync', {}), mBig = LS.get('hs_big', false), mPaused = false;
+const mStart = id => { const t = Date.parse(byId(id)?.start || ''); return t ? t / 1000 : null };
+const mBase = id => { const a = mStart(mMain), b = mStart(id); return a && b ? a - b : 0 };   // 開播時間差
+function mShowOff(){
+  for (const [id, c] of mCells){ const n = c.el.querySelector('.moff small'), v = (mOff[id] || 0) - (mOff[mMain] || 0); n.textContent = (v > 0 ? '+' : '') + v.toFixed(1) }
+}
+function mSeek(id){
+  const m = mCells.get(mMain), c = mCells.get(id);
+  if (id === mMain || !m?.ready || !c?.ready) return;
+  c.player.seekTo(Math.max(0, m.player.getCurrentTime() + mBase(id) + (mOff[id] || 0) - (mOff[mMain] || 0)), true);
+  if (mPaused) c.player.pauseVideo(); else c.player.playVideo();
+}
+$('#mSyncBtn').onclick = () => {
+  for (const id of mCells.keys()) mSeek(id);
+  if ([...mCells.keys()].some(id => !mStart(id))) $('#mWarn').textContent = '有影片沒有開播時間：請用「微調」手動對齊後按「記住目前位置」';
+};
+$('#mPlay').onclick = () => { mPaused = false; for (const c of mCells.values()) if (c.ready) c.player.playVideo() };
+$('#mPause').onclick = () => { mPaused = true; for (const c of mCells.values()) if (c.ready) c.player.pauseVideo() };
+$('#mFine').onclick = () => {
+  const on = $('#mGrid').classList.toggle('fine'); $('#mFine').classList.toggle('on', on); $('#mKeep').hidden = !on; mShowOff();
+};
+$('#mKeep').onclick = () => {   // 先把各視角手動拉到同一刻，再記下彼此的差距
+  const m = mCells.get(mMain); if (!m?.ready) return;
+  const t = m.player.getCurrentTime();
+  for (const [id, c] of mCells) if (id !== mMain && c.ready) mOff[id] = c.player.getCurrentTime() - t - mBase(id) + (mOff[mMain] || 0);
+  LS.set('hs_sync', mOff); mShowOff(); $('#mWarn').textContent = '已記住目前的對齊位置';
+};
+$('#mBig').onclick = () => { mBig = !mBig; LS.set('hs_big', mBig); mLayout() };
+let mCues = [], mSubFor = '';
+function mOpts(){   // 和單一影片頁共用同一組勾選
+  document.querySelectorAll('#mSub [data-s]').forEach(b => b.checked = $('#' + b.dataset.s).checked);
+  const c = $('#mSub').classList;
+  c.toggle('hja', !$('#showJa').checked); c.toggle('hzh', !$('#showZh').checked); c.toggle('off', !$('#showSubs').checked);
+}
+document.querySelectorAll('#mSub [data-s]').forEach(b => b.onchange = () => { const o = $('#' + b.dataset.s); o.checked = b.checked; o.dispatchEvent(new Event('change')); mOpts() });
+async function mLoadSubs(){
+  const id = mMain;
+  if (id === mSubFor) return;
+  mSubFor = id; mCues = []; $('#mSub').hidden = true;
+  const c = id ? await getSubs(id) : null;
+  if (id !== mMain) return;
+  mCues = isStream(id) ? [] : c || [];
+  $('#mSub').hidden = !mCues.length;
+  $('#mSub .ja').textContent = $('#mSub .zh').textContent = '';
+  mOpts(); mLoadChat();
+}
+setInterval(() => {
+  const p = mCells.get(mMain);
+  if (viewMode !== 'multi' || !mCues.length || !p || !p.ready) return;
+  let i; try { i = findCue(p.player.getCurrentTime(), mCues) } catch { return }
+  const c = mCues[i];
+  for (const k of ['ja', 'zh']){ const e = $('#mSub .' + k), t = c ? c[k] || '' : ''; if (e.textContent !== t) e.textContent = t }
+}, 300);
+function mLabels(){
+  if (isStream(mMain) && mCues.length){ mCues = []; $('#mSub').hidden = true }
+  for (const [id, c] of mCells){
+    const v = byId(id), s = c.el.querySelector('.mbar2 span');
+    s.textContent = (c.ended ? (isStream(id) ? '【已下播】' : '【播畢】') : '') + mName(id); s.title = v ? v.title || '' : '';
+  }
+}
+function mMake(id){
+  const d = el('div', 'mcell'), wrap = el('div', 'mvid'), slot = el('div'), bar = el('div', 'mbar2');
+  const set = el('button', 'mset'), x = el('button', null, '✕'); x.title = '移除';
+  set.onclick = () => mSetMain(id); x.onclick = () => mOpen(mIds.filter(i => i !== id));
+  const off = el('div', 'moff'), num = el('small');
+  for (const [t, v] of [['−0.5', -0.5], ['+0.5', 0.5]]){
+    const b = el('button', null, t); b.onclick = () => { mOff[id] = (mOff[id] || 0) + v; LS.set('hs_sync', mOff); mShowOff(); mSeek(id) }; off.append(b);
+  }
+  off.insertBefore(num, off.lastChild);
+  wrap.append(slot); bar.append(el('span'), off, set, x); d.append(wrap, bar); $('#mGrid').append(d);
+  const c = { el: d, player: null, ready: false, ended: false }; mCells.set(id, c);
+  c.player = new YT.Player(slot, {
+    videoId: id, playerVars: { playsinline: 1, rel: 0, autoplay: 1, mute: 1 },
+    events: {
+      onReady: () => { c.ready = true; mAudio(); mShowOff() },
+      onStateChange: e => { c.ended = e.data === 0; mLabels() }
+    }
+  });
+}
+function mSync(){   // 只增刪格子，不搬動既有的 iframe（搬動會重新載入）
+  if (viewMode !== 'multi' || !apiReady) return;
+  for (const [id, c] of mCells) if (!mIds.includes(id)){ try { c.player.destroy() } catch {} c.el.remove(); mCells.delete(id) }
+  for (const id of mIds) if (!mCells.has(id)) mMake(id);
+  if (!mIds.includes(mMain)) mMain = mIds[0] || '';
+  mLabels(); mAudio(); mLayout(); mLoadChat(); mLoadSubs();
+}
+const mPortrait = () => matchMedia('(max-width:900px) and (orientation:portrait)').matches;
+function mLayout(){
+  if (viewMode !== 'multi') return;
+  // 直式固定顯示聊天室，但不改掉使用者的開關設定，轉回橫向時維持原本大小
+  $('#multi').classList.toggle('nochat', !mChatOn && !mPortrait());
+  mLoadChat();
+  const g = $('#mGrid'), n = mCells.size; if (!n) return;
+  $('#mWarn').textContent = n > 6 ? '畫面較多，可能會卡頓' : '';
+  $('#mBig').classList.toggle('on', mBig); g.style.alignItems = ''; for (const c of mCells.values()) c.el.style.gridColumn = c.el.style.gridRow = '';
+  if (innerWidth <= 900 && innerHeight >= innerWidth){   // 直式：單欄
+    g.style.gridTemplateColumns = n < 2 ? 'minmax(0,1fr)' : 'minmax(0,min(100%,calc((100dvh - 320px)*8/9)))'; return }
+  // 一律以格子區實際的寬高計算，保證不用捲動就看得到全部
+  const W = g.clientWidth - 2, H = g.clientHeight - 2, gap = 8, BAR = g.querySelector('.mbar2').offsetHeight + 3;
+  const fill = n > 1 && matchMedia('(orientation:landscape) and (max-height:600px)').matches;   // 手機橫向：塞滿寬度，超出的上下滑
+  if (mBig && n > 1){
+    const side = Math.floor(Math.max(80, Math.min(W * .3, ((H - gap * (n - 2)) / (n - 1) - BAR) * 16 / 9)));
+    const big = Math.floor(fill ? W - gap - side : Math.min(W - gap - side, (H - BAR) * 16 / 9));
+    g.style.gridTemplateColumns = `${big}px ${side}px`; g.style.alignItems = 'start';
+    for (const [id, c] of mCells){ const m = id === mMain; c.el.style.gridColumn = m ? '1' : '2'; c.el.style.gridRow = m ? `1 / span ${n - 1}` : 'auto' }
+    return;
+  }
+  let cols = Math.ceil(Math.sqrt(n));   // 2→2欄、3–4→2欄、5–9→3欄
+  cols = Math.max(1, Math.min(cols, Math.floor((W - 16 + gap) / (240 + gap))));
+  const rows = Math.ceil(n / cols);
+  const wide = (W - gap * (cols - 1)) / cols;
+  const w = fill ? wide : Math.min(wide, ((H - gap * (rows - 1)) / rows - BAR) * 16 / 9);
+  g.style.gridTemplateColumns = `repeat(${cols},${Math.floor(Math.max(80, w))}px)`;
+}
+// 格子區大小一變（工具列換行、聊天室開關、轉向）就重算
+new ResizeObserver(() => { if (!mPortrait()) mLayout() }).observe($('#mGrid'));
+addEventListener('resize', mLayout);
+
+async function mLoadChat(){
+  const id = mMain;
+  if (viewMode !== 'multi' || (!mChatOn && !mPortrait()) || !id) return;
+  const tab = mTab === 'sub' && mPortrait() && mCues.length ? 'sub' : isStream(id) && mTab !== 'ptt' ? 'yt' : 'ptt';
+  $('#mChat').classList.toggle('sub', tab === 'sub');   // 存檔沒有 YouTube 即時聊天室，只顯示 PTT
+  $('#mYt').hidden = tab !== 'yt'; $('#mPtt').hidden = tab !== 'ptt'; $('#mPop').hidden = tab !== 'yt';
+  document.querySelectorAll('[data-m]').forEach(b => { b.hidden = (b.dataset.m === 'yt' && !isStream(id)) || (b.dataset.m === 'sub' && !mCues.length); b.classList.toggle('on', b.dataset.m === tab) });
+  if (tab !== 'yt' && mChatFor){ mChatFor = ''; mFrame('about:blank') }
+  if (tab === 'sub') return;
+  if (tab === 'yt'){
+    if (mChatFor === id) return;
+    mChatFor = id; $('#mPop').href = 'https://www.youtube.com/live_chat?is_popout=1&v=' + id;
+    mFrame('https://www.youtube.com/live_chat?v=' + id + '&embed_domain=' + encodeURIComponent(location.hostname) + '&dark_theme=1');
+    return;
+  }
+  const j = await fetchPtt(id); if (id !== mMain) return;
+  const body = $('#mPtt'), stick = body.scrollHeight - body.scrollTop - body.clientHeight < 40 || body.dataset.id !== id;
+  body.textContent = ''; body.dataset.id = id;
+  if (!j) body.append(el('div', 'nosub', '這場還沒有 PTT 推文'));
+  else for (const [sec, g, x, uid, rt] of j.p){
+    const d = el('div', 'pu'); d.append(el('span', 'tg ' + (g === '推' ? 'p' : g === '噓' ? 'd' : 'n'), g));
+    if (uid) d.append(el('span', 'ui', uid));
+    d.append(el('span', 'tx', x), el('small', null, rt || mmss(sec))); body.append(d);
+  }
+  if (stick) body.scrollTop = body.scrollHeight;
+}
+function mClear(){
+  for (const c of mCells.values()){ try { c.player.destroy() } catch {} c.el.remove() }
+  mCells.clear(); mChatFor = ''; mFrame('about:blank');
+}
+function mOpen(ids){
+  if (!ids.length){ location.hash = '#home'; return }
+  const h = '#m=' + ids.join(',');
+  mChosen.clear(); mMarks();
+  if (viewMode === 'multi'){ history.replaceState(history.state, '', h); route() }
+  else { pushed = true; location.hash = h }
+}
+const mChosen = new Set();
+const isStream = id => liveList.some(v => v.id === id);
+function mFill(){   // 直播中／預約排前面，接著是資料庫（最新 50 支；更舊的用搜尋找）
+  const list = $('#mList'), max = mMax(), q = $('#mFind').value.trim().toLowerCase(); list.textContent = '';
+  const ok = v => !q || ((v.title || v.id) + ' ' + (v.ch || '')).toLowerCase().includes(q);
+  const row = id => {
+    const v = byId(id) || { id }, l = el('label'), c = el('input'); c.type = 'checkbox'; c.value = id; c.checked = mChosen.has(id);
+    c.onchange = () => { if (!c.checked) mChosen.delete(id); else if (mChosen.size < max) mChosen.add(id); else c.checked = false };
+    const tag = v.status === 'live' ? '🔴 ' : v.status === 'upcoming' ? '預約 ' : '';
+    l.append(c, el('span', null, tag + [v.ch, v.title || id, fmtDate(v.upload_date)].filter(Boolean).join('｜'))); list.append(l);
+  };
+  const S = [...lives(), ...upcoming()].filter(ok).map(v => v.id);
+  const A = videos.filter(v => !isStream(v.id) && ok(v)).sort((x, y) => (y.upload_date || '').localeCompare(x.upload_date || '')).slice(0, 50).map(v => v.id);
+  const picked = [...mChosen].filter(id => !S.includes(id) && !A.includes(id) && ok(byId(id) || { id }));
+  [...picked, ...S, ...A].forEach(row);
+  if (!list.firstChild) list.append(el('div', 'nosub', q ? '找不到影片' : '目前沒有影片，可以在下面貼網址'));
+}
+function mPick(){
+  const max = mMax(); $('#mUrl').value = ''; $('#mFind').value = '';
+  $('#mLimit').textContent = max === Infinity ? '' : '手機最多 ' + max + ' 支';
+  if (viewMode === 'multi'){ mChosen.clear(); mIds.forEach(id => mChosen.add(id)) }
+  mFill(); $('#mdlg').showModal();
+}
+$('#mFind').oninput = mFill;
+function mMarks(){   // 卡片上的勾選狀態與底部「開始觀看」列
+  document.querySelectorAll('[data-add]').forEach(b => { const on = mChosen.has(b.dataset.add); b.classList.toggle('on', on); b.textContent = on ? '✓' : '⊞'; b.closest('.card').classList.toggle('sel', on) });
+  $('#mSel').hidden = !mChosen.size || viewMode !== 'list';
+  $('#mSelN').textContent = '已選 ' + mChosen.size + ' 支';
+}
+function mToggleSel(id){
+  if (mChosen.has(id)) mChosen.delete(id);
+  else if (mChosen.size < mMax()) mChosen.add(id);
+  else alert('手機最多 ' + mMax() + ' 支');
+  mMarks();
+}
+$('#mSelGo').onclick = () => mOpen([...mChosen].slice(0, mMax()));
+$('#mSelClear').onclick = () => { mChosen.clear(); mMarks() };
+$('#mAdd').onclick = mPick;
+// 點按回饋：按鈕亮一下，並用文字說明做了什麼
+let mHitT;
+$('#mTools').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 250);
+  const msg = { mPlay: '已全部播放', mPause: '已全部暫停', mSyncBtn: '已同步對時' }[b.id], w = $('#mWarn');
+  if (!msg || (b.id === 'mSyncBtn' && w.textContent.startsWith('有影片'))) return;
+  w.textContent = msg; clearTimeout(mHitT); mHitT = setTimeout(() => { if (w.textContent === msg) w.textContent = '' }, 1500);
+});
+$('#mCancel').onclick = () => $('#mdlg').close();
+$('#mGo').onclick = () => {
+  const picked = [...mChosen];
+  const typed = parseInput($('#mUrl').value.trim().split(/[\s,]+/).join('\n')).map(v => v.id);
+  const ids = [...new Set([...picked, ...typed])].slice(0, mMax());
+  if (!ids.length) return;
+  $('#mdlg').close(); mOpen(ids);
+};
+$('#mToggle').onclick = () => {
+  mChatOn = !mChatOn; $('#mToggle').classList.toggle('on', mChatOn); $('#multi').classList.toggle('nochat', !mChatOn);
+  if (!mChatOn){ mChatFor = ''; mFrame('about:blank') } else mLoadChat();
+  mLayout();
+};
+document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mTab = b.dataset.m; mLoadChat() });
+setInterval(() => { if (viewMode === 'multi' && (mTab === 'ptt' || !isStream(mMain)) && !document.hidden) mLoadChat() }, 60000);
+
+/* ---- YouTube player ---- */
+const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+window.onYouTubeIframeAPIReady = () => { apiReady = true; if (viewMode === 'multi') mSync(); else if (pending) play(pending) };
+
+function showInfo(id){
+  const v = byId(id);
+  $('#now').textContent = v ? (v.title || v.id) : id;
+  $('#nowMeta').textContent = v ? [v.ch, v.upload_date ? fmtDate(v.upload_date) : (v.start ? fmtWhen(v.start) : ''), v.partners && v.partners.length ? '聯動：' + v.partners.join('、') : ''].filter(Boolean).join(' · ') : '';
+}
+
+function play(id){
+  curId = id; $('#err').textContent = '';
+  const v = byId(id);
+  showInfo(id);
+  hist = [id, ...hist.filter(x => x !== id)].slice(0, 50); LS.set('hs_hist', hist);
+  loadSubs(id); loadPtt(id); loadMem(id);
+  if (!apiReady){ pending = id; render(); return }
+  const start = (v && v.status === 'live') ? 0 : prog[id] > 15 ? Math.floor(prog[id] - 3) : 0;
+  started = true;
+  if (!player){
+    player = new YT.Player('yt', {
+      videoId: id,
+      playerVars: { playsinline: 1, rel: 0, autoplay: 1, start },
+      events: {
+        onError: e => { $('#err').innerHTML = '無法播放（錯誤 ' + e.data + '）：可能被禁止嵌入，或網頁是用 file:// 開啟。<a style="color:var(--acc)" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + curId + '">到 YouTube 開啟</a>' }
+      }
+    });
+  } else {
+    player.loadVideoById({ videoId: id, startSeconds: start });
+  }
+  updateMini(); render();
+}
+
+setInterval(() => {
+  try {
+    if (player && curId && player.getPlayerState && player.getPlayerState() === 1 && !(byId(curId) || {}).status?.match(/^(live|upcoming)$/)){
+      prog[curId] = Math.floor(player.getCurrentTime()); LS.set('hs_prog', prog);
+    }
+  } catch {}
+}, 5000);
+
+/* ---- 子母畫面（頁內浮動小視窗，播放不中斷） ---- */
+let miniPos = null;
+function placeMini(){ // 只在小視窗狀態套用拖曳位置；還原大畫面時清掉，避免版面跑掉
+  const box = $('#box');
+  if (!box.classList.contains('mini') || !miniPos){ box.style.left = box.style.top = box.style.right = box.style.bottom = ''; return }
+  const w = box.offsetWidth, h = box.offsetHeight;
+  box.style.right = box.style.bottom = 'auto';
+  box.style.left = Math.max(0, Math.min(innerWidth - w, miniPos.l)) + 'px';
+  box.style.top = Math.max(0, Math.min(innerHeight - h, miniPos.t)) + 'px';
+}
+addEventListener('resize', placeMini);
+function updateMini(){
+  const on = started && (viewMode === 'list' || (autoMini && outOfView));
+  $('#box').classList.toggle('mini', on);
+  placeMini();
+}
+new IntersectionObserver(([e]) => { outOfView = !e.isIntersecting; updateMini() }, { threshold: 0.15 }).observe($('#stage'));
+$('#btnAuto').onclick = () => { autoMini = !autoMini; LS.set('hs_auto', autoMini); updateMini(); $('#btnAuto').classList.toggle('on', autoMini) };
+$('#btnFav').onclick = () => { if (curId) toggleFav(curId) };
+$('#mbExpand').onclick = () => {
+  if (viewMode === 'list'){ pushed = true; location.hash = '#v=' + curId; return }
+  $('#box').classList.remove('mini'); $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+$('#mbClose').onclick = () => {
+  if (viewMode === 'list'){ try { player.stopVideo() } catch {} started = false; updateMini(); render(); return }
+  autoMini = false; LS.set('hs_auto', false); updateMini(); $('#btnAuto').classList.remove('on');
+};
+
+(() => { // 拖曳小視窗
+  const box = $('#box'), bar = $('#mbar'); let ox, oy, drag = false;
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = box.getBoundingClientRect(); ox = e.clientX - r.left; oy = e.clientY - r.top; drag = true;
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (!drag) return;
+    miniPos = { l: e.clientX - ox, t: e.clientY - oy }; placeMini();
+  });
+  bar.addEventListener('pointerup', () => drag = false);
+})();
+
+/* ---- 匯入 ---- */
+function parseInput(text){
+  text = text.trim(); if (!text) return [];
+  try {
+    const j = JSON.parse(text);
+    if (Array.isArray(j)) return j.filter(x => x && x.id).map(x => ({ id: x.id, title: x.title, upload_date: x.upload_date, duration_sec: x.duration_sec, ch: x.ch, summary: x.summary, music: x.music, collab: x.collab, partners: x.partners }));
+  } catch {}
+  const out = [];
+  for (const line of text.split(/\r?\n/)){
+    const l = line.trim();
+    const m = l.match(/(?:v=|youtu\.be\/|shorts\/|live\/)([\w-]{11})/) || l.match(/^([\w-]{11})$/);
+    if (m) out.push({ id: m[1] });
+  }
+  return out;
+}
+$('#btnImport').onclick = () => $('#dlg').showModal();
+$('#btnImport').style.display = new URLSearchParams(location.search).has('import') ? '' : 'none';   // 網址加 ?import 才顯示
+async function importText(text){
+  text = text.trim(); if (!text) return '';
+  let j; try { j = JSON.parse(text) } catch {}
+  const list = j && !Array.isArray(j) && j.cues ? [j] : (Array.isArray(j) && j[0] && j[0].cues ? j : []);
+  if (list.length){
+    let n = 0;
+    for (const x of list) if (x.id && Array.isArray(x.cues)){ await IDB.set(x.id, x.cues); hasSubs.add(x.id); n++ }
+    if (curId) loadSubs(curId);
+    render();
+    return `已匯入 ${n} 支影片的字幕`;
+  }
+  const add = parseInput(text);
+  const map = new Map(videos.map(v => [v.id, v]));
+  for (const v of add) map.set(v.id, { ...map.get(v.id), ...v });
+  videos = [...map.values()]; LS.set('hs_videos', videos); render();
+  return `清單共 ${videos.length} 支影片`;
+}
+$('#file').onchange = async e => {
+  const msgs = [];
+  for (const f of e.target.files) msgs.push(await importText(await f.text()));
+  $('#impMsg').textContent = msgs.filter(Boolean).join('；'); e.target.value = '';
+};
+$('#ok').onclick = async () => { const m = await importText($('#ta').value); $('#ta').value = ''; $('#impMsg').textContent = m };
+
+$('#btnExport').onclick = async () => {   // 一支影片一個 <影片ID>.json，可直接放進 subs/
+  let n = 0;
+  for (const id of await IDB.keys()){
+    const c = await IDB.get(id); if (!c) continue;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ id, cues: c })], { type: 'application/json' }));
+    a.download = id + '.json'; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000); n++;
+    await new Promise(r => setTimeout(r, 400));
+  }
+  $('#impMsg').textContent = n ? `已匯出 ${n} 個字幕檔` : '這個瀏覽器沒有匯入過字幕';
+};
+
+/* ---- 字幕對照 ---- */
+const IDB = {
+  db: null, mem: new Map(),
+  open(){ return new Promise(r => { try {
+    const q = indexedDB.open('hs', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('subs');
+    q.onsuccess = () => { this.db = q.result; r() }; q.onerror = () => r();
+  } catch { r() } }) },
+  keys(){ return new Promise(r => { if (!this.db) return r([...this.mem.keys()]); try {
+    const q = this.db.transaction('subs').objectStore('subs').getAllKeys();
+    q.onsuccess = () => r(q.result || []); q.onerror = () => r([]);
+  } catch { r([]) } }) },
+  get(id){ return new Promise(r => { if (!this.db) return r(this.mem.get(id) || null); try {
+    const q = this.db.transaction('subs').objectStore('subs').get(id);
+    q.onsuccess = () => r(q.result || null); q.onerror = () => r(null);
+  } catch { r(null) } }) },
+  set(id, v){ this.mem.set(id, v); return new Promise(r => { if (!this.db) return r(false); try {
+    const t = this.db.transaction('subs', 'readwrite'); t.objectStore('subs').put(v, id);
+    t.oncomplete = () => r(true); t.onerror = () => r(false);
+  } catch { r(false) } }) }
+};
+let cues = [], cueEls = [], actIdx = -1, trOn = LS.get('hs_tr', false);
+const setNow = i => { const c = cues[i]; $('#subNow .ja').textContent = c ? (c.ja || '') : ''; $('#subNow .zh').textContent = c ? (c.zh || '') : '' };
+function scrollCue(i, behavior){ const e = cueEls[i], b = $('#subBody'); if (e && trOn) b.scrollTo({ top: e.offsetTop - b.clientHeight / 2 + e.clientHeight / 2, behavior }) }
+/* ---- PTT 推文（ptt/<影片ID>.json，由排程腳本產生；依播放時間同步顯示） ---- */
+let pttData = [], pttIdx = -1;
+const mmss = x => fmtDur(Math.max(0, Math.floor(x))) || '0:00';
+async function fetchPtt(id){
+  try {
+    const r = await fetch('ptt/' + id + '.json', { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && Array.isArray(j.p) && j.p.length ? j : null;
+  } catch { return null }
+}
+function setPttInfo(j){
+  const info = $('#pttInfo'); info.textContent = '';
+  (j.src || []).filter(u => /^https:\/\/www\.ptt\.cc\//.test(u)).slice(0, 3).forEach((u, i) => { const a = el('a', null, '原串' + (i + 1)); a.href = u; a.target = '_blank'; a.rel = 'noopener'; info.append(a) });
+}
+const isLive = () => { const v = liveList.find(x => x.id === curId); return !!v && (v.status === 'live' || v.status === 'upcoming') };   // 直播中、即將開始都當「進行中」：顯示全部推文並每分鐘更新
+async function loadPtt(id){
+  pttData = []; pttIdx = -1; $('#pttBody').textContent = ''; $('#pttInfo').textContent = ''; layoutChat();
+  const j = await fetchPtt(id);
+  if (!j || id !== curId) return;
+  pttData = j.p; setPttInfo(j); layoutChat(); syncPtt(true);
+}
+setInterval(async () => {   // 直播中：每分鐘重讀一次推文檔，有新的就補上
+  if (!curId || !isLive() || document.hidden) return;
+  const id = curId, j = await fetchPtt(id);
+  if (!j || id !== curId || j.p.length <= pttData.length) return;
+  const first = !pttData.length;
+  pttData = j.p; setPttInfo(j); layoutChat(); syncPtt(first);
+}, 60000);
+/* ---- 成員留言（chat/<影片ID>.json，[秒數, 名稱, 內文, 是否頻道主]；依播放時間同步，點一下跳到該時間） ---- */
+let memData = [];
+async function loadMem(id){
+  memData = []; $('#memBody').textContent = ''; clearDm(); layoutChat();
+  try {
+    const r = await fetch('chat/' + id + '.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (id !== curId || !Array.isArray(j)) return;
+    await avatarsReady; if (id !== curId) return;
+    memData = j; dmN = 0; layoutChat(); renderMem();
+  } catch {}
+}
+const ZH_NAMES = 'ときのそら,Sora,時乃空|ロボ子,Roboco,蘿蔔子|さくらみこ,Miko,櫻巫女|星街すいせい,Suisei,星街彗星|AZKi,AZKi,AZKi|夜空メル,Mel,夜空梅露|アキ・ローゼンタール,Rosenthal,亞綺·羅森塔爾|赤井はあと,Haato,赤井心|白上フブキ,Fubuki,白上吹雪|夏色まつり,Matsuri,夏色祭|湊あくあ,Aqua,湊阿庫婭|紫咲シオン,Shion,紫咲詩音|百鬼あやめ,Ayame,百鬼綾目|癒月ちょこ,Choco,癒月巧可|大空スバル,Subaru,大空昴|大神ミオ,Mio,大神澪|猫又おかゆ,Okayu,貓又小粥|戌神ころね,Korone,戌神沁音|兎田ぺこら,Pekora,兔田佩克拉|不知火フレア,Flare,不知火芙蕾雅|白銀ノエル,Noel,白銀諾艾爾|宝鐘マリン,Marine,寶鐘瑪琳|天音かなた,Kanata,天音彼方|桐生ココ,Coco,桐生可可|角巻わため,Watame,角卷綿芽|常闇トワ,Towa,常闇永遠|姫森ルーナ,Luna,姬森璐娜|雪花ラミィ,Lamy,雪花菈米|桃鈴ねね,Nene,桃鈴音音|獅白ぼたん,Botan,獅白牡丹|尾丸ポルカ,Polka,尾丸波爾卡|ラプラス,La+,拉普拉斯|鷹嶺ルイ,Lui,鷹嶺琉依|博衣こより,Koyori,博衣小夜璃|沙花叉クロヱ,Chloe,沙花叉克蘿耶|風真いろは,Iroha,風真伊呂波|火威青,Ao,火威青|音乃瀬奏,Kanade,音乃瀨奏|一条莉々華,Ririka,一條莉莉華|儒烏風亭らでん,Raden,儒烏風亭螺鈿|轟はじめ,Hajime,轟一'.split('|').map(x => x.split(','));
+/* 名稱比對：忽略 @、Ch.、「- hololive …」、空白與大小寫；日文名相同也算同一人 */
+const normName = n => String(n || '').replace(/\s*[-–—|｜/]\s*(hololive|ホロライブ).*$/i, '').replace(/\bch(\.|annel\b)|チャンネル/gi, '').replace(/[@\s_.・【】\[\]()（）]/g, '').toLowerCase();
+/* 帳號名（@SuzunaTsuzuri）與日文名對照；之後有新成員加在這裡 */
+const ALIAS = [['鈴鳴つづり', 'suzunatsuzuri'], ['百灯キョーコ', 'hyakutokyoko'], ['宙科そぴあ', 'sorashinasopia'], ['熱千めら', 'achichimela'], ['アソビまわり隊', 'asobimawaritai']];
+let idName = {};   // 頻道 ID → members.json 的 name
+const fixCh = () => { for (const v of [...videos, ...liveList]) if (idName[v.channel_id]) v.ch = idName[v.channel_id] };
+let roster = [];   // members.json 裡有 ja／zh／alias 的成員
+const plain = n => normName(n).replace(/★/g, '');
+const rosterHit = n => { const exact = roster.find(m => m.name === n); if (exact) return exact; const x = plain(n); return roster.find(m => m.terms.some(t => x.includes(t))) };
+const canon = n => { const m = rosterHit(n); if (m) return m.terms[0]; const x = plain(n); const a = ALIAS.find(([ja, en]) => x.includes(ja) || x.includes(en)); return a ? a[0] : x };
+const sameMemo = new Map();   // 名稱比對很吃效能，同一組只算一次
+function sameName(a, b){
+  const k = a + '\n' + b; let r = sameMemo.get(k);
+  if (r === undefined) sameMemo.set(k, r = sameNameRaw(a, b));
+  return r;
+}
+function sameNameRaw(a, b){
+  const x = canon(a), y = canon(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const jp = s => (s.match(/[\u3040-\u30ff\u3400-\u9fff]{3,}/g) || []);
+  if (jp(x).some(p => y.includes(p)) && jp(y).some(p => x.includes(p))) return true;
+  const [s, l] = x.length < y.length ? [x, y] : [y, x];
+  return s.length >= 5 && l.includes(s);
+}
+function memWho(name){   // 中文名與頭像；對不到就用原名
+  const m = rosterHit(name);
+  if (m) return { id: m.zh, label: m.zh, key: m.name };
+  const low = name.toLowerCase();
+  const hit = ZH_NAMES.find(([ja, en, zh]) => name.includes(ja) || name.includes(zh) || new RegExp('(^|[^a-z])' + en.toLowerCase().replace('+', '\\+') + '($|[^a-z])').test(low));
+  const key = Object.keys(avatars).find(k => k === name || (hit && (k.includes(hit[0]) || k.includes(hit[2]) || k.toLowerCase().includes(hit[1].toLowerCase() + ' '))));
+  const k2 = key || Object.keys(avatars).find(k => sameName(k, name));
+  return { id: hit ? hit[2] : name, label: hit ? hit[2] : name.replace(/^@/, ''), key: k2 || name };
+}
+function tapFx(d, e){   // 點擊特效：水波紋＋亮框
+  const r = d.getBoundingClientRect(), w = el('span', 'rip'); w.style.left = (e.clientX - r.left) + 'px'; w.style.top = (e.clientY - r.top) + 'px';
+  d.append(w); d.classList.add('hit'); setTimeout(() => { w.remove(); d.classList.remove('hit') }, 500);
+}
+function memRow([sec, name, text, own, zh]){
+  const ch = (byId(curId) || {}).ch, who = memWho(name);
+  if (ch && (memWho(ch).id === who.id || sameName(ch, name))) own = 1;
+  if (own && !avatars[who.key]) who.key = memWho(ch || name).key;   // 頻道主找不到頭像時，改用影片頻道的頭像
+  const d = el('div', 'mc' + (own ? ' own' : '')), head = el('div', 'mh');
+  const time = el('small', null, sec < 0 ? '開播前' : mmss(sec)), av = el('span', 'av', initial(who.label));
+  av.style.cssText = avStyle(who.key); avatarize(av, who.key);
+  head.append(time, av, el('b', null, who.label));
+  if (own) head.append(el('span', 'tag', '頻道主'));
+  const has = zh && zh !== text, body = el('div', 'mtx', has ? zh : text);
+  if (has) body.append(el('span', 'orig', text));
+  d.append(head, body);
+  d.onclick = e => { e.stopPropagation();
+    tapFx(d, e);
+    if (player && player.seekTo) player.seekTo(Math.max(0, sec), true) };
+  return d;
+}
+let dmOn = LS.get('hs_dm', true);
+let dmQueue = [], dmShown = 0, dmT = 0;
+function danmaku(r){ dmQueue.push(r); pumpDm() }
+function pumpDm(){   // 同時最多 3 張，其餘排隊；每張顯示 5 秒
+  while (dmShown < 3 && dmQueue.length){
+    const c = memRow(dmQueue.shift()); $('#dm').append(c); dmShown++;
+    setTimeout(() => { if (!c.isConnected) return; c.remove(); dmShown--; pumpDm() }, 5000);
+  }
+}
+function clearDm(){ dmQueue = []; dmShown = 0; $('#dm').textContent = '' }
+$('#showDm').checked = dmOn;
+$('#showDm').onchange = e => { dmOn = e.target.checked; LS.set('hs_dm', dmOn); clearDm() };
+function renderMem(){   // 清單一次列出全部
+  const body = $('#memBody'); body.textContent = '';
+  for (const r of memData) body.append(memRow(r));
+}
+let dmN = 0;
+function syncMem(){   // 彈幕依播放時間
+  if (!memData.length) return;
+  let t = 0; try { t = player.getCurrentTime() || 0 } catch {}
+  let n = 0; while (n < memData.length && memData[n][0] <= t) n++;
+  const jumped = Math.abs(t - dmT) > 3; dmT = t;
+  if (jumped || n < dmN){   // 跳轉後：補上目前時間前 5 秒內的留言（最多 3 張）
+    clearDm();
+    if (dmOn) memData.slice(Math.max(0, n - 3), n).filter(r => r[0] >= 0 && t - r[0] <= 5).forEach(danmaku);
+  }
+  else if (dmOn) for (let i = dmN; i < n; i++) if (memData[i][0] >= 0) danmaku(memData[i]);
+  dmN = n;
+}
+setInterval(syncMem, 500);
+
+/* ---- 聊天室分頁：直播中／即將開始是「YouTube 聊天室｜PTT」，存檔是「成員留言｜PTT」 ---- */
+let chatTab = LS.get('hs_chat', 'yt'), ytChatFor = '';
+function renderSum(text){   // 開頭是時間的行可點擊跳到該處
+  const box = $('#sumBody'); box.textContent = '';
+  for (const line of text.split('\n')){
+    const m = line.match(/^\s*(?:(\d+):)?(\d{1,2}):(\d{2})\s/), d = el('div', null, line);
+    if (m){
+      const sec = (+m[1] || 0) * 3600 + +m[2] * 60 + +m[3];
+      d.className = 'mc sl';
+      d.onclick = e => { tapFx(d, e); if (player && player.seekTo) player.seekTo(sec, true) };
+    }
+    box.append(d);
+  }
+}
+function layoutChat(){
+  const v = curId && viewMode === 'watch' ? liveList.find(x => x.id === curId) : null;   // 只有 live.json 的項目有 status
+  const ok = !!v && (v.status === 'live' || v.status === 'upcoming'), hasP = pttData.length > 0, hasM = !ok && memData.length > 0;
+  const sum = !ok && curId && viewMode === 'watch' ? (videos.find(x => x.id === curId) || {}).summary || '' : '', hasS = !!sum;
+  const tab = ok ? (chatTab === 'ptt' ? 'ptt' : 'yt') : hasS && (chatTab === 'sum' || (!hasM && !hasP)) ? 'sum' : hasM && (chatTab !== 'ptt' || !hasP) ? 'mem' : 'ptt';
+  const useYt = tab === 'yt';
+  $('#subs').classList.toggle('streaming', ok);
+  $('#subs').classList.toggle('tr', trOn && !ok);   // 一併解除逐字稿版面，聊天室才不會被收起
+  $('#ptt').hidden = !(ok || hasP || hasM || hasS);
+  $('#cTabs').hidden = !(ok || hasM || hasS); $('#pttTitle').hidden = ok || hasM || hasS;
+  document.querySelectorAll('.ctab:not([data-c=rec])').forEach(b => {
+    const c = b.dataset.c;
+    b.hidden = c === 'yt' ? !ok : c === 'mem' ? !hasM : c === 'sum' ? !hasS : !(ok || hasP);
+    b.classList.toggle('on', c === tab);
+  });
+  $('#memBody').hidden = tab !== 'mem'; $('#dmLabel').hidden = tab !== 'mem';
+  $('#sumBody').hidden = tab !== 'sum'; renderSum(sum);
+  if (hasM) $('.ctab[data-c="mem"]').textContent = '本場 ' + memData.length + ' 則成員留言';
+  $('#pttBody').hidden = tab !== 'ptt'; $('#pttInfo').hidden = tab !== 'ptt';
+  const yc = $('#ytChat'), yi = $('#ytInfo');
+  yc.hidden = !useYt; yi.hidden = !useYt;
+  if (useYt){
+    if (ytChatFor !== curId){
+      ytChatFor = curId;
+      yi.textContent = '';
+      const a = el('a', null, '彈出聊天室'); a.href = 'https://www.youtube.com/live_chat?is_popout=1&v=' + curId; a.target = '_blank'; a.rel = 'noopener'; yi.append(a);
+      if (location.hostname){
+        yc.removeAttribute('srcdoc');
+        yc.src = 'https://www.youtube.com/live_chat?v=' + curId + '&embed_domain=' + encodeURIComponent(location.hostname) + '&dark_theme=1';
+      } else {
+        yc.srcdoc = '<p style="font:14px sans-serif;color:#8e9ac8;padding:16px">聊天室需要用網址開啟（例如 GitHub Pages），file:// 無法嵌入。</p>';
+      }
+    }
+  } else if (ytChatFor){ ytChatFor = ''; yc.removeAttribute('srcdoc'); yc.src = 'about:blank' }   // 切走就停止載入，省流量
+  if (ok && !hasP && !useYt && !$('#pttBody').firstChild) $('#pttBody').append(el('div', 'nosub', '這場還沒有 PTT 推文'));
+  layoutRec();
+}
+document.querySelectorAll('.ctab').forEach(b => b.onclick = () => {
+  recOn = b.dataset.c === 'rec'; if (recOn){ layoutChat(); return }
+  chatTab = b.dataset.c; LS.set('hs_chat', chatTab); layoutChat();
+  if (chatTab === 'ptt'){ const pb = $('#pttBody'); pb.scrollTop = pb.scrollHeight }
+});
+function pttRow(i, anim){
+  const [sec, g, x, uid, rt] = pttData[i], d = el('div', 'pu' + (anim ? ' new' : ''));
+  d.append(el('span', 'tg ' + (g === '推' ? 'p' : g === '噓' ? 'd' : 'n'), g));
+  if (uid) d.append(el('span', 'ui', uid));
+  d.append(el('span', 'tx', x), el('small', null, rt || mmss(sec)));
+  return d;
+}
+function syncPtt(force){
+  if (!pttData.length || !player || !player.getCurrentTime) return;
+  let t; try { t = player.getCurrentTime() } catch { return }
+  const live = isLive();   // 直播中：影片秒數不可靠，直接顯示到目前為止抓到的全部推文
+  let lo = 0, hi = pttData.length;
+  if (live) lo = hi; else while (lo < hi){ const m = (lo + hi) >> 1; if (pttData[m][0] <= t) lo = m + 1; else hi = m }
+  if (lo === pttIdx && !force) return;
+  const body = $('#pttBody'), frag = document.createDocumentFragment();
+  const stick = force || body.scrollHeight - body.scrollTop - body.clientHeight < 40;   // 使用者往上翻舊推文時，不要硬拉回底部
+  if (!force && pttIdx >= 0 && lo > pttIdx && (live || lo - pttIdx <= 3)){   // 正常往前播：只補新進來的幾則
+    for (let i = pttIdx; i < lo; i++) frag.append(pttRow(i, true));
+    body.append(frag);
+  } else {   // 跳轉／重新載入：從頭重畫到目前時間點為止的整串
+    body.textContent = '';
+    if (!lo) body.append(el('div', 'nosub', '這個時間點還沒有推文'));
+    for (let i = 0; i < lo; i++) frag.append(pttRow(i, false));
+    body.append(frag);
+  }
+  pttIdx = lo; if (stick) body.scrollTop = body.scrollHeight;
+}
+setInterval(() => syncPtt(false), 500);
+
+function applyTr(){ $('#subs').classList.toggle('tr', trOn); $('#btnTr').classList.toggle('on', trOn); scrollCue(actIdx, 'auto'); layoutChat() }
+$('#btnTr').onclick = () => { trOn = !trOn; LS.set('hs_tr', trOn); applyTr() };
+async function getSubs(id){
+  let c = null;
+  try {   // 先讀網站上的 subs/<影片ID>.json（所有裝置都看得到），沒有才用本機匯入的
+    const r = await fetch('subs/' + id + '.json', { cache: 'no-cache' });
+    if (r.ok){ const j = await r.json(); c = (Array.isArray(j) ? j.find(x => x.id === id) : j)?.cues || null }
+  } catch {}
+  if (!c) c = await IDB.get(id);
+  return c;
+}
+async function loadSubs(id){
+  const c = await getSubs(id);
+  if (id !== curId) return;
+  cues = c || []; cueEls = []; actIdx = -1;
+  const body = $('#subBody'); body.textContent = '';
+  $('#subs').hidden = false; setNow(-1);
+  $('#btnTr').hidden = !cues.length;
+  $('#subMsg').textContent = cues.length ? '' : '這支影片還沒有字幕。';
+  applyTr();
+  if (!cues.length) return;
+  const frag = document.createDocumentFragment();
+  cues.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'cue';
+    const t = c.s < 1 ? '0:00' : fmtDur(Math.floor(c.s));
+    d.innerHTML = '<div class="ja"><small></small><span></span></div><div class="zh"></div>';
+    d.querySelector('small').textContent = t;
+    d.querySelector('.ja span').textContent = c.ja || '';
+    d.querySelector('.zh').textContent = c.zh || '';
+    if (!c.zh) d.querySelector('.zh').style.display = 'none';
+    d.onclick = () => player && player.seekTo(c.s, true);
+    frag.append(d); cueEls.push(d);
+  });
+  body.append(frag);
+}
+function findCue(t, list = cues){
+  let lo = 0, hi = list.length - 1, ans = -1;
+  while (lo <= hi){ const m = (lo + hi) >> 1; if (list[m].s <= t){ ans = m; lo = m + 1 } else hi = m - 1 }
+  return ans >= 0 && t <= list[ans].e + 1.5 ? ans : -1;
+}
+setInterval(() => {
+  if (!cues.length || !player || !player.getCurrentTime) return;
+  let i; try { i = findCue(player.getCurrentTime()) } catch { return }
+  if (i === actIdx) return;
+  if (cueEls[actIdx]) cueEls[actIdx].classList.remove('act');
+  actIdx = i; setNow(i);
+  const el = cueEls[i]; if (!el) return;
+  el.classList.add('act');
+  scrollCue(i, 'smooth');
+}, 300);
+function applySubs(on){ $('#showSubs').checked = on; $('#subs').classList.toggle('off', !on); if (on) scrollCue(actIdx, 'auto') }
+$('#showSubs').onchange = e => { LS.set('hs_subs', e.target.checked); applySubs(e.target.checked); layoutChat() };
+applySubs(LS.get('hs_subs', true));
+for (const [id, cls] of [['showJa', 'hja'], ['showZh', 'hzh']])
+  $('#' + id).onchange = e => $('#subs').classList.toggle(cls, !e.target.checked);
+$('#clear').onclick = () => { videos = []; prog = {}; favs = []; hist = []; LS.set('hs_videos', []); LS.set('hs_prog', {}); LS.set('hs_fav', []); LS.set('hs_hist', []); render() };
+
+/* ---- 直播狀態與歷史清單：讀取排程產生的 live.json / streams.json ---- */
+let liveBusy = false;
+async function fetchLive(){
+  if (liveBusy) return; liveBusy = true;
+  try {
+    const r = await fetch('live.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    liveList = [...(j.live || []), ...(j.upcoming || [])];
+    liveMsg = ''; liveStamp = Date.now();
+  } catch (e){ liveMsg = '更新直播狀態失敗：' + e.message }
+  liveBusy = false; render();
+}
+async function loadStreams(){
+  try {
+    const r = await fetch('streams.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (!Array.isArray(j)) return;
+    const map = new Map(videos.map(v => [v.id, v]));
+    for (const v of j) if (v && v.id) map.set(v.id, { ...map.get(v.id), ...v });
+    videos = [...map.values()]; videos.forEach(v => { if (v.subs) hasSubs.add(v.id) }); LS.set('hs_videos', videos); render(); layoutChat();
+  } catch {}
+}
+const avatarsReady = fetch('chat/_avatars.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {})
+  .then(j => { for (const k in j) if (!avatars[k]) avatars[k] = j[k] }).catch(() => {});
+async function loadMembers(){
+  try {
+    const r = await fetch('members.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (Array.isArray(j)){
+      idName = Object.fromEntries(j.filter(m => m && m.id && m.name).map(m => [m.id, m.name]));
+      roster = j.filter(m => m && m.name && m.zh).map(m => ({ name: m.name, birthday: m.birthday, anniversary: m.anniversary, org: m.org || '', branch: m.branch || '', unit: m.unit || '', zh: m.zh, terms: [m.ja, ...(m.alias || [])].filter(Boolean).map(plain).filter(Boolean) })).filter(m => m.terms.length);
+      for (const m of j) if (m && m.name && m.avatar) avatars[m.name] = m.avatar; render(); if (memData.length) renderMem() }
+    sameMemo.clear();
+  } catch {}
+}
+async function loadNews(){
+  try {
+    const r = await fetch('news.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    if (Array.isArray(j)){ newsList = j.filter(n => n && n.title); render() }
+  } catch {}
+}
+setInterval(() => { if (viewMode === 'list' && !document.hidden && Date.now() - liveStamp > 120000){ fetchLive(); loadStreams() } }, 30000);
+
+/* ---- 其他控制 ---- */
+
+/* ========== 推薦影片 ========== */
+const mqPhone = matchMedia('(max-width:719px) and (orientation:portrait)');
+const mqTab = matchMedia('(max-width:900px) and (orientation:portrait)');   // 這個版面放進聊天室分頁
+const recHome = document.createComment('more'); $('#more').before(recHome);
+let recOn = false;
+function layoutRec(){
+  const tab = $('.ctab[data-c="rec"]'), body = $('#recBody'), more = $('#more');
+  const show = mqTab.matches && viewMode === 'watch' && !!curId && !clipMap[curId] && !$('#subs.tr:not(.off) #btnTr:not([hidden])');
+  tab.hidden = !show;
+  if (!show){
+    if (more.parentNode === body) recHome.after(more);
+    body.hidden = true; tab.classList.remove('on'); return;
+  }
+  const rec = recOn || $('#ptt').hidden;   // 沒有任何留言／推文時直接顯示推薦
+  $('#ptt').hidden = false; $('#cTabs').hidden = false; $('#pttTitle').hidden = true;
+  if (more.parentNode !== body) body.append(more);
+  body.hidden = !rec; tab.classList.toggle('on', rec);
+  if (!rec) return;
+  document.querySelectorAll('.ctab').forEach(b => { if (b !== tab) b.classList.remove('on') });
+  for (const q of ['#pttBody', '#memBody', '#sumBody', '#ytChat', '#pttInfo', '#ytInfo', '#dmLabel']) $(q).hidden = true;
+}
+mqTab.addEventListener('change', () => layoutChat());
+
+/* 內容有變（key 不同）才重畫，避免捲動位置跳掉 */
+const recKeys = {};
+function paint(sel, key, build){
+  if ((recKeys[sel] || '') === key) return;
+  recKeys[sel] = key;
+  const box = $(sel); box.hidden = !key; box.replaceChildren(...(key ? build() : []));
+}
+/* 同系列、聯動、翻譯剪輯一次只展開一個（記住上次打開的） */
+let recOpen = LS.get('hs_recOpen', LS.get('hs_series', false) ? 'series' : 'collab');
+function foldHead(text, name){
+  const open = recOpen === name, b = el('button', 'shead', text + (open ? ' ▴ 收合' : ' ▾ 展開'));
+  b.setAttribute('aria-expanded', open); b.onclick = () => { recOpen = open ? '' : name; LS.set('hs_recOpen', recOpen); updateRec() };
+  return b;
+}
+function rowList(items, kindFn){ const list = el('div', 'rows'); items.forEach(v => list.append(mkRow(v, kindFn(v)))); return list }
+
+/* 頻道主正在直播 */
+function recLive(cur){
+  const ch = cur && cur.ch, v = ch && liveList.find(x => x.ch === ch && x.id !== curId && x.status === 'live');
+  paint('#latest', v ? v.id : '', () => [el('small', null, ch + ' 的正在直播'), mkRow(v, 'live')]);
+}
+/* 同系列：同成員、同 Holodex 主題 */
+function recSeries(cur){
+  const ch = cur && cur.ch, topic = cur && cur.topic, when = v => String(v.upload_date || v.start || '');
+  let all = [];
+  if (ch && topic){
+    const others = videos.filter(v => v.ch === ch && v.topic === topic && v.id !== curId);
+    if (others.length) all = [...others, cur].sort((a, b) => when(a).localeCompare(when(b)));   // 舊→新
+  }
+  let list;
+  const key = all.length ? [curId, recOpen === 'series', ...all.map(v => v.id)].join() : '';
+  const changed = key !== (recKeys['#series'] || '');
+  paint('#series', key, () => {
+    const out = [foldHead('同系列：' + topic.replace(/_/g, ' ') + '（共 ' + all.length + ' 支）', 'series')];
+    if (recOpen === 'series'){ list = rowList(all, () => 'arch'); list.children[all.indexOf(cur)].classList.add('cur'); out.push(list) }
+    return out;
+  });
+  if (changed && list){ const now = list.children[all.indexOf(cur)]; list.scrollTop = now.offsetTop - list.offsetTop }
+}
+/* 聯動同場視角：同主題、時間重疊的其他聯動成員直播 */
+function showSpan(v){   // [開始, 結束]
+  const s = Date.parse(v.start || '');
+  if (!s) return null;
+  return [s, v.duration_sec ? s + v.duration_sec * 1000 : v.status === 'live' ? Date.now() : s + 3600e3];   // 沒有時長的當作 1 小時
+}
+function sameShow(a, b){
+  const x = showSpan(a), y = showSpan(b);
+  if (x && y) return x[0] < y[1] && y[0] < x[1];
+  return !!a.upload_date && a.upload_date === b.upload_date;   // 缺開播時間：退回比對日期
+}
+function recCollab(cur){
+  const names = v => v.partners || [];
+  let found = [], missing = [];
+  if (cur && (cur.collab || names(cur).length)){
+    const map = new Map(videos.map(v => [v.id, v]));
+    for (const v of liveList) map.set(v.id, { ...map.get(v.id), ...v });   // 合併，避免直播資料蓋掉 topic
+    const topic = map.get(cur.id)?.topic;
+    found = [...map.values()].filter(v => v.id !== cur.id && v.ch && topic && v.topic === topic && !sameName(v.ch, cur.ch || '') && sameShow(cur, v) &&
+      (names(cur).some(p => sameName(p, v.ch)) || names(v).some(p => sameName(p, cur.ch || ''))));
+    missing = names(cur).filter(p => !sameName(p, cur.ch || '') && !found.some(v => sameName(p, v.ch)));
+  }
+  paint('#collab', found.length ? [curId, recOpen === 'collab', ...found.map(v => v.id), ...missing].join() : '', () => {
+    const multi = el('button', 'mbtn', '⊞ 用多視窗一起看'), ids = [curId, ...found.map(v => v.id)];
+    multi.style.marginTop = '6px';
+    multi.onclick = () => { mMain = ids[0]; mOpen(ids.slice(0, mMax())) };   // 目前這支當主畫面
+    const out = [foldHead('聯動同場視角（' + found.length + ' 支）', 'collab'), multi];
+    if (recOpen === 'collab'){
+      out.push(rowList(found, kindOf));
+      if (missing.length) out.push(el('small', null, '找不到同主題的同場影片：' + missing.join('、')));
+    }
+    return out;
+  });
+}
+/* 上面三區都沒有時：同頻道最新 5 支 */
+function recNewest(cur){
+  const ch = cur && cur.ch, none = ['#latest', '#series', '#collab'].every(q => $(q).hidden);
+  const list = viewMode === 'watch' && ch && none && !clipMap[curId]
+    ? videos.filter(v => v.ch === ch && v.id !== curId && !v.status?.match(/^(live|upcoming)$/))
+        .sort((a, b) => String(b.upload_date || '').localeCompare(String(a.upload_date || ''))).slice(0, 5)
+    : [];
+  paint('#newest', list.length ? curId + list.map(v => v.id).join() : '', () => [el('small', null, ch + ' 的最新影片'), ...list.map(v => mkRow(v, 'arch'))]);
+}
+/* 中文翻譯剪輯；播放剪輯時顯示標題、頻道、簡介 */
+let clipFor = null, clipList = [];
+function drawClips(){
+  const open = recOpen === 'clips';
+  paint('#clips', clipList.length ? [curId, open, ...clipList.map(c => c.id)].join() : '', () => {
+  const head = foldHead('翻譯剪輯（' + clipList.length + ' 支）', 'clips');
+  if (!open) return [head];
+  const rows = el('div', 'rows');
+  clipList.forEach(c => {
+    const r = mkRow(c, 'arch'), open = r.onclick;
+    r.onclick = () => {   // 記住剪輯資料，重新整理或看紀錄時也找得到
+      clipMap = Object.fromEntries([[c.id, { ...c, from: curId }], ...Object.entries(clipMap).filter(([k]) => k !== c.id)].slice(0, 100));
+      LS.set('hs_clips', clipMap); open();
+    };
+    rows.append(r);
+  });
+  return [head, rows];
+  });
+}
+async function recClips(){
+  const id = viewMode === 'watch' ? curId : null;
+  if (id === clipFor){ drawClips(); return }
+  clipFor = id; clipList = []; drawClips();
+  const c = id && clipMap[id], info = $('#clipInfo');
+  info.replaceChildren(); info.hidden = !c;
+  if (c){
+    info.append(el('b', null, c.title), el('small', null, c.ch));
+    if (c.from){ const b = el('button', 'mbtn', '← 回到原直播'); b.onclick = () => { pushed = true; location.hash = '#v=' + c.from }; info.append(b) }
+    info.append(el('p', null, c.desc || '（沒有簡介）'));
+  } else if (id){
+    try {
+      const r = await fetch('clips/' + id + '.json', { cache: 'no-cache' });
+      if (r.ok){ const j = await r.json(); if (id === clipFor && Array.isArray(j)){ clipList = j; drawClips(); updateRec() } }
+    } catch {}
+  }
+}
+/* 同系列、聯動最多露出 5 支，框內滑動（手機直式不限，整個分頁捲動） */
+function capRows(){
+  for (const list of document.querySelectorAll('#series .rows, #collab .rows')){
+    const r = list.children;
+    const h = !mqPhone.matches && r.length > 5 && r[4].offsetHeight ? Math.ceil(r[4].getBoundingClientRect().bottom - r[0].getBoundingClientRect().top) + 'px' : '';
+    if (list.style.maxHeight !== h){ list.style.maxHeight = h; list.style.overflowY = h ? 'auto' : '' }
+  }
+}
+function updateRec(){
+  if (viewMode !== 'watch') return;   // 不在播放頁就不用每 0.5 秒重算推薦
+  const cur = byId(curId);
+  recClips(); recLive(cur); recSeries(cur); recCollab(cur); recNewest(cur);
+  $('#more').hidden = [...$('#more').children].every(c => c.hidden);
+  capRows();
+}
+setInterval(updateRec, 500);
+
+(async () => {
+  await IDB.open();
+  (await IDB.keys()).forEach(k => hasSubs.add(k));
+  route(); fetchLive(); loadStreams(); loadNews(); loadMembers();
+})();
+</script>
+<script>
+(() => {   // 只搬字幕區，不會讓影片重新載入
+  const mq = matchMedia('(orientation:landscape) and (max-height:600px)');
+  const place = () => {
+    const subs = document.getElementById('subs');
+    if (mq.matches) document.querySelector('.wl .rc').prepend(subs);
+    else document.getElementById('ctrl').before(subs);
+  };
+  mq.addEventListener('change', place); place();
+})();
+</script>
+<script>
+// 劇場模式用實際量到的高度，不管先轉向或先按按鈕結果都一樣
+new ResizeObserver(() => {
+  const m = document.querySelector('main');
+  if (document.body.classList.contains('theater')) document.documentElement.style.setProperty('--th', m.clientHeight + 'px');
+}).observe(document.querySelector('main'), { box: 'border-box' });
+</script>
+<style>
+/* ========== 推薦影片（#more）==========
+   順序：剪輯簡介、頻道主直播、同系列、聯動、最新影片（前三者都沒有才顯示）、翻譯剪輯 */
+#more{min-width:0}
+body:not(.v-watch) #more{display:none!important}   /* 推薦影片只在播放頁顯示 */
+#latest>small,#newest>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+#collab,#newest,#clips{margin-top:8px}
+#newest>.row{margin-bottom:6px}
+#series .rows>.row,#collab .rows>.row{flex-shrink:0}
+#series .row.cur{border-color:var(--acc);background:#1a2650}
+#series .shead,#collab .shead,#clips .shead{display:block;width:100%;text-align:left;padding:6px 14px;background:#121b3d;border:1px solid var(--line);border-radius:99px;font-size:13px}
+#series .shead,#clips .shead{margin-bottom:6px}
+#collab>small{display:block;margin-top:6px;color:var(--mute);font-size:12px}
+#clipInfo b,#clipInfo small{display:none;color:var(--mute)}
+#clipInfo p{margin-top:6px;white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.65;color:#c9d2f7}
+#recBody{height:260px;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px}
+#recBody[hidden]{display:none}
+
+/* 寬螢幕 */
+@media (min-width:901px) and (min-height:500px){
+  #latest{padding-top:8px;min-width:0}
+  #series{margin-top:8px}
+  body.v-watch:not(.theater) #more{grid-area:7/1;align-self:start;min-height:0;margin-top:4px}
+  /* 沒開逐字稿：左欄完整展開、往下捲 */
+  body.v-watch:not(.theater) .wl>div:first-child:not(:has(#subs.tr:not(.off) #btnTr:not([hidden]))){grid-template-rows:repeat(7,auto);align-content:start;overflow-y:auto}
+}
+/* 窄螢幕：預設不顯示（手機橫向、直式分頁另外打開） */
+@media (max-width:900px), (max-height:499px){
+  #more{display:none}
+  #latest,#newest{margin-top:8px}
+}
+/* 手機橫向：影片下方 */
+@media (orientation:landscape) and (max-height:600px){
+  #series{margin-top:8px}
+  body.v-watch:not(.theater) .wl>div:first-child>#more:not([hidden]){display:block;grid-area:6/1/7/-1;padding-top:8px}
+}
+/* 直式：放在聊天室的「推薦影片」分頁 */
+#recBody #more:not([hidden]){display:block}
+@media (max-width:719px) and (orientation:portrait){ body.v-watch main #recBody{flex:1;min-height:0;height:auto} }
+
+/* 開逐字稿時收起推薦 */
+body.v-watch:has(#clipInfo[hidden]):has(#subs.tr:not(.off) #btnTr:not([hidden])) #more{display:none}
+
+/* 播放翻譯剪輯 */
+body.v-watch:has(#clipInfo:not([hidden])) #subs{display:none!important}
+@media (max-width:900px), (max-height:499px){
+  body.v-watch:has(#clipInfo:not([hidden])) #more{display:block;order:4;grid-area:6/1/7/-1;min-height:0;overflow-y:auto;padding-top:8px}
+  #clipInfo b,#clipInfo small{display:block}
+}
+@media (min-width:901px){   /* 右欄沒內容時改單欄 */
+  body.v-watch:has(#clipInfo:not([hidden])):has(#ptt[hidden]) .wl{grid-template-columns:minmax(0,1fr)!important}
+  body.v-watch:has(#clipInfo:not([hidden])):has(#ptt[hidden]) .rc{display:none!important}
+}
+
+/* 手機直式開逐字稿：收起下方面板，逐字稿用滿畫面 */
+@media (max-width:719px) and (orientation:portrait){
+  body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main .wl{grid-template-rows:repeat(4,auto) minmax(0,1fr)}
+  body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main #ptt{display:none}
+  body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main #subs{display:flex;flex-direction:column;min-height:0;margin-bottom:4px}
+  body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main #subs :is(#subHead,#subNow){flex:none}
+  body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main #subBody{flex:1;min-height:0;max-height:none}
+}
+</style>
+</body>
+</html>
+
+
