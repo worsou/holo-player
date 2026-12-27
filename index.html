@@ -1370,7 +1370,7 @@ setInterval(() => {
   if (viewMode !== 'multi' || !mCues.length || !p || !p.ready) return;
   let i; try { i = findCue(p.player.getCurrentTime(), mCues) } catch { return }
   const c = mCues[i];
-  for (const k of ['ja', 'zh']){ const e = $('#mSub .' + k), t = c && c[k] ? (k === 'zh' && c.who ? c.who + '：' : '') + c[k] : ''; if (e.textContent !== t) e.textContent = t }
+  for (const k of ['ja', 'zh']){ const e = $('#mSub .' + k), t = c && c[k] ? (k === 'zh' && c.who ? short(c.who) + '：' : '') + c[k] : ''; if (e.textContent !== t) e.textContent = t }
 }, 300);
 function mLabels(){
   if (isStream(mMain) && mCues.length){ mCues = []; $('#mSub').hidden = true }
@@ -1708,7 +1708,7 @@ const IDB = {
   } catch { r(false) } }) }
 };
 let cues = [], cueEls = [], actIdx = -1, trOn = LS.get('hs_tr', false);
-const setNow = i => { const c = cues[i]; $('#subNow .ja').textContent = c ? (c.ja || '') : ''; $('#subNow .zh').textContent = c && c.zh ? (c.who ? c.who + '：' : '') + c.zh : '' };
+const setNow = i => { const c = cues[i]; $('#subNow .ja').textContent = c ? (c.ja || '') : ''; $('#subNow .zh').textContent = c && c.zh ? (c.who ? short(c.who) + '：' : '') + c.zh : '' };
 function scrollCue(i, behavior){ const e = cueEls[i], b = $('#subBody'); if (e && trOn) b.scrollTo({ top: e.offsetTop - b.clientHeight / 2 + e.clientHeight / 2, behavior }) }
 /* ---- PTT 推文（ptt/<影片ID>.json，由排程腳本產生；依播放時間同步顯示） ---- */
 let pttData = [], pttIdx = -1;
@@ -1754,6 +1754,9 @@ async function loadMem(id){
     memData = j; dmN = 0; layoutChat(); renderMem();
   } catch {}
 }
+/* 字幕說話者只顯示名字 */
+const GIVEN = Object.fromEntries('墨汐 Sayana:Sayana|琉海垣 Rirara:Rirara|由比河 Hinami:Hinami|清澄 Raira:Raira|宵凪 Neon:Neon|玲銘 Mira:Mira|響咲莉歐娜:莉歐娜|虎金妃笑虎:笑虎|水宮樞:樞|輪堂千速:千速|綺綺羅羅薇薇:薇薇|熱千玫拉:玫拉|宙科索菲婭:索菲婭|鈴鳴綴:綴|百燈響子:響子|時乃空:空|櫻巫女:巫女|星街彗星:彗星|夜空梅露:梅露|亞綺·羅森塔爾:亞綺|赤井心:心|白上吹雪:吹雪|夏色祭:祭|湊阿庫婭:阿庫婭|紫咲詩音:詩音|百鬼綾目:綾目|癒月巧可:巧可|大空昴:昴|大神澪:澪|貓又小粥:小粥|戌神沁音:沁音|兔田佩克拉:佩克拉|不知火芙蕾雅:芙蕾雅|白銀諾艾爾:諾艾爾|寶鐘瑪琳:瑪琳|天音彼方:彼方|桐生可可:可可|角卷綿芽:綿芽|常闇永遠:永遠|姬森璐娜:璐娜|雪花菈米:菈米|桃鈴音音:音音|獅白牡丹:牡丹|尾丸波爾卡:波爾卡|鷹嶺琉依:琉依|博衣小夜璃:小夜璃|沙花叉克蘿耶:克蘿耶|風真伊呂波:伊呂波|火威青:青|音乃瀨奏:奏|一條莉莉華:莉莉華|儒烏風亭螺鈿:螺鈿|轟一:一'.split('|').map(x => x.split(':')));
+const short = n => GIVEN[n] || n;
 const ZH_NAMES = 'ときのそら,Sora,時乃空|ロボ子,Roboco,蘿蔔子|さくらみこ,Miko,櫻巫女|星街すいせい,Suisei,星街彗星|AZKi,AZKi,AZKi|夜空メル,Mel,夜空梅露|アキ・ローゼンタール,Rosenthal,亞綺·羅森塔爾|赤井はあと,Haato,赤井心|白上フブキ,Fubuki,白上吹雪|夏色まつり,Matsuri,夏色祭|湊あくあ,Aqua,湊阿庫婭|紫咲シオン,Shion,紫咲詩音|百鬼あやめ,Ayame,百鬼綾目|癒月ちょこ,Choco,癒月巧可|大空スバル,Subaru,大空昴|大神ミオ,Mio,大神澪|猫又おかゆ,Okayu,貓又小粥|戌神ころね,Korone,戌神沁音|兎田ぺこら,Pekora,兔田佩克拉|不知火フレア,Flare,不知火芙蕾雅|白銀ノエル,Noel,白銀諾艾爾|宝鐘マリン,Marine,寶鐘瑪琳|天音かなた,Kanata,天音彼方|桐生ココ,Coco,桐生可可|角巻わため,Watame,角卷綿芽|常闇トワ,Towa,常闇永遠|姫森ルーナ,Luna,姬森璐娜|雪花ラミィ,Lamy,雪花菈米|桃鈴ねね,Nene,桃鈴音音|獅白ぼたん,Botan,獅白牡丹|尾丸ポルカ,Polka,尾丸波爾卡|ラプラス,La+,拉普拉斯|鷹嶺ルイ,Lui,鷹嶺琉依|博衣こより,Koyori,博衣小夜璃|沙花叉クロヱ,Chloe,沙花叉克蘿耶|風真いろは,Iroha,風真伊呂波|火威青,Ao,火威青|音乃瀬奏,Kanade,音乃瀨奏|一条莉々華,Ririka,一條莉莉華|儒烏風亭らでん,Raden,儒烏風亭螺鈿|轟はじめ,Hajime,轟一'.split('|').map(x => x.split(','));
 /* 名稱比對：忽略 @、Ch.、「- hololive …」、空白與大小寫；日文名相同也算同一人 */
 const normName = n => String(n || '').replace(/\s*[-–—|｜/]\s*(hololive|ホロライブ).*$/i, '').replace(/\bch(\.|annel\b)|チャンネル/gi, '').replace(/[@\s_.・【】\[\]()（）]/g, '').toLowerCase();
@@ -1964,7 +1967,7 @@ async function loadSubs(id){
     const d = document.createElement('div'); d.className = 'cue';
     const t = c.s < 1 ? '0:00' : fmtDur(Math.floor(c.s));
     d.innerHTML = '<div class="ja"><small></small><span></span></div><div class="zh"></div>';
-    d.querySelector('small').textContent = c.who ? t + ' ' + c.who : t;
+    d.querySelector('small').textContent = c.who ? t + ' ' + short(c.who) : t;
     d.querySelector('.ja span').textContent = c.ja || '';
     d.querySelector('.zh').textContent = c.zh || '';
     if (!c.zh) d.querySelector('.zh').style.display = 'none';
