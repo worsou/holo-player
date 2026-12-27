@@ -2347,7 +2347,7 @@ body.v-watch.theater #btnTr{margin:0;padding:1px 8px;font-size:12px}
 </style>
 <style>
 /* 電腦版一般模式：字幕區高度與標題列比照劇場模式 */
-@media (min-width:901px) and (min-height:500px){
+@media (min-width:901px) and (min-height:500px), (orientation:landscape) and (max-height:600px){
   body.v-watch:not(.theater) #subNow{min-height:0;height:64px;overflow-y:auto;justify-content:safe center;padding:4px 10px;gap:2px}
   body.v-watch:not(.theater) #subNow:has(#subMsg:not(:empty)){height:auto}
   body.v-watch:not(.theater) #subNow .ja{font-size:15px;line-height:1.4}
