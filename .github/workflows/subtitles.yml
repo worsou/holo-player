@@ -27,6 +27,8 @@ jobs:
       VIDEO: ${{ inputs.video }}
     steps:
       - uses: actions/checkout@v4
+      - run: pip install -q "yt-dlp[default]"   # 抓 CC 字幕用;裝不起來也照常做字幕
+        continue-on-error: true
       - run: python3 scripts/gemini_subs.py "$VIDEO" ${{ inputs.force && '--force' || '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
