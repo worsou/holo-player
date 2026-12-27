@@ -1,6 +1,14 @@
 {
  "live": [
   {
+   "id": "5ZWKQl7Wh9E",
+   "ch": "ACHRORA - mekPark",
+   "title": "【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間",
+   "status": "live",
+   "start": "2026-12-27T05:30:01Z",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -18,14 +26,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "5ZWKQl7Wh9E",
-   "ch": "ACHRORA - mekPark",
-   "title": "【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間",
-   "status": "upcoming",
-   "start": "2026-12-27T05:30:00Z",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "oD_2qS_vmHg",
    "ch": "ACHRORA - mekPark",
