@@ -1,5 +1,29 @@
 [
  {
+  "date": "12/27 15:37",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間」已結束，存檔長度 1:42:21",
+  "id": "5ZWKQl7Wh9E",
+  "type": "ended"
+ },
+ {
+  "date": "12/27 15:37",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【競馬/有馬記念】遂に！！！有馬きた！！！！！貯金解放！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】【#輪堂千速 / #hololive #FLOWGLOW 】」已結束，存檔長度 2:57:29",
+  "id": "NQDd5D2dVIo",
+  "type": "ended"
+ },
+ {
+  "date": "12/27 15:37",
+  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【GTA VI】初めてのグランド・セフト・オートVIの世界へ！#5 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
+  "id": "zWYNT0HIH48",
+  "type": "live"
+ },
+ {
   "date": "12/27 14:12",
   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
   "title": "開播",
@@ -374,29 +398,5 @@
   "text": "「【らでピク】まったり(?)ピクロス【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 1:32:05",
   "id": "rfrwYabF6_w",
   "type": "ended"
- },
- {
-  "date": "12/24 00:51",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【JSP2】特別手当に挑戦するもぽわぽわすぎて苦戦のじゃ…【ホロライブ/アソビ★まわり隊！/熱千めら】」已結束，存檔長度 1:23:59",
-  "id": "9imkQEoF1LI",
-  "type": "ended"
- },
- {
-  "date": "12/24 00:51",
-  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/24 17:40 開始：「【#ホロクリスマス歌枠リレー】　お歌をお届け！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」",
-  "id": "_vCt0SbC-EA",
-  "type": "upcoming"
- },
- {
-  "date": "12/24 00:51",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/24 11:00 開始：「【EN】TIME TO SEE THE ENDING!!!   | Spelunky 2【Hyakuto Kyoko/Hololive】」",
-  "id": "LGJAKa06YyI",
-  "type": "upcoming"
  }
 ]

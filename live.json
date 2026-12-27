@@ -1,13 +1,13 @@
 {
  "live": [
   {
-   "id": "5ZWKQl7Wh9E",
-   "ch": "ACHRORA - mekPark",
-   "title": "【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間",
+   "id": "zWYNT0HIH48",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【GTA VI】初めてのグランド・セフト・オートVIの世界へ！#5 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
    "status": "live",
-   "start": "2026-12-27T05:30:01Z",
-   "topic": "Horse_racing",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+   "start": "2026-12-27T06:31:18Z",
+   "topic": "GTA",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
   },
   {
    "id": "O94uWJqkeII",
@@ -17,15 +17,6 @@
    "start": "2026-12-27T05:00:35Z",
    "topic": "Ace_Attorney",
    "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
-  },
-  {
-   "id": "NQDd5D2dVIo",
-   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "title": "【競馬/有馬記念】遂に！！！有馬きた！！！！！貯金解放！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】【#輪堂千速 / #hololive #FLOWGLOW 】",
-   "status": "live",
-   "start": "2026-12-27T04:06:23Z",
-   "topic": "Horse_racing",
-   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
   },
   {
    "id": "3KAQNVt6YIk",
@@ -47,15 +38,6 @@
  ],
  "upcoming": [
   {
-   "id": "zWYNT0HIH48",
-   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-   "title": "【GTA VI】初めてのグランド・セフト・オートVIの世界へ！#5 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
-   "status": "upcoming",
-   "start": "2026-12-27T06:00:00Z",
-   "topic": "GTA",
-   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
-  },
-  {
    "id": "oD_2qS_vmHg",
    "ch": "ACHRORA - mekPark",
    "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
@@ -76,7 +58,6 @@
     "Chihaya Ch. 輪堂 千速 - FLOW GLOW"
    ],
    "topic": "Music_Cover",
-   "songs": 1,
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   },
   {
@@ -109,13 +90,13 @@
    "title": "【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
    "status": "upcoming",
    "start": "2026-12-27T11:00:00Z",
-   "topic": "Big_Walk",
    "collab": true,
    "partners": [
     "Anya Melfissa Ch. hololive",
     "Pavolia Reine Ch. hololive",
     "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
    ],
+   "topic": "Big_Walk",
    "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
   },
   {
@@ -124,11 +105,11 @@
    "title": "【コラボ】つづり先生おしえて～～！！はじめてのVALORANTで一緒にアンレート！！  | VALORANT【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
    "status": "upcoming",
    "start": "2026-12-27T12:00:00Z",
-   "topic": "valorant",
    "collab": true,
    "partners": [
     "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
    ],
+   "topic": "valorant",
    "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
