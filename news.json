@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/27 17:01",
+  "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【 ホロドリ】初見プレイヤー、今からでも楽しめますか？【虎金妃笑虎】」",
+  "id": "fM8oeYN_Vyk",
+  "type": "live"
+ },
+ {
+  "date": "12/27 17:01",
+  "ch": "ACHRORA - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり」",
+  "id": "oD_2qS_vmHg",
+  "type": "live"
+ },
+ {
   "date": "12/27 15:56",
   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
   "title": "預約新直播",
@@ -382,21 +398,5 @@
   "text": "預計 12/25 18:00 開始：「【お知らせあり】アソビ★まわり隊！初のオフコラボだ～！！クリスマスパーティ一緒にやるよーー！！ 【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
   "id": "WzIIgU45u-M",
   "type": "upcoming"
- },
- {
-  "date": "12/24 18:42",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/25 19:00 開始：「？？？」",
-  "id": "oH10Bd3oK7I",
-  "type": "upcoming"
- },
- {
-  "date": "12/24 16:06",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【EN】TIME TO SEE THE ENDING!!!   | Spelunky 2【Hyakuto Kyoko/Hololive】」",
-  "id": "LGJAKa06YyI",
-  "type": "live"
  }
 ]

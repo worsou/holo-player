@@ -1,6 +1,24 @@
 {
  "live": [
   {
+   "id": "oD_2qS_vmHg",
+   "ch": "ACHRORA - mekPark",
+   "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
+   "status": "live",
+   "start": "2026-12-27T09:00:15Z",
+   "topic": "Dragon_Quest",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "fM8oeYN_Vyk",
+   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+   "title": "【 ホロドリ】初見プレイヤー、今からでも楽しめますか？【虎金妃笑虎】",
+   "status": "live",
+   "start": "2026-12-27T08:30:29Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
+  },
+  {
    "id": "zWYNT0HIH48",
    "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
    "title": "【GTA VI】初めてのグランド・セフト・オートVIの世界へ！#5 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
@@ -37,24 +55,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "fM8oeYN_Vyk",
-   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
-   "title": "【 ホロドリ】初見プレイヤー、今からでも楽しめますか？【虎金妃笑虎】",
-   "status": "upcoming",
-   "start": "2026-12-27T08:30:00Z",
-   "topic": "hololive_Dreams",
-   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
-  },
-  {
-   "id": "oD_2qS_vmHg",
-   "ch": "ACHRORA - mekPark",
-   "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
-   "status": "upcoming",
-   "start": "2026-12-27T09:00:00Z",
-   "topic": "Dragon_Quest",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "forjBPOk6LI",
    "ch": "hololive FLOW GLOW",
