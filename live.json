@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "4YU9h5Oz7oY",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】",
+   "status": "live",
+   "start": "2026-12-27T14:02:14Z",
+   "topic": "Don't_Drop_the_Cake",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
    "id": "3-FPCt07sME",
    "ch": "ACHRORA - mekPark",
    "title": "【メン限定ASMR】今年もあと少しで終わっちゃうね！ゆっくりお話しよ🥰　#墨汐さやな ＃さやな時間",
@@ -94,15 +103,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "4YU9h5Oz7oY",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-27T14:00:00Z",
-   "topic": "Don't_Drop_the_Cake",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
   {
    "id": "VOCMaABHU3s",
    "ch": "ACHRORA - mekPark",
