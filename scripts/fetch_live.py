@@ -8,6 +8,7 @@ CHAT_MAX（每次完整更新最多抓幾支存檔的成員留言，預設 100�
 streams.json 每支影片可有：
   summary  內容摘要，新影片會先留空字串，之後手動（或請人）填；腳本不會覆蓋已存在的內容。
   music    true＝音樂（歌枠／翻唱／MV 等）。新影片依「YouTube 分類是音樂」或標題關鍵字自動判斷；手動改成 true/false 會被保留。
+  songs    Holodex 標記的曲目數（沒有曲目就不寫）。
   collab   true＝聯動（Holodex 偵測到簡介提到其他成員頻道）；partners 是對方的頻道名稱清單。非聯動就不寫這兩個欄位。
 members.json 是頻道名稱與頭像網址（完整更新時更新），網頁用來顯示頻道頭像；手動加的 ja（日文名）、zh（中文名）、alias（帳號名）會保留。
 ptt/<影片ID>.json 是該場直播的 PTT 推文（從開台後第一則推文所在的串開始，之後的串接到結束），含帳號 ID 與實際時間。直播中與 24 小時內即將開始的場次每次執行都更新；結束存檔則只在完整更新時補最終版（一次最多 3 天份）。
@@ -357,7 +358,7 @@ def update_ptt(m, state, now):
 def hdx_page(chid, offset):
     """Holodex：某頻道的影片（新→舊）一頁，附 mentions（簡介提到的頻道）。"""
     time.sleep(0.4)
-    q = urllib.parse.urlencode({"channel_id": chid, "include": "mentions", "limit": HDX_PAGE, "offset": offset,
+    q = urllib.parse.urlencode({"channel_id": chid, "include": "mentions,songs", "limit": HDX_PAGE, "offset": offset,
                                 "sort": "available_at", "order": "desc"})
     req = urllib.request.Request(HDX_API + "?" + q, headers={"X-APIKEY": HDX_KEY, "User-Agent": PTT_UA})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -375,6 +376,10 @@ def apply_collab(m, chid, vids):
         t = v.get("topic_id")   # Holodex 主題（遊戲實況通常是遊戲名），網頁找同系列用
         if t and x.get("topic") != t:
             x["topic"] = t
+            n += 1
+        k = v.get("songcount") or len(v.get("songs") or [])   # Holodex 標記的曲目數，網頁「音樂」頁用
+        if k and x.get("songs") != k:
+            x["songs"] = k
             n += 1
         ps = []
         for c in v.get("mentions") or []:
@@ -396,8 +401,8 @@ def update_collab(m, state, chids):   # m：影片 ID -> 影片（存檔與直�
     if not HDX_KEY:
         print("Holodex：沒有 HOLODEX_KEY，略過聯動偵測")
         return
-    if state.get("hdx_topic") != 1:   # 第一次加入主題欄位：舊影片重新分批掃一遍
-        state["hdx"], state["hdx_topic"] = {}, 1
+    if state.get("hdx_topic") != 2:   # 加入主題／曲目欄位：舊影片重新分批掃一遍
+        state["hdx"], state["hdx_topic"] = {}, 2
     cur = state.setdefault("hdx", {})
     n = pages = 0
     for chid in chids.values():
@@ -925,7 +930,7 @@ def main():
         o = old_rows[i]
         m[i] = {"id": i, "ch": o["ch"], "title": o["title"], "upload_date": ymd(o["start"]),
                 "duration_sec": 0, "start": o["start"], "summary": "", "private": True,
-                **{k: o[k] for k in ("collab", "partners", "member") if k in o}}
+                **{k: o[k] for k in ("collab", "partners", "member", "topic") if k in o}}
     live, upcoming = [], []
     for v in vs:
         row = {"id": v["id"], "ch": owner[v["id"]], "title": v["title"], "status": v["status"], "start": v["start"]}
@@ -933,6 +938,8 @@ def main():
             row["collab"], row["partners"] = True, old_rows[v["id"]].get("partners", [])
         if v["id"] in mem or old_rows.get(v["id"], {}).get("member"):
             row["member"] = True
+        if old_rows.get(v["id"], {}).get("topic"):   # 輕量模式不查 Holodex：沿用上次的主題（電台分類要用）
+            row["topic"] = old_rows[v["id"]]["topic"]
         if v["status"] == "live":
             live.append(row)
             if v["id"] not in old_live:
