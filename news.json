@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/27 19:23",
+  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+  "title": "開播",
+  "text": "直播開始：「アーニャ先輩、レイネ先輩と寒色組ではじめましてのBIG WALKなのじゃ！【ホロライブ/熱千めら】」",
+  "id": "HvBduMeEw44",
+  "type": "live"
+ },
+ {
+  "date": "12/27 19:23",
+  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+  "title": "開播",
+  "text": "直播開始：「【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」",
+  "id": "3XoIGqQvtFo",
+  "type": "live"
+ },
+ {
   "date": "12/27 18:14",
   "ch": "hololive FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -381,22 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/26 17:00 開始：「【衝撃】鈴鳴つづりの脳内を覗いてみた結果！【アソビ★まわり隊！ #アソばん 第3回 】」",
   "id": "WXR794kWomg",
-  "type": "upcoming"
- },
- {
-  "date": "12/25 12:31",
-  "ch": "アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/26 17:30 開始：「怪物 / アソビ★まわり隊！(cover) 【歌ってみた/ホロライブ 】」",
-  "id": "Bz-0fr1EdS8",
-  "type": "upcoming"
- },
- {
-  "date": "12/25 00:54",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/25 11:00 開始：「【EN&JP】Japanese-style Christmas Party!! 一緒にクリスマスを楽しもう！ 【Hyakuto Kyoko/Hololive】」",
-  "id": "E3JaTRgl1v8",
   "type": "upcoming"
  }
 ]

@@ -1,6 +1,36 @@
 {
  "live": [
   {
+   "id": "3XoIGqQvtFo",
+   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+   "title": "【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2026-12-27T11:01:23Z",
+   "collab": true,
+   "partners": [
+    "Anya Melfissa Ch. hololive",
+    "Pavolia Reine Ch. hololive",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
+   ],
+   "topic": "Big_Walk",
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "HvBduMeEw44",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "アーニャ先輩、レイネ先輩と寒色組ではじめましてのBIG WALKなのじゃ！【ホロライブ/熱千めら】",
+   "status": "live",
+   "start": "2026-12-27T11:01:07Z",
+   "collab": true,
+   "partners": [
+    "Anya Melfissa Ch. hololive",
+    "Pavolia Reine Ch. hololive",
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!"
+   ],
+   "topic": "Big_Walk",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
    "id": "zIVM52jwdhc",
    "ch": "UNIT B (Pre-Debut) - mekPark",
    "title": "【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】",
@@ -47,46 +77,16 @@
  ],
  "upcoming": [
   {
-   "id": "HvBduMeEw44",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "アーニャ先輩、レイネ先輩と寒色組ではじめましてのBIG WALKなのじゃ！【ホロライブ/熱千めら】",
-   "status": "upcoming",
-   "start": "2026-12-27T11:00:00Z",
-   "collab": true,
-   "partners": [
-    "Anya Melfissa Ch. hololive",
-    "Pavolia Reine Ch. hololive",
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!"
-   ],
-   "topic": "Big_Walk",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
-  },
-  {
-   "id": "3XoIGqQvtFo",
-   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-   "title": "【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-27T11:00:00Z",
-   "collab": true,
-   "partners": [
-    "Anya Melfissa Ch. hololive",
-    "Pavolia Reine Ch. hololive",
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
-   ],
-   "topic": "Big_Walk",
-   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
-  },
-  {
    "id": "I_3MH3aOsYk",
    "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
    "title": "【VALORANT】 　キョーコと一緒にアンレート!!　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
    "status": "upcoming",
    "start": "2026-12-27T12:00:00Z",
-   "topic": "valorant",
    "collab": true,
    "partners": [
     "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!"
    ],
+   "topic": "valorant",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
   },
   {
