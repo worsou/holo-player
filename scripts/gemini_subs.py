@@ -7,6 +7,7 @@
 對照表(選用): glossary.json,{"原文": "譯名"},和 fetch_live.py 共用
 """
 import glob, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import xml.etree.ElementTree as ET
 
 MODEL = os.environ.get("SUB_MODEL") or "gemini-3.8-flash"
 CHUNK = int(os.environ.get("CHUNK_MIN") or 10) * 60
@@ -84,11 +85,73 @@ def split(s, e, ja, zh, who, limit=16):
             for i in range(n)]
 
 
+# ---------- CC 字幕樣式(顏色、位置、粗斜體) ----------
+def _pen(a):
+    """srv3 的 pen -> 播放器用的樣式;白字這種預設值不記"""
+    st = {}
+    c = (a.get("fc") or "").lower()
+    if re.fullmatch(r"#[0-9a-f]{6}", c) and c not in ("#ffffff", "#fefefe"):
+        st["c"] = c
+    o = (a.get("ec") or "").lower()
+    if a.get("et") and re.fullmatch(r"#[0-9a-f]{6}", o):
+        st["o"] = o
+    for k in ("b", "i"):
+        if a.get(k) == "1":
+            st[k] = 1
+    return st
+
+
+def cc_convert(path, vid):
+    """-> [(開始秒, 結束秒, 文字)];樣式另外存到 parts/<vid>/style.json"""
+    root = ET.parse(path).getroot()
+    pens = {e.get("id"): _pen(e.attrib) for e in root.iter("pen")}
+    wps = {e.get("id"): e.attrib for e in root.iter("wp")}
+    rows, styles = [], []
+    for p in root.iter("p"):
+        text = " ".join("".join(p.itertext()).replace("\u200b", "").split())
+        if not text:
+            continue
+        s = int(p.get("t", 0)) / 1000
+        e = s + int(p.get("d", 0)) / 1000
+        st = dict(pens.get(p.get("p"), {}))
+        segs = [x for x in p.findall("s") if (x.text or "").replace("\u200b", "").strip()]
+        if segs:   # 一句多色時,取字數最多的那段
+            st.update(pens.get(max(segs, key=lambda x: len(x.text)).get("p"), {}))
+        w = wps.get(p.get("wp"))
+        if w and "ah" in w and "av" in w:
+            st.update(x=int(w["ah"]), y=int(w["av"]), ap=int(w.get("ap", 7)))
+        rows.append((s, e, text))
+        if st:
+            styles.append([s, e, st])
+    folder = f"parts/{vid}"
+    os.makedirs(folder, exist_ok=True)
+    with open(f"{folder}/style.json", "w", encoding="utf-8") as f:
+        json.dump(styles, f)
+    return rows
+
+
+def cc_attach(cues, folder):
+    """每句字幕找時間重疊最多的 CC 樣式(至少蓋住這句的一半)"""
+    try:
+        with open(f"{folder}/style.json", encoding="utf-8") as f:
+            styles = json.load(f)
+    except FileNotFoundError:
+        return
+    for c in cues:
+        best, score = None, (c["e"] - c["s"]) * 0.5
+        for s, e, st in styles:
+            n = min(e, c["e"]) - max(s, c["s"])
+            if n > score:
+                best, score = st, n
+        if best:
+            c["st"] = best
+
+
 def cc_subs(vid, langs="ja,ja-JP"):
     """影片自帶的 CC 字幕(人工上傳的,不含自動字幕) -> [(開始秒, 結束秒, 文字)];抓不到就回傳空清單"""
     with tempfile.TemporaryDirectory() as d:
         try:
-            r = subprocess.run(["yt-dlp", "--skip-download", "--write-subs", "--sub-langs", langs, "--sub-format", "vtt",
+            r = subprocess.run(["yt-dlp", "--skip-download", "--write-subs", "--sub-langs", langs, "--sub-format", "srv3",
                                 "-o", f"{d}/%(id)s", f"https://www.youtube.com/watch?v={vid}"],
                                capture_output=True, text=True, timeout=300)
         except (OSError, subprocess.TimeoutExpired) as e:
@@ -96,16 +159,44 @@ def cc_subs(vid, langs="ja,ja-JP"):
             return []
         if r.returncode:
             print(f"CC 字幕抓取失敗: {r.stderr.strip()[-300:]}")
-        files = sorted(glob.glob(f"{d}/*.vtt"), key=lambda p: (".ja" not in os.path.basename(p), p))   # 日文優先
-        rows = []
-        for block in re.split(r"\n\s*\n", read(files[0]) if files else ""):
-            m = re.search(r"([\d:.]+) --> ([\d:.]+)[^\n]*\n(.+)", block, re.S)
-            if m:
-                text = " ".join(re.sub(r"<[^>]+>", "", m[3]).split())
-                if text:
-                    rows.append((seconds(m[1]), seconds(m[2]), text))
+        files = sorted(glob.glob(f"{d}/*.srv3"), key=lambda p: (".ja" not in os.path.basename(p), p))   # 日文優先
+        rows = cc_convert(files[0], vid) if files else []
         print(f"CC 字幕: {len(rows)} 句" if rows else "沒有可用的 CC 字幕")
         return rows
+
+
+def cc_zh(vid, who):
+    """影片有中文 CC 就直接用,不翻譯(繁中優先,日文 CC 有的話一起對照) -> 字幕清單;沒有中文回傳空清單"""
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            subprocess.run(["yt-dlp", "--skip-download", "--write-subs", "--sub-langs", "zh.*,ja.*", "--sub-format", "srv3",
+                            "-o", f"{d}/%(id)s", f"https://www.youtube.com/watch?v={vid}"],
+                           capture_output=True, text=True, timeout=300)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            print(f"中文 CC 略過: {e}")
+            return []
+        lang = lambda f: os.path.basename(f).split(".")[-2].lower()
+        order = ("zh-tw", "zh-hant", "zh-hk", "zh", "zh-cn", "zh-hans")
+        files = sorted(glob.glob(f"{d}/*.srv3"))
+        zhs = sorted((f for f in files if lang(f).startswith("zh")),
+                     key=lambda f: next((i for i, k in enumerate(order) if lang(f).startswith(k)), len(order)))
+        if not zhs:
+            return []
+        jas = [f for f in files if lang(f).startswith("ja")]
+        ja = cc_convert(jas[0], vid) if jas else []
+        zh = cc_convert(zhs[0], vid)   # 後轉的會蓋掉 style.json:樣式以中文軌為準
+        if not zh:
+            return []
+        print(f"使用中文 CC({lang(zhs[0])}): {len(zh)} 句,不翻譯")
+        used, out = set(), []
+        for s, e, text in zh:
+            hit = [i for i, (a, b, _) in enumerate(ja) if i not in used and s <= (a + b) / 2 < e]
+            used.update(hit)
+            out.append({"s": s, "e": e, "ja": " ".join(ja[i][2] for i in hit), "zh": text, "who": who})
+        # 中文沒涵蓋到的日文句子保留原文
+        out += [{"s": a, "e": b, "ja": t, "zh": "", "who": who} for i, (a, b, t) in enumerate(ja)
+                if i not in used and not any(s < b and a < e for s, e, _ in zh)]
+        return out
 
 
 def is_official(vid):
@@ -235,7 +326,10 @@ def main():
         shutil.rmtree(parts, ignore_errors=True)
     os.makedirs(parts, exist_ok=True)
     store = f"{parts}/cc.json"   # 抓到的 CC 存起來,續跑時用同一份
-    if os.path.exists(store):
+    zh = cc_zh(vid, names[0] if len(names) == 1 else "")
+    if zh:
+        cc, cues = [], zh
+    elif os.path.exists(store):
         cc = json.loads(read(store))
     else:
         started = bool(os.listdir(parts))   # 已經用看影片的方式做了一部分
@@ -243,8 +337,8 @@ def main():
         if cc and not started:
             with open(store, "w", encoding="utf-8") as f:
                 json.dump(cc, f, ensure_ascii=False)
-    translate_only = not official and os.path.exists(store)
-    total = 0 if translate_only else duration(vid)
+    translate_only = not zh and not official and os.path.exists(store)
+    total = 0 if zh or translate_only else duration(vid)
     if translate_only:
         for n in range(0, len(cc), 150):
             saved = f"{parts}/cc-{n}.json"
@@ -275,6 +369,7 @@ def main():
     cues.sort(key=lambda c: c["s"])
     for a, b in zip(cues, cues[1:]):
         a["e"] = max(min(a["e"], b["s"]), a["s"] + 0.05)
+    cc_attach(cues, parts)
     os.makedirs("subs", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"id": vid, "cues": cues}, f, ensure_ascii=False)
