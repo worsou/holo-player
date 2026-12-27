@@ -1,5 +1,29 @@
 [
  {
+  "date": "12/27 22:35",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【メン限定ASMR】今年もあと少しで終わっちゃうね！ゆっくりお話しよ🥰　#墨汐さやな ＃さやな時間」已結束，存檔長度 1:27:10",
+  "id": "3-FPCt07sME",
+  "type": "ended"
+ },
+ {
+  "date": "12/27 22:35",
+  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「【VALORANT】 　キョーコと一緒にアンレート!!　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」已結束，存檔長度 2:02:00",
+  "id": "I_3MH3aOsYk",
+  "type": "ended"
+ },
+ {
+  "date": "12/27 22:35",
+  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「【コラボ】つづり先生おしえて～～！！はじめてのVALORANTで一緒にアンレート！！  | VALORANT【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 2:03:11",
+  "id": "piJ-MpY7fDc",
+  "type": "ended"
+ },
+ {
   "date": "12/27 22:03",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "開播",
@@ -374,29 +398,5 @@
   "text": "直播開始：「【衝撃】鈴鳴つづりの脳内を覗いてみた結果！【アソビ★まわり隊！ #アソばん 第3回 】」",
   "id": "WXR794kWomg",
   "type": "live"
- },
- {
-  "date": "12/26 16:11",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【EN】CUTE HOG TIME!? ...well, maybe...  | Overwatch【Hyakuto Kyoko/Hololive】」已結束，存檔長度 4:54:14",
-  "id": "Vikvi-bDS4w",
-  "type": "ended"
- },
- {
-  "date": "12/26 11:09",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【EN】CUTE HOG TIME!? ...well, maybe...  | Overwatch【Hyakuto Kyoko/Hololive】」",
-  "id": "Vikvi-bDS4w",
-  "type": "live"
- },
- {
-  "date": "12/26 03:42",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/26 11:00 開始：「【EN】CUTE HOG TIME!? ...well, maybe...  | Overwatch【Hyakuto Kyoko/Hololive】」",
-  "id": "Vikvi-bDS4w",
-  "type": "upcoming"
  }
 ]
