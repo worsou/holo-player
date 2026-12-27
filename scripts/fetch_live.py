@@ -548,7 +548,7 @@ SUMMARY_PROMPT = ("請用繁體中文摘要這場直播。第一行寫最多 2 �
 
 def chapter_gap(sec):
     """章節最小間隔（分鐘），依片長增加。"""
-    return 2 if sec <= 3600 else 5 if sec <= 2 * 3600 else 10 if sec <= 4 * 3600 else 15
+    return next((gap for limit, gap in ((600, 2), (1200, 4), (3600, 10), (7200, 20), (14400, 30)) if sec <= limit), 40)
 
 
 def summary_prompt(x):
