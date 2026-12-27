@@ -135,8 +135,29 @@ def duration(vid):
     sys.exit("streams.json 裡沒有這支影片的長度,請填 DURATION_SEC(秒)")
 
 
+def pick():
+    """沒指定影片時:先接著做沒做完的,否則挑最新、還沒有字幕的存檔。
+    略過會限、非公開、超過 12 小時、電台(Music_Station)、做過但沒有人聲的影片。"""
+    todo = [v for v in json.loads(read("streams.json", "[]"))
+            if not os.path.exists(f"subs/{v['id']}.json") and not os.path.exists(f"parts/{v['id']}.novoice")]
+    for v in todo:
+        if os.path.isdir(f"parts/{v['id']}"):
+            return v["id"]
+    todo = [v for v in todo if not v.get("member") and not v.get("private")
+            and (v.get("topic") or "").lower() != "music_station"
+            and 0 < (v.get("duration_sec") or 0) <= 12 * 3600]   # 長度不明的沒辦法分段
+    return max(todo, key=lambda v: v.get("start") or v.get("upload_date") or "")["id"] if todo else None
+
+
 def main():
-    m = re.search(r"(?:v=|youtu\.be/|live/|^)([\w-]{11})(?![\w-])", sys.argv[1] if len(sys.argv) > 1 else "")
+    arg = next((a for a in sys.argv[1:] if a != "--force"), "").strip()
+    if not arg:
+        arg = pick()
+        if not arg:
+            print("沒有需要做字幕的影片")
+            return
+        print(f"自動挑選: {arg}")
+    m = re.search(r"(?:v=|youtu\.be/|live/|^)([\w-]{11})(?![\w-])", arg)
     if not m:
         sys.exit(__doc__)
     vid = m[1]
@@ -162,7 +183,10 @@ def main():
         cues += part
         time.sleep(30)   # 避免撞到每分鐘限制
     if not cues:
-        sys.exit("沒有產生任何字幕")
+        open(f"parts/{vid}.novoice", "w").close()   # 記下來,之後自動挑片時跳過
+        shutil.rmtree(parts)
+        print("沒有偵測到人聲,之後會跳過這支")
+        return
     cues.sort(key=lambda c: c["s"])
     for a, b in zip(cues, cues[1:]):
         a["e"] = max(min(a["e"], b["s"]), a["s"] + 0.05)
