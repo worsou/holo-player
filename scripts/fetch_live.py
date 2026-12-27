@@ -763,6 +763,23 @@ def chat_context(vid, m):
     return ctx
 
 
+EMOTE_URL = re.compile(r"https://yt\d\.(?:ggpht|googleusercontent)\.com/[\w\-/=.]+")
+
+
+def hide_emotes(text):
+    """表情網址換成 {e0}、{e1}…，避免翻譯模型抄錯長網址 -> (文字, 網址清單)"""
+    urls = []
+    return EMOTE_URL.sub(lambda g: (urls.append(g[0]), f"{{e{len(urls) - 1}}}")[1], text), urls
+
+
+def show_emotes(text, urls):
+    """把記號換回網址；模型漏掉的補在最後。"""
+    for i, u in enumerate(urls):
+        mark = f"{{e{i}}}"
+        text = text.replace(mark, u) if mark in text else text + " " + u
+    return text
+
+
 class BadOutput(Exception):
     """模型回傳的內容不能用（JSON 不合格或數量不符），換小一點的批次可能就好。"""
 
@@ -816,7 +833,7 @@ def translate_chat(m):
     for _, vid, rows in sorted(files, reverse=True)[:TRANSLATE_MAX]:
         todo = [r for r in rows if len(r) < 5]
         system = ("你是 Hololive 直播聊天室翻譯。使用者給的是 JSON 陣列，每一則是 {\"s\": 發言者, \"m\": 留言內文}，把每一則的內文翻成台灣繁體中文。"
-                  "只回傳 JSON 物件 {\"t\": [...]}，陣列裡只放譯文字串，數量與順序和輸入完全相同；表情代碼（如 :_abc:）原樣保留。"
+                  "只回傳 JSON 物件 {\"t\": [...]}，陣列裡只放譯文字串，數量與順序和輸入完全相同；表情代碼（如 :_abc:）和 {e0} 這類記號原樣保留。"
                   "用台灣聊天室的口語，簡短自然，不要翻成書面語，也不要補充原文沒有的內容。"
                   "發言者只用來判斷自稱和語氣，譯文裡不要加上發言者名稱。"
                   "笑聲和網路用語照語感翻：「草」「w」譯成「笑」或「哈哈」，「888」譯成「啪啪啪」，「てぇてぇ」譯成「好尊」。"
@@ -829,7 +846,8 @@ def translate_chat(m):
             while queue:
                 part = queue.pop(0)
                 try:
-                    out = groq_translate(key, system, [{"s": fix_names(r[1]), "m": r[2]} for r in part])
+                    hidden = [hide_emotes(r[2]) for r in part]
+                    out = groq_translate(key, system, [{"s": fix_names(r[1]), "m": t} for r, (t, _) in zip(part, hidden)])
                 except BadOutput as e:      # 模型沒吐出合格的 JSON：拆成兩半重試，拆到剩一則還失敗就保留原文
                     print(f"翻譯重試：{vid} {len(part)} 則（{e}）", file=sys.stderr)
                     if len(part) > 1:
@@ -839,8 +857,8 @@ def translate_chat(m):
                         done += 1
                     time.sleep(20)
                     continue
-                for row, zh in zip(part, out):
-                    row.append(fix_names(str(zh)))
+                for row, zh, (_, urls) in zip(part, out, hidden):
+                    row.append(show_emotes(fix_names(str(zh)), urls))
                 done += len(part)
                 time.sleep(20)
         except Exception as e:
