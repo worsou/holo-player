@@ -89,7 +89,9 @@ def speakers(vid):
     for v in vids:
         if v.get("id") == vid:
             names += [zh.get(n) or n for n in [v.get("ch"), *(v.get("partners") or [])] if n]
-    return list(dict.fromkeys(names))
+    # 多人共用的頻道(members.json 的 talents)展開成個人
+    talents = {x.get("zh"): x.get("talents") for x in json.loads(read("members.json", "[]"))}
+    return list(dict.fromkeys(t for n in names for t in (talents.get(n) or [n])))
 
 
 def split(s, e, ja, zh, who, limit=16):
