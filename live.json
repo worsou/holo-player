@@ -38,6 +38,15 @@
  ],
  "upcoming": [
   {
+   "id": "fM8oeYN_Vyk",
+   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+   "title": "【 ホロドリ】初見プレイヤー、今からでも楽しめますか？【虎金妃笑虎】",
+   "status": "upcoming",
+   "start": "2026-12-27T08:30:00Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
+  },
+  {
    "id": "oD_2qS_vmHg",
    "ch": "ACHRORA - mekPark",
    "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
@@ -58,6 +67,7 @@
     "Chihaya Ch. 輪堂 千速 - FLOW GLOW"
    ],
    "topic": "Music_Cover",
+   "songs": 1,
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   },
   {
@@ -98,6 +108,15 @@
    ],
    "topic": "Big_Walk",
    "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "I_3MH3aOsYk",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【VALORANT】 　キョーコと一緒にアンレート!!　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "upcoming",
+   "start": "2026-12-27T12:00:00Z",
+   "topic": "valorant",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
   },
   {
    "id": "piJ-MpY7fDc",
@@ -170,6 +189,14 @@
    ],
    "topic": "Mahjong",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "Znn9i3yJx2A",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "15分でわかる熱千めら【ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-30T09:00:00Z",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "XRJ-pUOo7gU",
