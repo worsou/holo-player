@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/27 18:14",
+  "ch": "hololive FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「風のアンセム(feat. suis from ヨルシカ) / 虎金妃笑虎 × 輪堂千速(cover)【Eve /歌ってみた】」已結束，存檔長度 3:45",
+  "id": "forjBPOk6LI",
+  "type": "ended"
+ },
+ {
+  "date": "12/27 18:14",
+  "ch": "UNIT B (Pre-Debut) - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】」",
+  "id": "zIVM52jwdhc",
+  "type": "live"
+ },
+ {
   "date": "12/27 17:37",
   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -382,21 +398,5 @@
   "text": "預計 12/25 11:00 開始：「【EN&JP】Japanese-style Christmas Party!! 一緒にクリスマスを楽しもう！ 【Hyakuto Kyoko/Hololive】」",
   "id": "E3JaTRgl1v8",
   "type": "upcoming"
- },
- {
-  "date": "12/24 18:42",
-  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【#ホロクリスマス歌枠リレー】　お歌をお届け！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」已結束，存檔長度 20:49",
-  "id": "_vCt0SbC-EA",
-  "type": "ended"
- },
- {
-  "date": "12/24 18:42",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【EN】TIME TO SEE THE ENDING!!!   | Spelunky 2【Hyakuto Kyoko/Hololive】」已結束，存檔長度 5:23:25",
-  "id": "LGJAKa06YyI",
-  "type": "ended"
  }
 ]
