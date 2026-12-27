@@ -1,0 +1,42 @@
+name: subtitles
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 影片 ID 或網址
+        required: true
+      duration:
+        description: 長度(秒);streams.json 裡有就留空
+        required: false
+      force:
+        description: 已有字幕也重做
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: subtitles
+  cancel-in-progress: false
+jobs:
+  subs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      VIDEO: ${{ inputs.video }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gemini_subs.py "$VIDEO" ${{ inputs.force && '--force' || '' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SUB_MODEL: ${{ vars.SUB_MODEL }}
+          CHUNK_MIN: ${{ vars.CHUNK_MIN }}
+          DURATION_SEC: ${{ inputs.duration }}
+      - if: always()   # 中途失敗也要保存已完成的段落
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p subs parts
+          git add -A subs parts
+          git diff --cached --quiet && exit 0
+          git commit -m "update subtitles"
+          git pull --rebase && git push
