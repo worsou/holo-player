@@ -556,7 +556,7 @@ def summary_prompt(x):
     if x.get("partners"):   # 頻道名稱換成固定譯名（對照不到就保留原名）
         names = "、".join(fix_names(n) for n in [x.get("ch", ""), *x["partners"]] if n)
         ask += f"\n相關成員（僅供辨認名字，影片中沒出現的人不要寫）：{names}"
-    return ask + "\n標題：" + x["title"]
+    return ask + "\n如果完全聽不到任何人聲，只回覆 NOVOICE。\n標題：" + x["title"]
 
 
 def transcript_ref(vid, start=0, end=None):
@@ -691,9 +691,13 @@ def long_summary(x, dead):
                                f"{x['id']} 第 {i + 1} 段", dead)
         if not text:
             return "", bad
+        if text.strip() == "NOVOICE":   # 這一段沒有人聲
+            continue
         head, ch = split_summary(text, start, end - start)
         heads.append(head)
         chapters += ch
+    if not heads:
+        return "NOVOICE", False
     return "\n".join([" ".join(h for h in heads if h)] + chapters), False
 
 
@@ -725,7 +729,8 @@ def update_summary(m, state, now):
         print("摘要：GEMINI_API_KEY 內容不是有效的金鑰（含中文或空白），請重新貼上", file=sys.stderr)
         return
     fail = state.setdefault("summary_fail", {})   # 影片 ID -> 失敗次數，滿 3 次就不再試
-    todo = sorted((x for x in m.values() if x.get("start") and not x.get("summary") and not x.get("member") and x.get("duration_sec", 0) > SUMMARY_MIN_SEC and fail.get(x["id"], 0) < 3
+    todo = sorted((x for x in m.values() if x.get("start") and not x.get("summary") and not x.get("member") and not x.get("private") and (x.get("topic") or "").lower() != "music_station"
+                   and not os.path.exists(P(f"parts/{x['id']}.novoice")) and SUMMARY_MIN_SEC < x.get("duration_sec", 0) <= 12 * 3600 and fail.get(x["id"], 0) < 3
                    and parse_t(x["start"]) + timedelta(seconds=x["duration_sec"]) < now - timedelta(hours=3)),
                   key=lambda x: x["start"], reverse=True)
     used = n = tried = 0
@@ -752,6 +757,9 @@ def update_summary(m, state, now):
         if not text:
             if bad:                                      # 內容類的失敗才累計；配額不足不算
                 fail[x["id"]] = fail.get(x["id"], 0) + 1
+            continue
+        if text.strip() == "NOVOICE":                    # 沒有人聲：不寫摘要，之後也不再試
+            fail[x["id"]] = 3
             continue
         x["summary"] = fix_names(text)
         n += 1
