@@ -20,6 +20,15 @@
  ],
  "upcoming": [
   {
+   "id": "BfglQT7Eq4c",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【EN】I NEED TO PLAY SOME POKAJAN NOW!!!   | hololive Dreams【Hyakuto Kyoko/Hololive】",
+   "status": "upcoming",
+   "start": "2026-12-28T03:00:00Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "VOCMaABHU3s",
    "ch": "ACHRORA - mekPark",
    "title": "【利用規約に同意したい】今年の同意は今年のうちに。同意できないまま年は越せません！【初見プレイ】#ひなみ通信 #由比河ひなみ #ACHRORA",
@@ -58,6 +67,33 @@
    ],
    "topic": "Mahjong",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "kum0Q_NVf78",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【手描き切り抜き鑑賞会】年末だし振り返っていきましょうーっ♡【響咲リオナ/ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-28T11:00:00Z",
+   "topic": "drawing",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
+   "id": "2iLmnI8vt44",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【#VALORANT年末くじ 】　当たってくれえええええええ！！当選発表をみんなでウォッチパーティー　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊 #つづり配達中",
+   "status": "upcoming",
+   "start": "2026-12-28T11:00:00Z",
+   "topic": "watchalong",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
+   "id": "osU53SA9Y2g",
+   "ch": "ACHRORA - mekPark",
+   "title": "【マイクラ】未知なる村に行って略奪してみたい😆🌳超初心者2時間チャレンジ‼️🔰【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
+   "status": "upcoming",
+   "start": "2026-12-28T12:00:00Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "Znn9i3yJx2A",
