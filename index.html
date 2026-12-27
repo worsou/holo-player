@@ -684,7 +684,8 @@ body.v-list:has(#mSel:not([hidden])) #box.mini{bottom:calc(76px + env(safe-area-
     <p id="impMsg" style="color:var(--acc);margin:0 0 8px"></p>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button value="x">取消</button>
-      <button type="button" id="btnExport">匯出字幕</button>
+      <button type="button" id="btnExportOne">匯出這支字幕</button>
+      <button type="button" id="btnExport">匯出全部</button>
       <button id="ok" value="ok">匯入（合併）</button>
       <button id="clear" value="x" style="color:#ff8a8a">清空全部</button>
     </div>
@@ -1369,7 +1370,7 @@ setInterval(() => {
   if (viewMode !== 'multi' || !mCues.length || !p || !p.ready) return;
   let i; try { i = findCue(p.player.getCurrentTime(), mCues) } catch { return }
   const c = mCues[i];
-  for (const k of ['ja', 'zh']){ const e = $('#mSub .' + k), t = c ? c[k] || '' : ''; if (e.textContent !== t) e.textContent = t }
+  for (const k of ['ja', 'zh']){ const e = $('#mSub .' + k), t = c && c[k] ? (k === 'zh' && c.who ? c.who + '：' : '') + c[k] : ''; if (e.textContent !== t) e.textContent = t }
 }, 300);
 function mLabels(){
   if (isStream(mMain) && mCues.length){ mCues = []; $('#mSub').hidden = true }
@@ -1663,14 +1664,23 @@ $('#file').onchange = async e => {
 };
 $('#ok').onclick = async () => { const m = await importText($('#ta').value); $('#ta').value = ''; $('#impMsg').textContent = m };
 
+function saveSubs(id, c){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ id, cues: c })], { type: 'application/json' }));
+  a.download = id + '.json'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+$('#btnExportOne').onclick = async () => {   // 目前（或剛才）播放的那支：網站上的字幕優先，沒有才用本機匯入的
+  if (!curId){ $('#impMsg').textContent = '請先開啟要匯出的影片'; return }
+  const c = await getSubs(curId);
+  if (c) saveSubs(curId, c);
+  $('#impMsg').textContent = c ? `已匯出 ${curId}.json` : '這支影片沒有字幕';
+};
 $('#btnExport').onclick = async () => {   // 一支影片一個 <影片ID>.json，可直接放進 subs/
   let n = 0;
   for (const id of await IDB.keys()){
     const c = await IDB.get(id); if (!c) continue;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ id, cues: c })], { type: 'application/json' }));
-    a.download = id + '.json'; document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10000); n++;
+    saveSubs(id, c); n++;
     await new Promise(r => setTimeout(r, 400));
   }
   $('#impMsg').textContent = n ? `已匯出 ${n} 個字幕檔` : '這個瀏覽器沒有匯入過字幕';
@@ -1698,7 +1708,7 @@ const IDB = {
   } catch { r(false) } }) }
 };
 let cues = [], cueEls = [], actIdx = -1, trOn = LS.get('hs_tr', false);
-const setNow = i => { const c = cues[i]; $('#subNow .ja').textContent = c ? (c.ja || '') : ''; $('#subNow .zh').textContent = c ? (c.zh || '') : '' };
+const setNow = i => { const c = cues[i]; $('#subNow .ja').textContent = c ? (c.ja || '') : ''; $('#subNow .zh').textContent = c && c.zh ? (c.who ? c.who + '：' : '') + c.zh : '' };
 function scrollCue(i, behavior){ const e = cueEls[i], b = $('#subBody'); if (e && trOn) b.scrollTo({ top: e.offsetTop - b.clientHeight / 2 + e.clientHeight / 2, behavior }) }
 /* ---- PTT 推文（ptt/<影片ID>.json，由排程腳本產生；依播放時間同步顯示） ---- */
 let pttData = [], pttIdx = -1;
@@ -1954,7 +1964,7 @@ async function loadSubs(id){
     const d = document.createElement('div'); d.className = 'cue';
     const t = c.s < 1 ? '0:00' : fmtDur(Math.floor(c.s));
     d.innerHTML = '<div class="ja"><small></small><span></span></div><div class="zh"></div>';
-    d.querySelector('small').textContent = t;
+    d.querySelector('small').textContent = c.who ? t + ' ' + c.who : t;
     d.querySelector('.ja span').textContent = c.ja || '';
     d.querySelector('.zh').textContent = c.zh || '';
     if (!c.zh) d.querySelector('.zh').style.display = 'none';
