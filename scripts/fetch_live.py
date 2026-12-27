@@ -284,6 +284,7 @@ def ptt_collect(start, limit_sec, cands, cache):
                     th.append((url, got))
     if not th:
         return [], []
+    th.sort(key=lambda x: min(t for t, *_ in x[1]))   # 依第一則推文時間排：同一天同時段有兩串時，搜尋結果的順序不一定是發文先後
     after = [(t, i) for i, (_, got) in enumerate(th) for t, *_ in got if t >= start]
     first = min(after)[1] if after else len(th) - 1
     picked, src = [], []
@@ -305,7 +306,15 @@ def update_ptt_live(live, now):
         start = parse_t(v["start"])
         try:
             lim = (now - start).total_seconds() + 300
-            out, src = ptt_collect(start, lim, ptt_cands(start), cache)
+            if v.get("status") == "live" and now - start > timedelta(hours=12):   # 超長直播：只抓目前最新的一串
+                th = [(url, got) for day, _ in ptt_latest(now) for url, got, _ in ptt_threads(day, cache) if got]
+                out, src = [], []
+                if th:
+                    url, got = max(th, key=lambda x: min(p[0] for p in x[1]))
+                    out = [[max(0, int((t - start).total_seconds())), g, s, u, t.strftime("%m/%d %H:%M")] for t, g, s, u in sorted(got, key=lambda p: p[0])]
+                    src = [url]
+            else:
+                out, src = ptt_collect(start, lim, ptt_cands(start), cache)
             if not out and v.get("status") == "upcoming":   # 這場對應的串還沒開：先顯示最新的一串，之後對應的串開了會自動換過去
                 out, src = ptt_collect(start, lim, ptt_latest(now), cache)
         except Exception as e:
