@@ -2292,6 +2292,43 @@ body.v-watch:has(#clipInfo:not([hidden])) #subs{display:none!important}
   body.v-watch:has(#subs.tr:not(.off) #btnTr:not([hidden])) main #subBody{flex:1;min-height:0;max-height:none}
 }
 </style>
+<script>
+/* CC 字幕樣式:字幕面板上色;有指定位置的句子疊在影片上 */
+(() => {
+  const box = document.getElementById('box');
+  if (!box) return;
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;container-type:size';
+  const line = document.createElement('div');
+  line.style.cssText = 'position:absolute;width:max-content;max-width:90%;text-align:center;white-space:pre-wrap;font-size:clamp(11px,5.5cqh,30px);line-height:1.35;background:#000a;padding:0 6px;border-radius:4px';
+  ov.append(line); box.append(ov);
+  let last;
+  const paint = (node, st) => {
+    node.style.color = st.c || '';
+    node.style.textShadow = st.o ? `0 0 3px ${st.o},0 0 3px ${st.o}` : '';
+    node.style.fontWeight = st.b ? '700' : '';
+    node.style.fontStyle = st.i ? 'italic' : '';
+  };
+  setInterval(() => {
+    let i = -1;
+    try { if (cues.length && player && document.body.classList.contains('v-watch')) i = findCue(player.getCurrentTime()) } catch {}
+    const c = cues[i], st = (c && c.st) || {}, on = document.getElementById('showSubs').checked;
+    const key = [curId, i, on, !!c?.st, document.getElementById('showZh').checked].join();
+    if (key === last) return;
+    last = key;
+    for (const k of ['ja', 'zh']) paint(document.querySelector('#subNow .' + k), st);
+    const show = on && c && st.x != null;
+    ov.hidden = !show;
+    if (!show) return;
+    line.textContent = document.getElementById('showZh').checked && c.zh ? c.zh : c.ja;
+    paint(line, st);
+    if (!st.c) line.style.color = '#fff';
+    const x = 2 + st.x * 0.96, y = 2 + st.y * 0.96;
+    line.style.left = x + '%'; line.style.top = y + '%';
+    line.style.transform = `translate(${-(st.ap % 3) * 50}%, ${-Math.floor(st.ap / 3) * 50}%)`;
+  }, 200);
+})();
+</script>
 </body>
 </html>
 
