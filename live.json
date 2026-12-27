@@ -1,6 +1,32 @@
 {
  "live": [
   {
+   "id": "I_3MH3aOsYk",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【VALORANT】 　キョーコと一緒にアンレート!!　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "live",
+   "start": "2026-12-27T12:01:30Z",
+   "collab": true,
+   "partners": [
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!"
+   ],
+   "topic": "valorant",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
+   "id": "piJ-MpY7fDc",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【コラボ】つづり先生おしえて～～！！はじめてのVALORANTで一緒にアンレート！！  | VALORANT【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2026-12-27T12:01:10Z",
+   "collab": true,
+   "partners": [
+    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
+   ],
+   "topic": "valorant",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "3XoIGqQvtFo",
    "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
    "title": "【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
@@ -40,24 +66,6 @@
    "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
   },
   {
-   "id": "oD_2qS_vmHg",
-   "ch": "ACHRORA - mekPark",
-   "title": "【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり",
-   "status": "live",
-   "start": "2026-12-27T09:00:15Z",
-   "topic": "Dragon_Quest",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "zWYNT0HIH48",
-   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-   "title": "【GTA VI】初めてのグランド・セフト・オートVIの世界へ！#5 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
-   "status": "live",
-   "start": "2026-12-27T06:31:18Z",
-   "topic": "GTA",
-   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
-  },
-  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -76,32 +84,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "I_3MH3aOsYk",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【VALORANT】 　キョーコと一緒にアンレート!!　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
-   "status": "upcoming",
-   "start": "2026-12-27T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!"
-   ],
-   "topic": "valorant",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
-  {
-   "id": "piJ-MpY7fDc",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【コラボ】つづり先生おしえて～～！！はじめてのVALORANTで一緒にアンレート！！  | VALORANT【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-27T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
-   ],
-   "topic": "valorant",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
-  },
   {
    "id": "3-FPCt07sME",
    "ch": "ACHRORA - mekPark",
