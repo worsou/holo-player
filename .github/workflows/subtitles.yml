@@ -1,10 +1,12 @@
 name: subtitles
 on:
+  schedule:
+    - cron: "30 8 * * *"   # 台灣 16:30,每日額度重置之後
   workflow_dispatch:
     inputs:
       video:
-        description: 影片 ID 或網址
-        required: true
+        description: 影片 ID 或網址(留空=自動挑最新)
+        required: false
       duration:
         description: 長度(秒);streams.json 裡有就留空
         required: false
