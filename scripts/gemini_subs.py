@@ -9,7 +9,11 @@
 import datetime, glob, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
-MODEL = os.environ.get("SUB_MODEL") or "gemini-3.8-flash"
+# 依序嘗試(和摘要同一份清單),前面的配額用完就換下一個;SUB_MODEL 可指定優先的模型(逗號分隔多個)
+MODELS = list(dict.fromkeys(x.strip() for x in ((os.environ.get("SUB_MODEL") or "") + ","
+         "gemini-helium,gemini-3.8-flash,gemini-3.6-flash,gemini-4-hydrogen,gemini-3.5-flash-lite,"
+         "gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash-lite").split(",") if x.strip()))
+DEAD = set()   # 這次執行不再嘗試的模型(當日配額用完、不存在或不支援)
 CHUNK = int(os.environ.get("CHUNK_MIN") or 10) * 60
 
 
@@ -43,25 +47,37 @@ def call(parts, schema=None):
     if schema:
         cfg.update(responseMimeType="application/json", responseSchema=schema)
     body = json.dumps({"contents": [{"parts": parts}], "generationConfig": cfg}).encode()
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     head = {"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}
-    for attempt in range(5):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, body, head), timeout=900) as r:
-                c = json.load(r)["candidates"][0]
-            if c.get("finishReason") != "STOP":
-                raise ValueError(f"回應不完整: {c.get('finishReason')}(可把 CHUNK_MIN 調小)")
-            text = "".join(p.get("text", "") for p in c["content"]["parts"] if not p.get("thought"))
-            return json.loads(text) if schema else text.strip()
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="replace")[:500]
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 4:
-                sys.exit(f"API 錯誤 {e.code}: {msg}")
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as e:
-            if attempt == 4:
-                sys.exit(f"失敗: {e}")
-        print(f"  第 {attempt + 1} 次重試…", flush=True)
-        time.sleep(30 * (attempt + 1))
+    last = "沒有可用的模型"
+    for model in [m for m in MODELS if m not in DEAD]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, body, head), timeout=900) as r:
+                    c = json.load(r)["candidates"][0]
+                if c.get("finishReason") != "STOP":
+                    raise ValueError(f"回應不完整: {c.get('finishReason')}(可把 CHUNK_MIN 調小)")
+                text = "".join(p.get("text", "") for p in c["content"]["parts"] if not p.get("thought"))
+                out = json.loads(text) if schema else text.strip()
+                print(f"  使用模型: {model}", flush=True)
+                return out
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="replace")
+                last = f"{model} API 錯誤 {e.code}: {msg[:500]}"
+                if e.code in (401, 403) or "API_KEY_INVALID" in msg or "API key not valid" in msg:
+                    sys.exit(last)
+                if e.code in (400, 404) or (e.code == 429 and "PerDay" in msg):
+                    DEAD.add(model)
+                    break
+                if e.code not in (429, 500, 502, 503, 504):
+                    sys.exit(last)
+            except (urllib.error.URLError, TimeoutError, ValueError, KeyError, IndexError) as e:
+                last = f"{model} 失敗: {e}"
+            if attempt < 2:
+                print(f"  {model} 第 {attempt + 1} 次重試…", flush=True)
+                time.sleep(30 * (attempt + 1))
+        print(f"  換下一個模型({last[:200]})", flush=True)
+    sys.exit(f"所有模型都失敗。最後的錯誤: {last}")
 
 
 def speakers(vid):
