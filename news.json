@@ -1,5 +1,37 @@
 [
  {
+  "date": "12/28 19:23",
+  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【 GTA VI 】レース勝つぞ🚙初めてのグランド・セフト・オートVIの世界へ！#6 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」已結束，存檔長度 1:23:08",
+  "id": "IiyYCPqXkoY",
+  "type": "ended"
+ },
+ {
+  "date": "12/28 19:23",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【利用規約に同意したい】今年の同意は今年のうちに。同意できないまま年は越せません！【初見プレイ】#ひなみ通信 #由比河ひなみ #ACHRORA」已結束，存檔長度 6:31:43",
+  "id": "VOCMaABHU3s",
+  "type": "ended"
+ },
+ {
+  "date": "12/28 19:23",
+  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【手描き切り抜き鑑賞会】年末だし振り返っていきましょうーっ♡【響咲リオナ/ホロライブ】」",
+  "id": "kum0Q_NVf78",
+  "type": "live"
+ },
+ {
+  "date": "12/28 19:23",
+  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+  "title": "開播",
+  "text": "直播開始：「【#VALORANT年末くじ 】　当たってくれえええええええ！！当選発表をみんなでウォッチパーティー　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊 #つづり配達中」",
+  "id": "2iLmnI8vt44",
+  "type": "live"
+ },
+ {
   "date": "12/28 18:12",
   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
   "title": "開播",
@@ -365,38 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/27 20:00 開始：「【コラボ】つづり先生おしえて～～！！はじめてのVALORANTで一緒にアンレート！！  | VALORANT【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
   "id": "piJ-MpY7fDc",
-  "type": "upcoming"
- },
- {
-  "date": "12/27 13:57",
-  "ch": "ACHRORA - mekPark",
-  "title": "開播",
-  "text": "直播開始：「【有馬記念】初有馬記念！！！初競馬！！！何も詳しくないのでいろいろ教えてください🥺絶対勝つぞ😉　#墨汐さやな ＃さやな時間」",
-  "id": "5ZWKQl7Wh9E",
-  "type": "live"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "hololive FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「FLOW GLOW Station 2.0」",
-  "id": "3KAQNVt6YIk",
-  "type": "live"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "hololive FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 12/27 18:00 開始：「風のアンセム(feat. suis from ヨルシカ) / 虎金妃笑虎 × 輪堂千速(cover)【Eve /歌ってみた】」",
-  "id": "forjBPOk6LI",
-  "type": "upcoming"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 12/28 17:30 開始：「【ホロじゃん】今年最後のガチャだあああああ【水宮枢／ホロライブ】」",
-  "id": "NEBApr1VhYU",
   "type": "upcoming"
  }
 ]
