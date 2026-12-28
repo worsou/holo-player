@@ -20,12 +20,65 @@
  ],
  "upcoming": [
   {
+   "id": "1SR9kUYuqXM",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】デカマンダーでポカジャンするのじゃ！！！【ホロライブ/アソビ★まわり隊！/熱千めら】",
+   "status": "upcoming",
+   "start": "2026-12-29T01:30:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!"
+   ],
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
+   "id": "VVdz-kcfmM8",
+   "ch": "ACHRORA - mekPark",
+   "title": "【雑談】2026年最後の雑談！出会ってくれてありがとう～(*´ω｀*)💗【#ひなみ通信】#由比河ひなみ #ACHRORA",
+   "status": "upcoming",
+   "start": "2026-12-29T03:00:00Z",
+   "topic": "talk",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "3qJpIBbZiok",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【EN】WE ARE GONNA MAKE IT TODAY!!!!!   | Spelunky 2【Hyakuto Kyoko/Hololive】",
+   "status": "upcoming",
+   "start": "2026-12-29T03:00:00Z",
+   "topic": "Spelunky",
+   "collab": true,
+   "partners": [
+    "Kaela Kovalskia Ch. hololive"
+   ],
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "h6B8546-s1U",
    "ch": "UNIT B (Pre-Debut) - mekPark",
    "title": "【機材も紹介】作曲家の今年買ってよかったもの紹介✨有意義なひきこもり生活を送ろう！！！【DTM】【 #UNIT_B / #清澄ライラ】",
    "status": "upcoming",
    "start": "2026-12-29T06:00:00Z",
    "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+  },
+  {
+   "id": "JecTdklOMi4",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【#GooglePlay大感謝祭】ドット絵がかわいい！ウマ娘の謎解きに挑戦【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-29T09:00:00Z",
+   "topic": "umamusume",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "H-FTjeks3Qs",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【🔒メン限】わしとまったり年末を過ごすのじゃ【ホロライブ/熱千めら】",
+   "status": "upcoming",
+   "start": "2026-12-29T09:00:00Z",
+   "topic": "membersonly",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "9BzJy19gkSg",
@@ -37,12 +90,40 @@
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
+   "id": "ZTIggVkVxR4",
+   "ch": "ACHRORA - mekPark",
+   "title": "【Minecraft】さやひなで洞窟探索！二人でなら危ない洞窟だって怖くないはず😉【#アクロラマイクラ】#ACHRORA",
+   "status": "upcoming",
+   "start": "2026-12-30T04:00:00Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
    "id": "Znn9i3yJx2A",
    "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
    "title": "15分でわかる熱千めら【ホロライブ】",
    "status": "upcoming",
    "start": "2026-12-30T09:00:00Z",
    "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
+   "id": "iC58I_17J0g",
+   "ch": "ACHRORA - mekPark",
+   "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
+   "status": "upcoming",
+   "start": "2026-12-30T10:00:00Z",
+   "topic": "talk",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "5M75WhHMJoQ",
+   "ch": "ACHRORA - mekPark",
+   "title": "【メン限】今年最後、キミとゆっくり過ごしたいな💗【#ひなみ通信】#由比河ひなみ",
+   "status": "upcoming",
+   "start": "2026-12-30T14:00:00Z",
+   "member": true,
+   "topic": "membersonly",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "XRJ-pUOo7gU",
