@@ -1,6 +1,28 @@
 {
  "live": [
   {
+   "id": "MAcjU1CQT4o",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "楽曲オタクの #ホロドリ【ホロライブ/アソビ★まわり隊！/熱千めら】",
+   "status": "live",
+   "start": "2026-12-28T09:58:55Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "hololive Dreams ホロライブドリームス"
+   ],
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
+   "id": "IiyYCPqXkoY",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【 GTA VI 】レース勝つぞ🚙初めてのグランド・セフト・オートVIの世界へ！#6 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
+   "status": "live",
+   "start": "2026-12-28T08:59:25Z",
+   "topic": "GTA",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
+  },
+  {
    "id": "RRzunGKx9a0",
    "ch": "UNIT B (Pre-Debut) - mekPark",
    "title": "【 スーパーマリオブラザーズ3 】3デスで罰ゲーム(TT) 音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】",
@@ -43,7 +65,7 @@
    "title": "【手描き切り抜き鑑賞会】年末だし振り返っていきましょうーっ♡【響咲リオナ/ホロライブ】",
    "status": "upcoming",
    "start": "2026-12-28T11:00:00Z",
-   "topic": "drawing",
+   "topic": "watchalong",
    "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
@@ -76,6 +98,23 @@
    ],
    "topic": "Mahjong",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "h6B8546-s1U",
+   "ch": "UNIT B (Pre-Debut) - mekPark",
+   "title": "【買ってよかった】有意義なひきこもり生活を送ろう！！！【 #UNIT_B / #清澄ライラ】",
+   "status": "upcoming",
+   "start": "2026-12-29T06:00:00Z",
+   "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+  },
+  {
+   "id": "9BzJy19gkSg",
+   "ch": "ACHRORA - mekPark",
+   "title": "【初心者ソロARK】#8　今日こそ洞窟探索っ！！バリオニクスはどこにいるの😭   【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 ＃ASA",
+   "status": "upcoming",
+   "start": "2026-12-29T11:00:00Z",
+   "topic": "ark",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "Znn9i3yJx2A",
