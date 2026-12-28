@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/28 12:32",
+  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「【EN】I NEED TO PLAY SOME POKAJAN NOW!!!   | hololive Dreams【Hyakuto Kyoko/Hololive】」已結束，存檔長度 1:03:54",
+  "id": "BfglQT7Eq4c",
+  "type": "ended"
+ },
+ {
+  "date": "12/28 12:32",
+  "ch": "ACHRORA - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【利用規約に同意したい】今年の同意は今年のうちに。同意できないまま年は越せません！【初見プレイ】#ひなみ通信 #由比河ひなみ #ACHRORA」",
+  "id": "VOCMaABHU3s",
+  "type": "live"
+ },
+ {
   "date": "12/28 11:27",
   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
   "title": "開播",
@@ -381,22 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/27 18:00 開始：「【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】」",
   "id": "zIVM52jwdhc",
-  "type": "upcoming"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "UNIT B (Pre-Debut) - mekPark",
-  "title": "預約新直播",
-  "text": "預計 12/28 14:00 開始：「【 スーパーマリオブラザーズ3 】音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】」",
-  "id": "RRzunGKx9a0",
-  "type": "upcoming"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 12/27 17:00 開始：「【ドラゴンクエストモンスターズ４】強敵続々‼️ボスラッシュ中😱⚡魔巣15階目指す🏃‍♀️枯れ木の国のビアンカ・フローラ #9【#琉海垣りらら #りららだいびんぐ#ACHRORA】※ネタバレあり」",
-  "id": "oD_2qS_vmHg",
   "type": "upcoming"
  }
 ]
