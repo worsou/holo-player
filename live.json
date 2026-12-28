@@ -1,13 +1,13 @@
 {
  "live": [
   {
-   "id": "kum0Q_NVf78",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【手描き切り抜き鑑賞会】年末だし振り返っていきましょうーっ♡【響咲リオナ/ホロライブ】",
+   "id": "osU53SA9Y2g",
+   "ch": "ACHRORA - mekPark",
+   "title": "【マイクラ】未知なる村に行って略奪してみたい😆🌳超初心者2時間チャレンジ‼️🔰【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
    "status": "live",
-   "start": "2026-12-28T11:00:17Z",
-   "topic": "watchalong",
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+   "start": "2026-12-28T12:00:10Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "2iLmnI8vt44",
@@ -17,19 +17,6 @@
    "start": "2026-12-28T10:59:21Z",
    "topic": "watchalong",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
-  {
-   "id": "MAcjU1CQT4o",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "楽曲オタクの #ホロドリ【ホロライブ/アソビ★まわり隊！/熱千めら】",
-   "status": "live",
-   "start": "2026-12-28T09:58:55Z",
-   "collab": true,
-   "partners": [
-    "hololive Dreams ホロライブドリームス"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "RRzunGKx9a0",
@@ -59,15 +46,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "osU53SA9Y2g",
-   "ch": "ACHRORA - mekPark",
-   "title": "【マイクラ】未知なる村に行って略奪してみたい😆🌳超初心者2時間チャレンジ‼️🔰【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
-   "status": "upcoming",
-   "start": "2026-12-28T12:00:00Z",
-   "topic": "minecraft",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "NEBApr1VhYU",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
