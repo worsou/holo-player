@@ -14,7 +14,7 @@ MODELS = list(dict.fromkeys(x.strip() for x in ((os.environ.get("SUB_MODEL") or 
          "gemini-helium,gemini-3.8-flash,gemini-3.6-flash,gemini-4-hydrogen,gemini-3.5-flash-lite,"
          "gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash-lite").split(",") if x.strip()))
 DEAD = set()   # 這次執行不再嘗試的模型(當日配額用完、不存在或不支援)
-CHUNK = int(os.environ.get("CHUNK_MIN") or 10) * 60
+CHUNK = int(os.environ.get("CHUNK_MIN") or 5) * 60
 
 
 def read(path, default=""):
