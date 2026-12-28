@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "BfglQT7Eq4c",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【EN】I NEED TO PLAY SOME POKAJAN NOW!!!   | hololive Dreams【Hyakuto Kyoko/Hololive】",
+   "status": "live",
+   "start": "2026-12-28T03:00:56Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "BfglQT7Eq4c",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【EN】I NEED TO PLAY SOME POKAJAN NOW!!!   | hololive Dreams【Hyakuto Kyoko/Hololive】",
-   "status": "upcoming",
-   "start": "2026-12-28T03:00:00Z",
-   "topic": "hololive_Dreams",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
-  },
   {
    "id": "VOCMaABHU3s",
    "ch": "ACHRORA - mekPark",
