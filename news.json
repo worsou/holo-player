@@ -1,5 +1,13 @@
 [
  {
+  "date": "12/28 14:30",
+  "ch": "UNIT B (Pre-Debut) - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【 スーパーマリオブラザーズ3 】3デスで罰ゲーム(TT) 音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】」",
+  "id": "RRzunGKx9a0",
+  "type": "live"
+ },
+ {
   "date": "12/28 12:32",
   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
   "title": "直播結束，存檔上架",
@@ -389,14 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/31 22:45 開始：「free chat【 #綺々羅々ヴィヴィ #hololiveDEV_IS #FLOWGLOW】」",
   "id": "wnjd9XuuXg0",
-  "type": "upcoming"
- },
- {
-  "date": "12/27 05:04",
-  "ch": "UNIT B (Pre-Debut) - mekPark",
-  "title": "預約新直播",
-  "text": "預計 12/27 18:00 開始：「【NieR:Automata】あいつら絶対ぶっ飛ばす、、、！！！！ ※ネタバレあり【 #UNIT_B / #清澄ライラ】」",
-  "id": "zIVM52jwdhc",
   "type": "upcoming"
  }
 ]
