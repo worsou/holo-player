@@ -31,7 +31,7 @@ jobs:
         continue-on-error: true
       - run: python3 scripts/gemini_subs.py "$VIDEO" ${{ inputs.force && '--force' || '' }}
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_SUB_API_KEY || secrets.GEMINI_API_KEY }}
           SUB_MODEL: ${{ vars.SUB_MODEL }}
           CHUNK_MIN: ${{ vars.CHUNK_MIN }}
           DURATION_SEC: ${{ inputs.duration }}
