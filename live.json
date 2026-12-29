@@ -1,11 +1,30 @@
 {
  "live": [
   {
+   "id": "oHgTmf48z3Y",
+   "ch": "UNIT B (Pre-Debut) - mekPark",
+   "title": "今年最後は、宇宙で弾き語り🪐【 #UNIT_B / #清澄ライラ】",
+   "status": "live",
+   "start": "2026-12-29T10:07:53Z",
+   "topic": "singing",
+   "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+  },
+  {
+   "id": "IzFzdmyk3xA",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【#ホロドリ】ポカジャン教えて～！年末運試しポカジャン杯！?【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
+   "status": "live",
+   "start": "2026-12-29T09:57:48Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
+  },
+  {
    "id": "H-FTjeks3Qs",
    "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
    "title": "【🔒メン限】わしとまったり年末を過ごすのじゃ【ホロライブ/熱千めら】",
    "status": "live",
    "start": "2026-12-29T08:58:59Z",
+   "member": true,
    "topic": "membersonly",
    "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
@@ -29,6 +48,19 @@
  ],
  "upcoming": [
   {
+   "id": "hTMKcfsFvLM",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【 #運試しポカジャン杯 】2026年！最後の運試し！豪運こい！！【響咲リオナ/ホロライブ】#ホロドリ",
+   "status": "upcoming",
+   "start": "2026-12-29T11:00:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "Koyori ch. 博衣こより - holoX -"
+   ],
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
    "id": "9BzJy19gkSg",
    "ch": "ACHRORA - mekPark",
    "title": "【初心者ソロARK】#8　今日こそ洞窟探索っ！！バリオニクスはどこにいるの😭   【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 ＃ASA",
@@ -36,6 +68,24 @@
    "start": "2026-12-29T11:00:00Z",
    "topic": "ark",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "E5OsRfrNv74",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【鳴潮】完全初見🔰新たな旅…2章2幕！！【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-29T14:00:00Z",
+   "topic": "Wuthering_Waves",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "g5x_WqFM_DI",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【のじゃEnglish】2026年お面納めなのじゃ【ホロライブ/熱千めら】",
+   "status": "upcoming",
+   "start": "2026-12-29T22:00:00Z",
+   "topic": "Duolingo",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "ZTIggVkVxR4",
@@ -62,6 +112,15 @@
    "start": "2026-12-30T10:00:00Z",
    "topic": "talk",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "FPcUV-QbusI",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "？？？　covered by 鈴鳴つづり ホロライブ",
+   "status": "upcoming",
+   "start": "2026-12-30T10:00:00Z",
+   "topic": "Music_Cover",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
   },
   {
    "id": "5M75WhHMJoQ",
