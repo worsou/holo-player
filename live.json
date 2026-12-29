@@ -47,6 +47,22 @@
    "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
+   "id": "2fTrW7FMiYk",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】アソビ★まわり隊！でポカジャン！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "upcoming",
+   "start": "2026-12-30T03:00:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+    "hololive Dreams ホロライブドリームス"
+   ],
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
    "id": "ZTIggVkVxR4",
    "ch": "ACHRORA - mekPark",
    "title": "【Minecraft】さやひなで洞窟探索！二人でなら危ない洞窟だって怖くないはず😉【#アクロラマイクラ】#ACHRORA",
@@ -89,6 +105,20 @@
    "start": "2026-12-30T10:00:00Z",
    "topic": "Music_Cover",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
+   "id": "C7qj32DDHZ8",
+   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+   "title": "【#ホロ鉄千】知的チームってことで良いですよね？？【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW",
+    "Nene Ch.桃鈴ねね",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
   },
   {
    "id": "5M75WhHMJoQ",
