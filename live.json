@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "g5x_WqFM_DI",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【のじゃEnglish】2026年お面納めなのじゃ【ホロライブ/熱千めら】",
+   "status": "live",
+   "start": "2026-12-29T21:59:30Z",
+   "topic": "Duolingo",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "g5x_WqFM_DI",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【のじゃEnglish】2026年お面納めなのじゃ【ホロライブ/熱千めら】",
-   "status": "upcoming",
-   "start": "2026-12-29T22:00:00Z",
-   "topic": "Duolingo",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
-  },
   {
    "id": "2fTrW7FMiYk",
    "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
