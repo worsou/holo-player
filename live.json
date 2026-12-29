@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "VVdz-kcfmM8",
+   "ch": "ACHRORA - mekPark",
+   "title": "【雑談】2026年最後の雑談！出会ってくれてありがとう～(*´ω｀*)💗【#ひなみ通信】#由比河ひなみ #ACHRORA",
+   "status": "live",
+   "start": "2026-12-29T03:00:42Z",
+   "topic": "talk",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "VVdz-kcfmM8",
-   "ch": "ACHRORA - mekPark",
-   "title": "【雑談】2026年最後の雑談！出会ってくれてありがとう～(*´ω｀*)💗【#ひなみ通信】#由比河ひなみ #ACHRORA",
-   "status": "upcoming",
-   "start": "2026-12-29T03:00:00Z",
-   "topic": "talk",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "h6B8546-s1U",
    "ch": "UNIT B (Pre-Debut) - mekPark",
