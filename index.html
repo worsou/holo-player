@@ -636,6 +636,7 @@ body.v-list:has(#mSel:not([hidden])) #box.mini{bottom:calc(76px + env(safe-area-
     </section>
       <div id="ctrl">
         <button id="btnFav"><svg class="i"><use href="#heart"/></svg><span>收藏</span></button>
+        <button id="btnShare" title="分享目前播放時間點的連結">分享</button>
         <button id="btnAuto" class="on" title="捲到播放器之外時自動縮成小視窗">自動縮小</button>
         <button id="btnTheater" title="隱藏頂欄與導覽列，影片放到最大（Esc 退出）">劇場模式</button>
       </div>
@@ -846,6 +847,7 @@ function toggleFav(id){
 function updateFavBtn(){
   const on = !!curId && isFav(curId), b = $('#btnFav');
   b.classList.toggle('on', on); b.querySelector('span').textContent = on ? '已收藏' : '收藏';
+  $('#btnShare').hidden = isLive();   // 直播中／預約的秒數不可靠，只有存檔能分享時間點
 }
 
 /* ---- 月曆：選成員看哪幾天有開台，標示 3D LIVE／生日／新衣裝 ---- */
@@ -1281,7 +1283,7 @@ $('#btnTheater').onclick = () => setTheater(!theater);
 
 addEventListener('keydown', e => { if (e.key === 'Escape' && theater && viewMode === 'watch' && !$('#dlg').open) setTheater(false) });
 function route(){
-  const m = location.hash.match(/^#v=([\w-]{11})$/);
+  const m = location.hash.match(/^#v=([\w-]{11})(?:&t=(\d+))?$/);   // &t=秒數：分享的時間點
   const mm = location.hash.match(/^#m=([\w-]{11}(?:,[\w-]{11})*)$/);
   viewMode = m ? 'watch' : mm ? 'multi' : 'list';
   if (mm){
@@ -1292,6 +1294,11 @@ function route(){
   mClear();
   if (!m){ const p = location.hash.slice(1); page = VIEWS.includes(p) ? p : 'home' }
   applyBody();
+  if (m && m[2]){
+    shareT = +m[2];
+    history.replaceState(history.state, '', '#v=' + m[1]);   // 用過就拿掉，重新整理時照觀看進度接著看
+    if (m[1] === curId && started){ try { player.seekTo(shareT, true); player.playVideo() } catch {} shareT = null }
+  }
   if (m && (m[1] !== curId || !started)) play(m[1]);
   updateMini(); render();
   if (m) window.scrollTo(0, 0);
@@ -1547,6 +1554,7 @@ function showInfo(id){
   $('#nowMeta').textContent = v ? [v.ch, v.upload_date ? fmtDate(v.upload_date) : (v.start ? fmtWhen(v.start) : ''), v.partners && v.partners.length ? '聯動：' + v.partners.join('、') : ''].filter(Boolean).join(' · ') : '';
 }
 
+let shareT = null;   // 分享連結帶來的起始秒數
 function play(id){
   curId = id; $('#err').textContent = '';
   const v = byId(id);
@@ -1554,7 +1562,8 @@ function play(id){
   hist = [id, ...hist.filter(x => x !== id)].slice(0, 50); LS.set('hs_hist', hist);
   loadSubs(id); loadPtt(id); loadMem(id);
   if (!apiReady){ pending = id; render(); return }
-  const start = (v && v.status === 'live') ? 0 : prog[id] > 15 ? Math.floor(prog[id] - 3) : 0;
+  const start = shareT ?? ((v && v.status === 'live') ? 0 : prog[id] > 15 ? Math.floor(prog[id] - 3) : 0);
+  shareT = null;
   started = true;
   if (!player){
     player = new YT.Player('yt', {
@@ -1597,6 +1606,19 @@ function updateMini(){
 new IntersectionObserver(([e]) => { outOfView = !e.isIntersecting; updateMini() }, { threshold: 0.15 }).observe($('#stage'));
 $('#btnAuto').onclick = () => { autoMini = !autoMini; LS.set('hs_auto', autoMini); updateMini(); $('#btnAuto').classList.toggle('on', autoMini) };
 $('#btnFav').onclick = () => { if (curId) toggleFav(curId) };
+$('#btnShare').onclick = async () => {
+  if (!curId) return;
+  let t = 0; try { t = Math.floor(player.getCurrentTime() || 0) } catch {}
+  const url = location.origin + location.pathname + '#v=' + curId + (t ? '&t=' + t : '');
+  const title = (byId(curId) || {}).title || '';
+  if (navigator.share){
+    try { await navigator.share({ title, url }); return } catch (e){ if (e.name === 'AbortError') return }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const b = $('#btnShare'); b.textContent = '已複製 ' + mmss(t); setTimeout(() => { b.textContent = '分享' }, 1500);
+  } catch { prompt('複製這個連結', url) }
+};
 $('#mbExpand').onclick = () => {
   if (viewMode === 'list'){ pushed = true; location.hash = '#v=' + curId; return }
   $('#box').classList.remove('mini'); $('#stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
