@@ -31,7 +31,7 @@ PTT_BOARD = "C_Chat"
 PTT_TITLE = re.compile(r"Hololive.*直播單.*\((\d{7})\)")   # 例：[討論] [Vtub] Hololive 晚間直播單 (1151221)
 PTT_DAY_FROM = 5        # 00:00–04:59 開台時，前一天的晚間串也要找
 PTT_MAX_DAYS = 3        # 每次完整更新最多抓幾天份的串，歷史資料分批慢慢補，不一次打太多請求
-PTT_VER = 5           # 推文檔格式版本；變動時會把已處理的影片重抓一遍（每輪仍受 PTT_MAX_DAYS 限制）
+PTT_VER = 6           # 推文檔格式版本；變動時會把已處理的影片重抓一遍（每輪仍受 PTT_MAX_DAYS 限制）
 PTT_UA = "Mozilla/5.0 (compatible; holo-stream-hub; personal use)"
 HDX_KEY = os.environ.get("HOLODEX_KEY", "")
 HDX_API = "https://holodex.net/api/v2/videos"
@@ -44,7 +44,7 @@ GEMINI_MODELS = [x.strip() for x in (os.environ.get("GEMINI_MODELS") or
                  "gemini-3.1-flash-lite,gemini-3-flash-preview,gemini-2.5-flash-lite").split(",") if x.strip()]
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
 GROQ_MODEL = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b"
-TRANSLATE_MAX = int(os.environ.get("TRANSLATE_MAX") or "5")
+TRANSLATE_MAX = int(os.environ.get("TRANSLATE_MAX") or "50")
 SUMMARY_MAX = int(os.environ.get("SUMMARY_MAX") or "20")
 SUMMARY_HOURS = float(os.environ.get("SUMMARY_HOURS") or "4")
 SUMMARY_MAX_SEC = int(os.environ.get("SUMMARY_MAX_SEC") or "9000")   # 超過這個長度（秒）就分段摘要：光聲音就接近每分鐘 token 上限
@@ -271,6 +271,18 @@ def ptt_latest(now):
     return [(x, k) for x in (d - timedelta(days=1), d) for k in ("日間", "晚間")]
 
 
+def spread_minute(rows):
+    """推文時間只精確到分鐘：同一分鐘的推文依原順序平均分散到那 60 秒內，播放時才不會整批一起跳出來。rows 要先依秒數排好。"""
+    total, seen, out = {}, {}, []
+    for r in rows:
+        total[r[0]] = total.get(r[0], 0) + 1
+    for r in rows:
+        k = seen.get(r[0], 0)
+        seen[r[0]] = k + 1
+        out.append((r[0] + int(60 * (k + 0.5) / total[r[0]]), *r[1:]))
+    return sorted(out, key=lambda r: r[0])
+
+
 def ptt_collect(start, limit_sec, cands, cache):
     """從「開台後最接近開台時間的那則推文」所在的串開始，連同之後的串（更早的串不收；標題沒寫日間/晚間的串兩邊都算）。
     開台後還沒有任何推文時，用有推文的最新一串。起始串的開台前推文全留，到 limit_sec 秒為止
@@ -293,7 +305,7 @@ def ptt_collect(start, limit_sec, cands, cache):
         picked += [(int((t - start).total_seconds()), g, s, u, t.strftime("%m/%d %H:%M")) for t, g, s, u in got]
         src.append(url)
     picked.sort(key=lambda p: p[0])   # 先用真實時間排序，開台前的推文順序才不會亂
-    return [[max(0, p[0]), *p[1:]] for p in picked], src   # 開台前的推文秒數記為 0
+    return [[max(0, p[0]), *p[1:]] for p in spread_minute(picked)], src   # 開台前的推文秒數記為 0
 
 
 def update_ptt_live(live, now):
@@ -486,6 +498,8 @@ def update_chat(m, state, chids, now):
                        and not c.get("is_tl") and c.get("video_offset") is not None),
                       key=lambda r: r[0])
         if rows:
+            zh = {tuple(r[:3]): r[4] for r in read(f"chat/{x['id']}.json", []) if len(r) > 4}   # 重抓時保留已翻好的譯文
+            rows = [r + [zh[tuple(r)[:3]]] if tuple(r[:3]) in zh else r for r in rows]
             write(f"chat/{x['id']}.json", jdump(rows) + "\n")
             n += 1
         if ended(x) < now - timedelta(hours=48):
@@ -562,7 +576,7 @@ def summary_prompt(x):
 def transcript_ref(vid, start=0, end=None):
     """subs/<影片ID>.json 裡這段時間的逐字稿（平均抽樣到約 2 萬字，避免超過每分鐘 token 上限）；沒有就回傳空字串。"""
     try:
-        rows = [f"{hms(int(c['s']))} {c['who'] + '：' if c.get('who') else ''}{(c.get('zh') or c.get('ja'))[:100]}" for c in read(f"subs/{vid}.json", {}).get("cues", [])
+        rows = [f"{hms(int(c['s']))} {(c.get('zh') or c.get('ja'))[:100]}" for c in read(f"subs/{vid}.json", {}).get("cues", [])
                 if (c.get("zh") or c.get("ja")) and c["s"] >= start and (end is None or c["s"] < end)]
     except (AttributeError, TypeError, ValueError, KeyError):
         return ""
