@@ -1,6 +1,24 @@
 {
  "live": [
   {
+   "id": "JecTdklOMi4",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【#GooglePlay大感謝祭】ドット絵がかわいい！ウマ娘の謎解きに挑戦【水宮枢／ホロライブ】",
+   "status": "live",
+   "start": "2026-12-29T09:00:22Z",
+   "topic": "umamusume",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "H-FTjeks3Qs",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【🔒メン限】わしとまったり年末を過ごすのじゃ【ホロライブ/熱千めら】",
+   "status": "live",
+   "start": "2026-12-29T08:58:59Z",
+   "topic": "membersonly",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,24 +37,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "JecTdklOMi4",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【#GooglePlay大感謝祭】ドット絵がかわいい！ウマ娘の謎解きに挑戦【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-29T09:00:00Z",
-   "topic": "umamusume",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
-  {
-   "id": "H-FTjeks3Qs",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【🔒メン限】わしとまったり年末を過ごすのじゃ【ホロライブ/熱千めら】",
-   "status": "upcoming",
-   "start": "2026-12-29T09:00:00Z",
-   "topic": "membersonly",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
-  },
   {
    "id": "9BzJy19gkSg",
    "ch": "ACHRORA - mekPark",
