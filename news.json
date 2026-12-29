@@ -1,5 +1,37 @@
 [
  {
+  "date": "12/29 19:40",
+  "ch": "UNIT B (Pre-Debut) - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「今年最後は、宇宙で弾き語り🪐【 #UNIT_B / #清澄ライラ】」已結束，存檔長度 1:25:50",
+  "id": "oHgTmf48z3Y",
+  "type": "ended"
+ },
+ {
+  "date": "12/29 19:40",
+  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【 #運試しポカジャン杯 】2026年！最後の運試し！豪運こい！！【響咲リオナ/ホロライブ】#ホロドリ」",
+  "id": "hTMKcfsFvLM",
+  "type": "live"
+ },
+ {
+  "date": "12/29 19:40",
+  "ch": "ACHRORA - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【初心者ソロARK】#8　今日こそ洞窟探索っ！！バリオニクスはどこにいるの😭   【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 ＃ASA」",
+  "id": "9BzJy19gkSg",
+  "type": "live"
+ },
+ {
+  "date": "12/29 19:40",
+  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+  "title": "預約新直播",
+  "text": "預計 12/30 12:30 開始：「#13 レベル上げ禁止！死んだら最初から！の縛りでダークソウル！！※ネタバレ注意【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
+  "id": "vzaTGNEhTAU",
+  "type": "upcoming"
+ },
+ {
   "date": "12/29 18:36",
   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
   "title": "開播",
@@ -366,37 +398,5 @@
   "text": "預計 12/28 19:00 開始：「【#VALORANT年末くじ 】　当たってくれえええええええ！！当選発表をみんなでウォッチパーティー　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊 #つづり配達中」",
   "id": "2iLmnI8vt44",
   "type": "upcoming"
- },
- {
-  "date": "12/28 06:21",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/28 11:00 開始：「【EN】I NEED TO PLAY SOME POKAJAN NOW!!!   | hololive Dreams【Hyakuto Kyoko/Hololive】」",
-  "id": "BfglQT7Eq4c",
-  "type": "upcoming"
- },
- {
-  "date": "12/28 01:13",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【Don't Drop The Cake】ホラゲ苦手がケーキ運びます✋🎂【水宮枢／ホロライブ】」已結束，存檔長度 2:43:10",
-  "id": "4YU9h5Oz7oY",
-  "type": "ended"
- },
- {
-  "date": "12/27 23:07",
-  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【Big Walk】みんなでお散歩謎解きっ！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 3:55:00",
-  "id": "3XoIGqQvtFo",
-  "type": "ended"
- },
- {
-  "date": "12/27 23:07",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「謎解きチルゲーのBIG WALKなのじゃ！【ホロライブ/熱千めら】」已結束，存檔長度 3:43:13",
-  "id": "HvBduMeEw44",
-  "type": "ended"
  }
 ]

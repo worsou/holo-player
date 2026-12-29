@@ -1,13 +1,26 @@
 {
  "live": [
   {
-   "id": "oHgTmf48z3Y",
-   "ch": "UNIT B (Pre-Debut) - mekPark",
-   "title": "今年最後は、宇宙で弾き語り🪐【 #UNIT_B / #清澄ライラ】",
+   "id": "9BzJy19gkSg",
+   "ch": "ACHRORA - mekPark",
+   "title": "【初心者ソロARK】#8　今日こそ洞窟探索っ！！バリオニクスはどこにいるの😭   【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 ＃ASA",
    "status": "live",
-   "start": "2026-12-29T10:07:53Z",
-   "topic": "singing",
-   "channel_id": "UC3OH5FKQ3qtl4uRme_vZTgA"
+   "start": "2026-12-29T11:01:28Z",
+   "topic": "ark",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "hTMKcfsFvLM",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【 #運試しポカジャン杯 】2026年！最後の運試し！豪運こい！！【響咲リオナ/ホロライブ】#ホロドリ",
+   "status": "live",
+   "start": "2026-12-29T10:59:15Z",
+   "collab": true,
+   "partners": [
+    "Koyori ch. 博衣こより - holoX -"
+   ],
+   "topic": "hololive_Dreams",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
    "id": "IzFzdmyk3xA",
@@ -48,28 +61,6 @@
  ],
  "upcoming": [
   {
-   "id": "hTMKcfsFvLM",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【 #運試しポカジャン杯 】2026年！最後の運試し！豪運こい！！【響咲リオナ/ホロライブ】#ホロドリ",
-   "status": "upcoming",
-   "start": "2026-12-29T11:00:00Z",
-   "topic": "hololive_Dreams",
-   "collab": true,
-   "partners": [
-    "Koyori ch. 博衣こより - holoX -"
-   ],
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
-  },
-  {
-   "id": "9BzJy19gkSg",
-   "ch": "ACHRORA - mekPark",
-   "title": "【初心者ソロARK】#8　今日こそ洞窟探索っ！！バリオニクスはどこにいるの😭   【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 ＃ASA",
-   "status": "upcoming",
-   "start": "2026-12-29T11:00:00Z",
-   "topic": "ark",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
    "id": "E5OsRfrNv74",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
    "title": "【鳴潮】完全初見🔰新たな旅…2章2幕！！【水宮枢／ホロライブ】",
@@ -95,6 +86,15 @@
    "start": "2026-12-30T04:00:00Z",
    "topic": "minecraft",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "vzaTGNEhTAU",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "#13 レベル上げ禁止！死んだら最初から！の縛りでダークソウル！！※ネタバレ注意【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "upcoming",
+   "start": "2026-12-30T04:30:00Z",
+   "topic": "Dark_Souls",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
    "id": "Znn9i3yJx2A",
