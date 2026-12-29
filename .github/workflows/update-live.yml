@@ -22,7 +22,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
-          SUMMARY_MAX: ${{ vars.SUMMARY_MAX || '2' }}
+          SUMMARY_MAX: ${{ vars.SUMMARY_MAX || '20' }}
           SUMMARY_HOURS: ${{ vars.SUMMARY_HOURS || '4' }}
           HOLODEX_PAGES: ${{ vars.HOLODEX_PAGES || '6' }}
           CHAT_MAX: ${{ vars.CHAT_MAX || '100' }}
