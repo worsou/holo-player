@@ -52,7 +52,6 @@
    "title": "【#ホロドリ】アソビ★まわり隊！でポカジャン！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
    "status": "upcoming",
    "start": "2026-12-30T03:00:00Z",
-   "topic": "hololive_Dreams",
    "collab": true,
    "partners": [
     "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
@@ -60,6 +59,7 @@
     "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
     "hololive Dreams ホロライブドリームス"
    ],
+   "topic": "hololive_Dreams",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
   },
   {
