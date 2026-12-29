@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/30 04:26",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/30 20:00 開始：「【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】」",
+  "id": "7lNx_s2cCTY",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/30 04:26",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 12/30 18:00 開始：「【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】」",
+  "id": "1IrQehBmQZI",
+  "type": "upcoming"
+ },
+ {
   "date": "12/30 02:20",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -381,22 +397,6 @@
   "title": "開播",
   "text": "直播開始：「【#VALORANT年末くじ 】　当たってくれえええええええ！！当選発表をみんなでウォッチパーティー　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊 #つづり配達中」",
   "id": "2iLmnI8vt44",
-  "type": "live"
- },
- {
-  "date": "12/28 18:12",
-  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【 GTA VI 】レース勝つぞ🚙初めてのグランド・セフト・オートVIの世界へ！#6 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
-  "id": "IiyYCPqXkoY",
-  "type": "live"
- },
- {
-  "date": "12/28 18:12",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「楽曲オタクの #ホロドリ【ホロライブ/アソビ★まわり隊！/熱千めら】」",
-  "id": "MAcjU1CQT4o",
   "type": "live"
  }
 ]

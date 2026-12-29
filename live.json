@@ -38,8 +38,7 @@
    "partners": [
     "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
     "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-    "hololive Dreams ホロライブドリームス"
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!"
    ],
    "topic": "hololive_Dreams",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
@@ -71,6 +70,15 @@
    "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
+   "id": "1IrQehBmQZI",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-30T10:00:00Z",
+   "topic": "minecraft",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
    "id": "iC58I_17J0g",
    "ch": "ACHRORA - mekPark",
    "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
@@ -87,6 +95,21 @@
    "start": "2026-12-30T10:00:00Z",
    "topic": "Music_Cover",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
+   "id": "7lNx_s2cCTY",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
+    "Ririka Ch. 一条莉々華 ‐ ReGLOSS",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
    "id": "C7qj32DDHZ8",
