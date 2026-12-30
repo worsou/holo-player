@@ -10,6 +10,15 @@
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
+   "id": "CkLdQYJCPEU",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【 #ホロドリ  】ポカじゃんで気持ちよくなりたいんです・・・【響咲リオナ/ホロライブ】#ホロドリ",
+   "status": "live",
+   "start": "2026-12-30T10:00:24Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
    "id": "iC58I_17J0g",
    "ch": "ACHRORA - mekPark",
    "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
@@ -17,6 +26,24 @@
    "start": "2026-12-30T10:00:18Z",
    "topic": "talk",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "wBrfv6z2IB0",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【 GTA VI 】初めてのグランド・セフト・オートVIの世界へ！#8 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
+   "status": "live",
+   "start": "2026-12-30T09:30:45Z",
+   "topic": "GTA",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
+  },
+  {
+   "id": "a_P_MhR5CEI",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【雑談/CHAT 】2026年いろいろあったぞい！！！振り返ろう！！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "live",
+   "start": "2026-12-30T09:18:58Z",
+   "topic": "talk",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
   },
   {
    "id": "3KAQNVt6YIk",
@@ -38,6 +65,21 @@
  ],
  "upcoming": [
   {
+   "id": "uNZkL4AIRDA",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【 #ホロ鉄千 】初鉄千！ねねちそぴたんと鉄ホリホリ✨【響咲リオナ/ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+    "Nene Ch.桃鈴ねね",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
    "id": "7lNx_s2cCTY",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
    "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
@@ -45,12 +87,42 @@
    "start": "2026-12-30T12:00:00Z",
    "collab": true,
    "partners": [
-    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
     "Ririka Ch. 一条莉々華 ‐ ReGLOSS",
+    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
     "Iroha ch. 風真いろは - holoX -"
    ],
    "topic": "minecraft",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "XQQJTOAkofw",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【#ホロ鉄千】鉄を1000個掘る！！！！！！！！！！！！！！【輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Botan Ch.獅白ぼたん",
+    "Iroha ch. 風真いろは - holoX -",
+    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
+   ],
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
+   "id": "bOU1ay_xOKg",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【ホロ鉄千】Minecraftで鉄を1000個掘るのじゃ！！！【熱千めら/ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Anya Melfissa Ch. hololive",
+    "フブキCh。白上フブキ",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "C7qj32DDHZ8",
@@ -64,7 +136,38 @@
     "Nene Ch.桃鈴ねね",
     "Iroha ch. 風真いろは - holoX -"
    ],
+   "topic": "minecraft",
    "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "V_jmPnFym4w",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+    "Botan Ch.獅白ぼたん",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
+   "id": "fSf6VPxY0iw",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【Minecraft】#ホロ鉄千 掘って、掘って、掘りまくれ～～！！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "upcoming",
+   "start": "2026-12-30T12:00:00Z",
+   "topic": "minecraft",
+   "collab": true,
+   "partners": [
+    "Iroha ch. 風真いろは - holoX -",
+    "Kaela Kovalskia Ch. hololive",
+    "Hakos Baelz Ch. hololive"
+   ],
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
    "id": "5M75WhHMJoQ",
@@ -75,6 +178,42 @@
    "member": true,
    "topic": "membersonly",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "wldYXVTYTMo",
+   "ch": "holoAN room (ホロアナ)",
+   "title": "【よいお年を】新コーナーあり！昼ホロ大晦日スペシャル！【#昼ホロ/#holoAN】",
+   "status": "upcoming",
+   "start": "2026-12-31T03:00:00Z",
+   "topic": "News_Show",
+   "channel_id": "UCozx5csNhCx1wsVq3SZVkBQ"
+  },
+  {
+   "id": "EDsQvNg8oEE",
+   "ch": "ACHRORA - mekPark",
+   "title": "【スーパーマリオブラザーズ】8-4クリアするまで終われない耐久👊‼️りらひな協力リベンジ🍄🔥【コラボ配信】 #琉海垣りらら #由比河ひなみ #ACHRORA",
+   "status": "upcoming",
+   "start": "2026-12-31T05:00:00Z",
+   "topic": "Super_Mario",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "GU3JfKFs9JU",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【雑談＆同時視聴】COUNTDOWN LIVE 2026▷2027【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2026-12-31T13:00:00Z",
+   "topic": "watchalong",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "qpm_5yqP6og",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【雑談／freetalk】2027の目標決めるよ〜❕💙【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-01T13:30:00Z",
+   "topic": "talk",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
    "id": "XRJ-pUOo7gU",
