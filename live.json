@@ -1,49 +1,14 @@
 {
  "live": [
   {
-   "id": "V_jmPnFym4w",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "id": "5M75WhHMJoQ",
+   "ch": "ACHRORA - mekPark",
+   "title": "【メン限】今年最後、キミとゆっくり過ごしたいな💗【#ひなみ通信】#由比河ひなみ",
    "status": "live",
-   "start": "2026-12-30T12:07:07Z",
-   "collab": true,
-   "partners": [
-    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-    "Botan Ch.獅白ぼたん",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
-  {
-   "id": "7lNx_s2cCTY",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
-   "status": "live",
-   "start": "2026-12-30T12:01:29Z",
-   "collab": true,
-   "partners": [
-    "Ririka Ch. 一条莉々華 ‐ ReGLOSS",
-    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
-  {
-   "id": "bOU1ay_xOKg",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【ホロ鉄千】Minecraftで鉄を1000個掘るのじゃ！！！【熱千めら/ホロライブ】",
-   "status": "live",
-   "start": "2026-12-30T12:00:37Z",
-   "collab": true,
-   "partners": [
-    "Anya Melfissa Ch. hololive",
-    "フブキCh。白上フブキ",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+   "start": "2026-12-30T14:00:54Z",
+   "member": true,
+   "topic": "membersonly",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "XQQJTOAkofw",
@@ -91,15 +56,6 @@
    "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
-   "id": "iC58I_17J0g",
-   "ch": "ACHRORA - mekPark",
-   "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
-   "status": "live",
-   "start": "2026-12-30T10:00:18Z",
-   "topic": "talk",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
    "id": "wBrfv6z2IB0",
    "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
    "title": "【 GTA VI 】初めてのグランド・セフト・オートVIの世界へ！#8 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
@@ -127,16 +83,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "5M75WhHMJoQ",
-   "ch": "ACHRORA - mekPark",
-   "title": "【メン限】今年最後、キミとゆっくり過ごしたいな💗【#ひなみ通信】#由比河ひなみ",
-   "status": "upcoming",
-   "start": "2026-12-30T14:00:00Z",
-   "member": true,
-   "topic": "membersonly",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "wldYXVTYTMo",
    "ch": "holoAN room (ホロアナ)",
