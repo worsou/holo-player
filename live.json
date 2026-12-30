@@ -1,19 +1,22 @@
 {
  "live": [
   {
-   "id": "2fTrW7FMiYk",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【#ホロドリ】アソビ★まわり隊！でポカジャン！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "id": "vzaTGNEhTAU",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "#13 レベル上げ禁止！死んだら最初から！の縛りでダークソウル！！※ネタバレ注意【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
    "status": "live",
-   "start": "2026-12-30T03:09:22Z",
-   "collab": true,
-   "partners": [
-    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+   "start": "2026-12-30T04:29:30Z",
+   "topic": "Dark_Souls",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
+   "id": "ZTIggVkVxR4",
+   "ch": "ACHRORA - mekPark",
+   "title": "【Minecraft】さやひなで洞窟探索！二人でなら危ない洞窟だって怖くないはず😉【#アクロラマイクラ】#ACHRORA",
+   "status": "live",
+   "start": "2026-12-30T04:00:32Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "3KAQNVt6YIk",
@@ -34,24 +37,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "ZTIggVkVxR4",
-   "ch": "ACHRORA - mekPark",
-   "title": "【Minecraft】さやひなで洞窟探索！二人でなら危ない洞窟だって怖くないはず😉【#アクロラマイクラ】#ACHRORA",
-   "status": "upcoming",
-   "start": "2026-12-30T04:00:00Z",
-   "topic": "minecraft",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "vzaTGNEhTAU",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "#13 レベル上げ禁止！死んだら最初から！の縛りでダークソウル！！※ネタバレ注意【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-30T04:30:00Z",
-   "topic": "Dark_Souls",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
-  },
   {
    "id": "Znn9i3yJx2A",
    "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
