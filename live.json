@@ -1,6 +1,21 @@
 {
  "live": [
   {
+   "id": "2fTrW7FMiYk",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】アソビ★まわり隊！でポカジャン！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "live",
+   "start": "2026-12-30T03:09:22Z",
+   "collab": true,
+   "partners": [
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
+   ],
+   "topic": "hololive_Dreams",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,21 +34,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "2fTrW7FMiYk",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【#ホロドリ】アソビ★まわり隊！でポカジャン！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
-   "status": "upcoming",
-   "start": "2026-12-30T03:00:00Z",
-   "collab": true,
-   "partners": [
-    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
   {
    "id": "ZTIggVkVxR4",
    "ch": "ACHRORA - mekPark",
