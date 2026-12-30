@@ -1,6 +1,81 @@
 {
  "live": [
   {
+   "id": "7lNx_s2cCTY",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
+   "status": "live",
+   "start": "2026-12-30T12:01:29Z",
+   "collab": true,
+   "partners": [
+    "Ririka Ch. 一条莉々華 ‐ ReGLOSS",
+    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "bOU1ay_xOKg",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【ホロ鉄千】Minecraftで鉄を1000個掘るのじゃ！！！【熱千めら/ホロライブ】",
+   "status": "live",
+   "start": "2026-12-30T12:00:37Z",
+   "collab": true,
+   "partners": [
+    "Anya Melfissa Ch. hololive",
+    "フブキCh。白上フブキ",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
+   "id": "XQQJTOAkofw",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【#ホロ鉄千】鉄を1000個掘る！！！！！！！！！！！！！！【輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "live",
+   "start": "2026-12-30T12:00:36Z",
+   "collab": true,
+   "partners": [
+    "Botan Ch.獅白ぼたん",
+    "Iroha ch. 風真いろは - holoX -",
+    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
+   "id": "C7qj32DDHZ8",
+   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+   "title": "【#ホロ鉄千】理系チーム、見参！！！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2026-12-30T12:00:23Z",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW",
+    "Nene Ch.桃鈴ねね",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "uNZkL4AIRDA",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【 #ホロ鉄千 】初鉄千！ねねちそぴたんと鉄ホリホリ✨【響咲リオナ/ホロライブ】",
+   "status": "live",
+   "start": "2026-12-30T12:00:18Z",
+   "collab": true,
+   "partners": [
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+    "Nene Ch.桃鈴ねね",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
    "id": "iC58I_17J0g",
    "ch": "ACHRORA - mekPark",
    "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
@@ -38,81 +113,6 @@
  ],
  "upcoming": [
   {
-   "id": "uNZkL4AIRDA",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【 #ホロ鉄千 】初鉄千！ねねちそぴたんと鉄ホリホリ✨【響咲リオナ/ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-    "Nene Ch.桃鈴ねね",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
-  },
-  {
-   "id": "7lNx_s2cCTY",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Ririka Ch. 一条莉々華 ‐ ReGLOSS",
-    "Kanade Ch. 音乃瀬奏 ‐ ReGLOSS",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
-  {
-   "id": "XQQJTOAkofw",
-   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "title": "【#ホロ鉄千】鉄を1000個掘る！！！！！！！！！！！！！！【輪堂千速 / #hololive #FLOWGLOW 】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Botan Ch.獅白ぼたん",
-    "Iroha ch. 風真いろは - holoX -",
-    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
-  },
-  {
-   "id": "bOU1ay_xOKg",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【ホロ鉄千】Minecraftで鉄を1000個掘るのじゃ！！！【熱千めら/ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Anya Melfissa Ch. hololive",
-    "フブキCh。白上フブキ",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
-  },
-  {
-   "id": "C7qj32DDHZ8",
-   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-   "title": "【#ホロ鉄千】知的チームってことで良いですよね？？【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Riona Ch. 響咲リオナ - FLOW GLOW",
-    "Nene Ch.桃鈴ねね",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
-  },
-  {
    "id": "V_jmPnFym4w",
    "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
    "title": "【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
@@ -126,21 +126,6 @@
    ],
    "topic": "minecraft",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
-  {
-   "id": "fSf6VPxY0iw",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【Minecraft】#ホロ鉄千 掘って、掘って、掘りまくれ～～！！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Iroha ch. 風真いろは - holoX -",
-    "Kaela Kovalskia Ch. hololive",
-    "Hakos Baelz Ch. hololive"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
    "id": "5M75WhHMJoQ",
