@@ -811,7 +811,7 @@ function mkCard(v, kind){
   ma.onclick = e => { e.stopPropagation(); mToggleSel(v.id) }; ma.onkeydown = e => e.stopPropagation();
   d.append(ma);
   if (v.private) th.append(el('span', 'ptag', '非公開'));
-  if (v.member){ th.append(el('span', 'mtag' + (kind === 'arch' ? (v.collab ? ' r two' : ' r') : ''), '會限 ↗')); ma.remove() }   // 會限嵌入播不了，也不能加入多視窗
+  if (v.member){ th.append(el('span', 'mtag' + (v.collab ? ' r two' : ' r'), '會限 ↗')); ma.remove() }   // 會限嵌入播不了，也不能加入多視窗
   d.onclick = () => { if (v.member) return openYT(v.id); pushed = true; location.hash = '#v=' + v.id };
   d.onkeydown = e => { if (e.key === 'Enter') d.click() };
   return d;
@@ -1020,7 +1020,7 @@ function sec(cls, icon, title, items, kindFn, emptyMsg, count){
   if (count) h.append(el('span', 'cnt', items.length + ' 筆'));
   s.append(h);
   if (!items.length){ if (emptyMsg) s.append(el('div', 'empty', emptyMsg)) }
-  else { const g = el('div', 'grid'); items.forEach(v => g.append(mkCard(v, kindFn(v)))); s.append(g) }
+  else { const g = el('div', 'grid'); items.forEach(v => g.append(mkCard(v, kindFn(v)))); s.append(g); bigGrid(s, items) }
   return s;
 }
 const liveWait = () => liveStamp ? null : (liveMsg ? '' : '讀取中…');
@@ -1118,7 +1118,7 @@ function render(){
       list = list.filter(v => isRadio(v) === homeRadio);
       if (homeRadio){ title = '電台'; empty = wait ?? '目前沒有電台' }
       const a = list.filter(v => inCal(v, homeF)), sc = sec(cls, icon, title, a, kindOf, narrowed && list.length ? '沒有符合條件的影片' : empty, true);
-      bigGrid(sc, a); root.append(sc);
+      root.append(sc);
     }
     root.append(liveMsgEl()); root.lastChild.id = 'liveMsg';
     setToday();
@@ -1205,7 +1205,6 @@ function render(){
     libPage = Math.min(libPage, pages - 1);
     a = a.slice(libPage * PAGE_SIZE, (libPage + 1) * PAGE_SIZE);
     const s = sec('', 'lib', '資料庫', a, kindOf, null, true);
-    bigGrid(s, a);
     if (!videos.length && !streamsLoaded) s.append(el('div', 'empty', '讀取中…'));
     else if (!videos.length){ const e = el('div', 'empty'); e.innerHTML = '還沒有清單。等排程產生 <code>streams.json</code>。'; s.append(e) }
     else if (!a.length) s.append(el('div', 'empty', byDay ? '這一天沒有已結束的直播' : '沒有符合條件的影片'));
