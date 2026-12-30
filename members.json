@@ -77,6 +77,17 @@
  },
  {
   "name": "holoAN room (ホロアナ)",
+  "ja": "holoAN",
+  "zh": "holoAN",
+  "talents": [
+   "",
+   "宵凪 Neon",
+   "風白雪"
+  ],
+  "alias": [
+   "unit_b_pre_debut"
+  ],
+  "org": "mekPark",
   "id": "UCozx5csNhCx1wsVq3SZVkBQ",
   "avatar": "https://yt3.ggpht.com/bLqkQmKBq5rRp53-TLpg1wa9Bn0aFwmjsnZ6LTPgq0NjJSs2304Rm61481alRP8mTdyNLFiJ9c0=s240-c-k-c0x00ffffff-no-rj"
  },
