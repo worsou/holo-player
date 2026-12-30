@@ -1,6 +1,24 @@
 {
  "live": [
   {
+   "id": "1IrQehBmQZI",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】",
+   "status": "live",
+   "start": "2026-12-30T10:00:27Z",
+   "topic": "minecraft",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "iC58I_17J0g",
+   "ch": "ACHRORA - mekPark",
+   "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
+   "status": "live",
+   "start": "2026-12-30T10:00:18Z",
+   "topic": "talk",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,33 +37,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "1IrQehBmQZI",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2026-12-30T10:00:00Z",
-   "topic": "minecraft",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
-  {
-   "id": "iC58I_17J0g",
-   "ch": "ACHRORA - mekPark",
-   "title": "【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
-   "status": "upcoming",
-   "start": "2026-12-30T10:00:00Z",
-   "topic": "talk",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "FPcUV-QbusI",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "？？？　covered by 鈴鳴つづり ホロライブ",
-   "status": "upcoming",
-   "start": "2026-12-30T10:00:00Z",
-   "topic": "Music_Cover",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
   {
    "id": "7lNx_s2cCTY",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",

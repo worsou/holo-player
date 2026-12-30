@@ -1,5 +1,29 @@
 [
  {
+  "date": "12/30 18:09",
+  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「？？？　covered by 鈴鳴つづり ホロライブ」已結束，存檔長度 3:02",
+  "id": "FPcUV-QbusI",
+  "type": "ended"
+ },
+ {
+  "date": "12/30 18:09",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】」",
+  "id": "1IrQehBmQZI",
+  "type": "live"
+ },
+ {
+  "date": "12/30 18:09",
+  "ch": "ACHRORA - mekPark",
+  "title": "開播",
+  "text": "直播開始：「【飲酒雑談】2026年ラスト個人枠🐳🫧りららと一緒に忘年会しよーっ🍻✨【#琉海垣りらら #りららだいびんぐ#ACHRORA】」",
+  "id": "iC58I_17J0g",
+  "type": "live"
+ },
+ {
   "date": "12/30 17:22",
   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
   "title": "直播結束，存檔上架",
@@ -374,29 +398,5 @@
   "text": "預計 12/29 11:00 開始：「【EN】WE ARE GONNA MAKE IT TODAY!!!!!   | Spelunky 2【Hyakuto Kyoko/Hololive】」",
   "id": "3qJpIBbZiok",
   "type": "upcoming"
- },
- {
-  "date": "12/29 01:14",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【ホロじゃん】今年最後のガチャだあああああ【水宮枢／ホロライブ】」已結束，存檔長度 3:16:22",
-  "id": "NEBApr1VhYU",
-  "type": "ended"
- },
- {
-  "date": "12/29 01:14",
-  "ch": "UNIT B (Pre-Debut) - mekPark",
-  "title": "直播結束，存檔上架",
-  "text": "「【 スーパーマリオブラザーズ3 】3デスで罰ゲーム(TT) 音楽語りながら２０２６最後の耐久楽しみます！！！！！【 #UNIT_B / #清澄ライラ】」已結束，存檔長度 10:27:24",
-  "id": "RRzunGKx9a0",
-  "type": "ended"
- },
- {
-  "date": "12/28 22:52",
-  "ch": "ACHRORA - mekPark",
-  "title": "直播結束，存檔上架",
-  "text": "「【マイクラ】未知なる村に行って略奪してみたい😆🌳超初心者2時間チャレンジ‼️🔰【#琉海垣りらら #りららだいびんぐ#ACHRORA】」已結束，存檔長度 2:25:57",
-  "id": "osU53SA9Y2g",
-  "type": "ended"
  }
 ]
