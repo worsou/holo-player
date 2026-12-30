@@ -1,6 +1,21 @@
 {
  "live": [
   {
+   "id": "V_jmPnFym4w",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "live",
+   "start": "2026-12-30T12:07:07Z",
+   "collab": true,
+   "partners": [
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+    "Botan Ch.獅白ぼたん",
+    "Iroha ch. 風真いろは - holoX -"
+   ],
+   "topic": "minecraft",
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
    "id": "7lNx_s2cCTY",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
    "title": "【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】",
@@ -112,21 +127,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "V_jmPnFym4w",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
-   "status": "upcoming",
-   "start": "2026-12-30T12:00:00Z",
-   "collab": true,
-   "partners": [
-    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-    "Botan Ch.獅白ぼたん",
-    "Iroha ch. 風真いろは - holoX -"
-   ],
-   "topic": "minecraft",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
   {
    "id": "5M75WhHMJoQ",
    "ch": "ACHRORA - mekPark",
