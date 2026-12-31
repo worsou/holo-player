@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 00:10",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【同時視聴】hololive production COUNTDOWN LIVE 2026▷2027 みんなで盛り上がるぞ～！🐳🐣【#holocountdown2026】#ACHRORA」已結束，存檔長度 2:11:46",
+  "id": "eJltwHcpeJs",
+  "type": "ended"
+ },
+ {
   "date": "12/31 21:46",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "開播",
@@ -389,14 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/31 11:00 開始：「【よいお年を】新コーナーあり！昼ホロ大晦日スペシャル！【#昼ホロ/#holoAN】」",
   "id": "wldYXVTYTMo",
-  "type": "upcoming"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 12/31 13:00 開始：「【スーパーマリオブラザーズ】8-4クリアするまで終われない耐久👊‼️りらひな協力リベンジ🍄🔥【コラボ配信】 #琉海垣りらら #由比河ひなみ #ACHRORA」",
-  "id": "EDsQvNg8oEE",
   "type": "upcoming"
  }
 ]
