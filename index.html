@@ -1815,13 +1815,13 @@ function tapFx(d, e){   // 點擊特效：水波紋＋亮框
   d.append(w); d.classList.add('hit'); setTimeout(() => { w.remove(); d.classList.remove('hit') }, 500);
 }
 /* 留言裡的 YouTube 表情是圖片網址（後面可能多帶一個冒號），換成小圖 */
-const EMO_RE = /(https:\/\/yt\d\.(?:ggpht|googleusercontent)\.com\/[\w\-\/=.]+)(?:[ \t]?:(?![\w]))?/g;
+const EMO_RE = /(?::[A-Za-z_][\w\-]*:[ \t]?)?(https:\/\/yt\d\.(?:ggpht|googleusercontent)\.com\/[\w\-\/=.]+)(?:[ \t]?:(?:[A-Za-z_][\w\-]*:|(?![\w])))?/g;   // 圖片網址前後的 :代碼: 一起吃掉
 const emoUrls = t => [...String(t || '').matchAll(EMO_RE)].map(m => m[1]);
 function richText(node, text, urls){   // urls：譯文的網址可能被翻譯模型抄錯，數量相同時依序改用原文的
   const parts = String(text || '').split(EMO_RE), same = urls && urls.length === (parts.length - 1) / 2;
   parts.forEach((p, i) => {
-    if (!(i % 2)){ if (p) node.append(p); return }
-    const img = el('img', 'emo'); img.alt = '表情'; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+    if (!(i % 2)){ if (p) node.append(p.replace(/:_?([A-Za-z][\w\-]*):/g, '[$1]')); return }   // 沒附圖片網址的代碼顯示成 [名稱]
+    const img = el('img', 'emo'); img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
     img.onerror = () => img.replaceWith('▢'); img.src = same ? urls[(i - 1) / 2] : p; node.append(img);
   });
   return node;
