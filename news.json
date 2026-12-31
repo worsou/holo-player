@@ -1,5 +1,29 @@
 [
  {
+  "date": "12/31 18:15",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【スーパーマリオブラザーズ】8-4クリアするまで終われない耐久👊‼️りらひな協力リベンジ🍄🔥【コラボ配信】 #琉海垣りらら #由比河ひなみ #ACHRORA」已結束，存檔長度 5:04:26",
+  "id": "EDsQvNg8oEE",
+  "type": "ended"
+ },
+ {
+  "date": "12/31 18:15",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 12/31 21:15 開始：「【同時視聴】hololive production COUNTDOWN LIVE 2026▷2027 みんなで盛り上がるぞ～！🐳🐣【#holocountdown2026】#ACHRORA」",
+  "id": "eJltwHcpeJs",
+  "type": "upcoming"
+ },
+ {
+  "date": "12/31 18:15",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 01/01 18:00 開始：「【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ」",
+  "id": "eA89YbU78Xs",
+  "type": "upcoming"
+ },
+ {
   "date": "12/31 13:21",
   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
   "title": "直播結束，存檔上架",
@@ -374,29 +398,5 @@
   "text": "預計 12/30 20:00 開始：「【#ホロ鉄千】お姉さんチームだと思っています!!頑張ります!!!!【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」",
   "id": "V_jmPnFym4w",
   "type": "upcoming"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "預約新直播",
-  "text": "預計 12/30 20:00 開始：「【Minecraft】#ホロ鉄千 掘って、掘って、掘りまくれ～～！！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "fSf6VPxY0iw",
-  "type": "upcoming"
- },
- {
-  "date": "12/30 18:09",
-  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「？？？　covered by 鈴鳴つづり ホロライブ」已結束，存檔長度 3:02",
-  "id": "FPcUV-QbusI",
-  "type": "ended"
- },
- {
-  "date": "12/30 18:09",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】」",
-  "id": "1IrQehBmQZI",
-  "type": "live"
  }
 ]
