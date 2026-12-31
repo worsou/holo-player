@@ -29,6 +29,20 @@
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
+   "id": "Wtue3tEwpIE",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "upcoming",
+   "start": "2027-01-01T03:00:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "hololive Dreams ホロライブドリームス",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
+   ],
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "eA89YbU78Xs",
    "ch": "ACHRORA - mekPark",
    "title": "【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ",
@@ -36,6 +50,15 @@
    "start": "2027-01-01T10:00:00Z",
    "topic": "momotaro_dentetsu",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "f5DUK-eiLXY",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【新年初ドパ】命懸けのスロットゲー「CloverPit」でお年玉稼ぐのじゃ！【ホロライブ/熱千めら】",
+   "status": "upcoming",
+   "start": "2027-01-01T10:00:00Z",
+   "topic": "CloverPit",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
   },
   {
    "id": "qpm_5yqP6og",
