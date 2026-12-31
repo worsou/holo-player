@@ -1,6 +1,30 @@
 {
  "live": [
   {
+   "id": "mTIw7kwjxWQ",
+   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】アソビ★まわり隊！で 年納めポカジャン【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2026-12-31T03:01:14Z",
+   "collab": true,
+   "partners": [
+    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
+   ],
+   "topic": "hololive_Dreams",
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
+   "id": "wldYXVTYTMo",
+   "ch": "holoAN room (ホロアナ)",
+   "title": "【よいお年を】新コーナーあり！昼ホロ大晦日スペシャル！【#昼ホロ/#holoAN】",
+   "status": "live",
+   "start": "2026-12-31T02:57:24Z",
+   "topic": "News_Show",
+   "channel_id": "UCozx5csNhCx1wsVq3SZVkBQ"
+  },
+  {
    "id": "tIQkFZtcnd4",
    "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
    "title": "【定期配信＃55】木曜のお昼の１２時はリオナとランチ❤【ホロライブ  響咲リオナ】#リオナとランチ",
@@ -27,30 +51,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "wldYXVTYTMo",
-   "ch": "holoAN room (ホロアナ)",
-   "title": "【よいお年を】新コーナーあり！昼ホロ大晦日スペシャル！【#昼ホロ/#holoAN】",
-   "status": "upcoming",
-   "start": "2026-12-31T03:00:00Z",
-   "topic": "News_Show",
-   "channel_id": "UCozx5csNhCx1wsVq3SZVkBQ"
-  },
-  {
-   "id": "mTIw7kwjxWQ",
-   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-   "title": "【#ホロドリ】アソビ★まわり隊！で 年納めポカジャン【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2026-12-31T03:00:00Z",
-   "collab": true,
-   "partners": [
-    "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
-  },
   {
    "id": "EDsQvNg8oEE",
    "ch": "ACHRORA - mekPark",
