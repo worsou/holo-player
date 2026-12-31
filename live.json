@@ -1,26 +1,12 @@
 {
  "live": [
   {
-   "id": "Jjfd8iwqHqA",
-   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
-   "title": "【 ホロドリ】リオニコでホロドリ勝負！【虎金妃笑虎／響咲リオナ】",
+   "id": "tIQkFZtcnd4",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【定期配信＃55】木曜のお昼の１２時はリオナとランチ❤【ホロライブ  響咲リオナ】#リオナとランチ",
    "status": "live",
-   "start": "2026-12-31T01:01:09Z",
-   "collab": true,
-   "partners": [
-    "Riona Ch. 響咲リオナ - FLOW GLOW"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
-  },
-  {
-   "id": "HZEoqpi2PMM",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】",
-   "status": "live",
-   "start": "2026-12-31T00:59:20Z",
-   "topic": "Deadlock",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+   "start": "2026-12-31T02:30:24Z",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
    "id": "3KAQNVt6YIk",
@@ -41,14 +27,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "tIQkFZtcnd4",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【定期配信＃55】木曜のお昼の１２時はリオナとランチ❤【ホロライブ  響咲リオナ】#リオナとランチ",
-   "status": "upcoming",
-   "start": "2026-12-31T02:30:00Z",
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
-  },
   {
    "id": "wldYXVTYTMo",
    "ch": "holoAN room (ホロアナ)",
