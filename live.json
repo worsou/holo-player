@@ -1,6 +1,28 @@
 {
  "live": [
   {
+   "id": "Jjfd8iwqHqA",
+   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+   "title": "【 ホロドリ】リオニコでホロドリ勝負！【虎金妃笑虎／響咲リオナ】",
+   "status": "live",
+   "start": "2026-12-31T01:01:09Z",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW"
+   ],
+   "topic": "hololive_Dreams",
+   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
+  },
+  {
+   "id": "HZEoqpi2PMM",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】",
+   "status": "live",
+   "start": "2026-12-31T00:59:20Z",
+   "topic": "Deadlock",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,28 +41,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "HZEoqpi2PMM",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】",
-   "status": "upcoming",
-   "start": "2026-12-31T00:59:16Z",
-   "topic": "Deadlock",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
-  },
-  {
-   "id": "Jjfd8iwqHqA",
-   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
-   "title": "【 ホロドリ】リオニコでホロドリ勝負！【虎金妃笑虎／響咲リオナ】",
-   "status": "upcoming",
-   "start": "2026-12-31T01:00:00Z",
-   "collab": true,
-   "partners": [
-    "Riona Ch. 響咲リオナ - FLOW GLOW"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
-  },
   {
    "id": "tIQkFZtcnd4",
    "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",

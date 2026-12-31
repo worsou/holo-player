@@ -1,5 +1,21 @@
 [
  {
+  "date": "12/31 09:53",
+  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+  "title": "開播",
+  "text": "直播開始：「【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】」",
+  "id": "HZEoqpi2PMM",
+  "type": "live"
+ },
+ {
+  "date": "12/31 09:53",
+  "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【 ホロドリ】リオニコでホロドリ勝負！【虎金妃笑虎／響咲リオナ】」",
+  "id": "Jjfd8iwqHqA",
+  "type": "live"
+ },
+ {
   "date": "12/31 03:51",
   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
   "title": "預約新直播",
@@ -382,21 +398,5 @@
   "text": "「【のじゃEnglish】2026年お面納めなのじゃ【ホロライブ/熱千めら】」已結束，存檔長度 1:17:34",
   "id": "g5x_WqFM_DI",
   "type": "ended"
- },
- {
-  "date": "12/30 06:15",
-  "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【のじゃEnglish】2026年お面納めなのじゃ【ホロライブ/熱千めら】」",
-  "id": "g5x_WqFM_DI",
-  "type": "live"
- },
- {
-  "date": "12/30 04:26",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 12/30 20:00 開始：「【 #ホロ鉄千 】チーム弐❕Minecraft今年も鉄掘る【水宮枢／ホロライブ】」",
-  "id": "7lNx_s2cCTY",
-  "type": "upcoming"
  }
 ]
