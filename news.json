@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 00:54",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【雑談＆同時視聴】COUNTDOWN LIVE 2026▷2027【水宮枢／ホロライブ】」已結束，存檔長度 3:18:41",
+  "id": "GU3JfKFs9JU",
+  "type": "ended"
+ },
+ {
   "date": "01/01 00:10",
   "ch": "ACHRORA - mekPark",
   "title": "直播結束，存檔上架",
@@ -389,14 +397,6 @@
   "title": "預約新直播",
   "text": "預計 12/30 20:00 開始：「【#ホロ鉄千】鉄を1000個掘る！！！！！！！！！！！！！！【輪堂千速 / #hololive #FLOWGLOW 】」",
   "id": "XQQJTOAkofw",
-  "type": "upcoming"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "holoAN room (ホロアナ)",
-  "title": "預約新直播",
-  "text": "預計 12/31 11:00 開始：「【よいお年を】新コーナーあり！昼ホロ大晦日スペシャル！【#昼ホロ/#holoAN】」",
-  "id": "wldYXVTYTMo",
   "type": "upcoming"
  }
 ]
