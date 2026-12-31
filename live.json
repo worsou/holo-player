@@ -20,6 +20,24 @@
  ],
  "upcoming": [
   {
+   "id": "j-9u-4EGz5M",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "upcoming",
+   "start": "2027-01-01T02:00:00Z",
+   "topic": "talk",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
+   "id": "7pQV8213SLY",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
+   "status": "upcoming",
+   "start": "2027-01-01T03:00:00Z",
+   "topic": "Cooking_Stream",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
+  },
+  {
    "id": "UqdnzH6ANg4",
    "ch": "ACHRORA - mekPark",
    "title": "【ホロドリ】謹賀新年！推しを迎えて最高の一年に！【#ひなみ通信】#由比河ひなみ",
@@ -36,11 +54,19 @@
    "start": "2027-01-01T03:00:00Z",
    "collab": true,
    "partners": [
-    "hololive Dreams ホロライブドリームス",
     "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
    ],
    "topic": "hololive_Dreams",
    "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
+   "id": "uajO1oVjw4Q",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "upcoming",
+   "start": "2027-01-01T04:00:00Z",
+   "topic": "Detroit:_Become_Human",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
   },
   {
    "id": "eA89YbU78Xs",

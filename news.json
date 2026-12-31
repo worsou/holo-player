@@ -1,5 +1,29 @@
 [
  {
+  "date": "01/01 04:51",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/01 10:00 開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
+  "id": "j-9u-4EGz5M",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/01 04:51",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/01 12:00 開始：「【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
+  "id": "uajO1oVjw4Q",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/01 04:51",
+  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/01 11:00 開始：「【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
+  "id": "7pQV8213SLY",
+  "type": "upcoming"
+ },
+ {
   "date": "01/01 03:00",
   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
   "title": "預約新直播",
@@ -374,29 +398,5 @@
   "text": "直播開始：「【雑談/CHAT 】2026年いろいろあったぞい！！！振り返ろう！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
   "id": "a_P_MhR5CEI",
   "type": "live"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【 GTA VI 】初めてのグランド・セフト・オートVIの世界へ！#8 【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
-  "id": "wBrfv6z2IB0",
-  "type": "live"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 12/30 20:00 開始：「【 #ホロ鉄千 】初鉄千！ねねちそぴたんと鉄ホリホリ✨【響咲リオナ/ホロライブ】」",
-  "id": "uNZkL4AIRDA",
-  "type": "upcoming"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 01/01 21:30 開始：「【雑談／freetalk】2027の目標決めるよ〜❕💙【水宮枢／ホロライブ】」",
-  "id": "qpm_5yqP6og",
-  "type": "upcoming"
  }
 ]
