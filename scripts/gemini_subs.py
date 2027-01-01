@@ -406,19 +406,35 @@ def duration(vid):
     sys.exit("streams.json 裡沒有這支影片的長度,請填 DURATION_SEC(秒)")
 
 
+def removed(vid):
+    """YouTube 上已刪除或改成非公開(oEmbed 回 400/403/404)。其他錯誤(含網路問題)當作還在。"""
+    url = f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}"
+    try:
+        with urllib.request.urlopen(url, timeout=30):
+            return False
+    except urllib.error.HTTPError as e:
+        gone = e.code in (400, 403, 404)
+    except (urllib.error.URLError, TimeoutError):
+        return False
+    if gone:
+        print(f"影片已移除或非公開,略過: {vid}", flush=True)
+    return gone
+
+
 def pick():
     """沒指定影片時:先接著做沒做完的,否則挑長度最短、還沒有字幕的存檔(一樣長挑較新的)。
-    略過會限、非公開、超過 12 小時、電台(Music_Station)、做過但沒有人聲的影片。"""
+    略過已移除、會限、非公開、超過 12 小時、電台(Music_Station)、做過但沒有人聲的影片。"""
     todo = [v for v in json.loads(read("streams.json", "[]"))
             if not os.path.exists(f"subs/{v['id']}.json") and not os.path.exists(f"parts/{v['id']}.novoice")]
     for v in todo:
-        if os.path.isdir(f"parts/{v['id']}"):
+        if os.path.isdir(f"parts/{v['id']}") and not removed(v["id"]):
             return v["id"]
     todo = [v for v in todo if not v.get("member") and not v.get("private")
             and (v.get("topic") or "").lower() != "music_station"
             and 0 < (v.get("duration_sec") or 0) <= 12 * 3600]   # 長度不明的沒辦法分段
     todo.sort(key=lambda v: v.get("start") or v.get("upload_date") or "", reverse=True)   # 新的在前
-    return min(todo, key=lambda v: v["duration_sec"])["id"] if todo else None
+    todo.sort(key=lambda v: v["duration_sec"])   # 穩定排序:一樣長的仍是新的在前
+    return next((v["id"] for v in todo if not removed(v["id"])), None)   # 由短到長,找到第一支還在的
 
 
 def main():
