@@ -23,7 +23,7 @@ jobs:
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           GEMINI_MODELS: ${{ vars.GEMINI_MODELS }}
           SUMMARY_MAX: ${{ vars.SUMMARY_MAX || '20' }}
-          SUMMARY_HOURS: ${{ vars.SUMMARY_HOURS || '4' }}
+          SUMMARY_HOURS: ${{ vars.SUMMARY_HOURS || '40' }}
           HOLODEX_PAGES: ${{ vars.HOLODEX_PAGES || '6' }}
           CHAT_MAX: ${{ vars.CHAT_MAX || '100' }}
           MODE: ${{ (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 10,22 * * *') && 'full' || 'auto' }}
