@@ -407,7 +407,7 @@ def duration(vid):
 
 
 def pick():
-    """沒指定影片時:先接著做沒做完的,否則挑最新、還沒有字幕的存檔。
+    """沒指定影片時:先接著做沒做完的,否則挑長度最短、還沒有字幕的存檔(一樣長挑較新的)。
     略過會限、非公開、超過 12 小時、電台(Music_Station)、做過但沒有人聲的影片。"""
     todo = [v for v in json.loads(read("streams.json", "[]"))
             if not os.path.exists(f"subs/{v['id']}.json") and not os.path.exists(f"parts/{v['id']}.novoice")]
@@ -417,7 +417,8 @@ def pick():
     todo = [v for v in todo if not v.get("member") and not v.get("private")
             and (v.get("topic") or "").lower() != "music_station"
             and 0 < (v.get("duration_sec") or 0) <= 12 * 3600]   # 長度不明的沒辦法分段
-    return max(todo, key=lambda v: v.get("start") or v.get("upload_date") or "")["id"] if todo else None
+    todo.sort(key=lambda v: v.get("start") or v.get("upload_date") or "", reverse=True)   # 新的在前
+    return min(todo, key=lambda v: v["duration_sec"])["id"] if todo else None
 
 
 def main():
