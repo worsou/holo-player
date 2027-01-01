@@ -1,6 +1,33 @@
 {
  "live": [
   {
+   "id": "jaogYM2KlEI",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【新春歌枠】一発目から歌っていくぞおおお！【響咲リオナ/ホロライブ】",
+   "status": "live",
+   "start": "2027-01-01T10:01:16Z",
+   "topic": "singing",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
+   "id": "eA89YbU78Xs",
+   "ch": "ACHRORA - mekPark",
+   "title": "【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ",
+   "status": "live",
+   "start": "2027-01-01T10:00:47Z",
+   "topic": "momotaro_dentetsu",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "f5DUK-eiLXY",
+   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+   "title": "【新年初ドパ】命懸けのスロットゲー「CloverPit」でお年玉稼ぐのじゃ！【ホロライブ/熱千めら】",
+   "status": "live",
+   "start": "2027-01-01T09:59:34Z",
+   "topic": "CloverPit",
+   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+  },
+  {
    "id": "fvUgO4ZlgIw",
    "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
    "title": "2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
@@ -39,33 +66,6 @@
  ],
  "upcoming": [
   {
-   "id": "jaogYM2KlEI",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【新春歌枠】一発目から歌っていくぞおおお！【響咲リオナ/ホロライブ】",
-   "status": "upcoming",
-   "start": "2027-01-01T10:00:00Z",
-   "topic": "singing",
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
-  },
-  {
-   "id": "eA89YbU78Xs",
-   "ch": "ACHRORA - mekPark",
-   "title": "【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ",
-   "status": "upcoming",
-   "start": "2027-01-01T10:00:00Z",
-   "topic": "momotaro_dentetsu",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "f5DUK-eiLXY",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【新年初ドパ】命懸けのスロットゲー「CloverPit」でお年玉稼ぐのじゃ！【ホロライブ/熱千めら】",
-   "status": "upcoming",
-   "start": "2027-01-01T10:00:00Z",
-   "topic": "CloverPit",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
-  },
-  {
    "id": "xO8ow0SbYiE",
    "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
    "title": "【雑談】明けましておめでとうございます🌟今年の目標　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
@@ -82,6 +82,14 @@
    "start": "2027-01-01T13:30:00Z",
    "topic": "talk",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "LBhJTOYBIEc",
+   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+   "title": "【 ＃朝ガオ vol.27】新年あけまして！おめでとうございます！【虎金妃笑虎】",
+   "status": "upcoming",
+   "start": "2027-01-02T00:00:00Z",
+   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
   },
   {
    "id": "bpWWpUb3PtM",
@@ -125,6 +133,15 @@
     "Niko Ch. 虎金妃笑虎 - FLOW GLOW"
    ],
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
+  },
+  {
+   "id": "ilpj-6yYgsI",
+   "ch": "ACHRORA - mekPark",
+   "title": "【初心者ソロARK】#9　多分最終回・・・！準備をしてからいざブルードマザー討伐へ！？  【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 #ACHRORA ＃ASA",
+   "status": "upcoming",
+   "start": "2027-01-03T04:00:00Z",
+   "topic": "ark",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "XRJ-pUOo7gU",
