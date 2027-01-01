@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 19:03",
+  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 4:01:27",
+  "id": "fvUgO4ZlgIw",
+  "type": "ended"
+ },
+ {
   "date": "01/01 18:12",
   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
   "title": "開播",
@@ -389,14 +397,6 @@
   "title": "開播",
   "text": "直播開始：「【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】」",
   "id": "HZEoqpi2PMM",
-  "type": "live"
- },
- {
-  "date": "12/31 09:53",
-  "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【 ホロドリ】リオニコでホロドリ勝負！【虎金妃笑虎／響咲リオナ】」",
-  "id": "Jjfd8iwqHqA",
   "type": "live"
  }
 ]
