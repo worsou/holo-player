@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 20:01",
+  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+  "title": "開播",
+  "text": "直播開始：「【雑談】明けましておめでとうございます🌟今年の目標　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」",
+  "id": "xO8ow0SbYiE",
+  "type": "live"
+ },
+ {
   "date": "01/01 19:52",
   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -390,13 +398,5 @@
   "text": "「【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】」已結束，存檔長度 1:31:41",
   "id": "HZEoqpi2PMM",
   "type": "ended"
- },
- {
-  "date": "12/31 10:36",
-  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【定期配信＃55】木曜のお昼の１２時はリオナとランチ❤【ホロライブ  響咲リオナ】#リオナとランチ」",
-  "id": "tIQkFZtcnd4",
-  "type": "live"
  }
 ]
