@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "uajO1oVjw4Q",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "live",
+   "start": "2027-01-01T04:00:22Z",
+   "topic": "Detroit:_Become_Human",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
    "id": "7pQV8213SLY",
    "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
    "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
@@ -51,15 +60,6 @@
  ],
  "upcoming": [
   {
-   "id": "uajO1oVjw4Q",
-   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "title": "【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
-   "status": "upcoming",
-   "start": "2027-01-01T04:00:00Z",
-   "topic": "Detroit:_Become_Human",
-   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
-  },
-  {
    "id": "eA89YbU78Xs",
    "ch": "ACHRORA - mekPark",
    "title": "【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ",
@@ -85,6 +85,15 @@
    "start": "2027-01-01T13:30:00Z",
    "topic": "talk",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "r4PXwvUoXIc",
+   "ch": "ACHRORA - mekPark",
+   "title": "【 同時視聴 】あけおめ～🥳ドラゴンボールZ 神と神　一緒に見よ～🖤　#墨汐さやな ＃さやな時間　#ACHRORA",
+   "status": "upcoming",
+   "start": "2027-01-02T04:00:00Z",
+   "topic": "watchalong",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "bpWWpUb3PtM",
