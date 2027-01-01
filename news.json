@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 11:10",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 02/02 11:00 開始：「【弾き語り歌枠】あけおめ！まったり弾き語りで歌い初め♪【#ひなみ通信】#由比河ひなみ　#ACHRORA」",
+  "id": "bpWWpUb3PtM",
+  "type": "upcoming"
+ },
+ {
   "date": "01/01 11:09",
   "ch": "ACHRORA - mekPark",
   "title": "開播",
@@ -389,14 +397,6 @@
   "title": "直播結束，存檔上架",
   "text": "「【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】」已結束，存檔長度 1:12:11",
   "id": "1IrQehBmQZI",
-  "type": "ended"
- },
- {
-  "date": "12/30 19:15",
-  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【 #ホロドリ  】ポカじゃんで気持ちよくなりたいんです・・・【響咲リオナ/ホロライブ】#ホロドリ」已結束，存檔長度 1:06:24",
-  "id": "CkLdQYJCPEU",
   "type": "ended"
  }
 ]
