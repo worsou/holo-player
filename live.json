@@ -34,7 +34,17 @@
    "title": "【 ＃朝ガオ vol.27】新年あけまして！おめでとうございます！【虎金妃笑虎】",
    "status": "upcoming",
    "start": "2027-01-02T00:00:00Z",
+   "topic": "morning",
    "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
+  },
+  {
+   "id": "fyOtmmuj7tU",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "upcoming",
+   "start": "2027-01-02T02:00:00Z",
+   "topic": "Detroit:_Become_Human",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
   },
   {
    "id": "bpWWpUb3PtM",
@@ -44,6 +54,22 @@
    "start": "2027-01-02T03:00:00Z",
    "topic": "singing",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "lE9SzeNx9Ro",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】アソビ★まわり隊！で大ブーム中！？ポカジャンで遊ぶよー！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "upcoming",
+   "start": "2027-01-02T03:00:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+    "hololive Dreams ホロライブドリームス"
+   ],
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
    "id": "r4PXwvUoXIc",
