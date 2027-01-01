@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "7pQV8213SLY",
+   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+   "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
+   "status": "live",
+   "start": "2027-01-01T03:15:00Z",
+   "topic": "Cooking_Stream",
+   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
+  },
+  {
    "id": "UqdnzH6ANg4",
    "ch": "ACHRORA - mekPark",
    "title": "【ホロドリ】謹賀新年！推しを迎えて最高の一年に！【#ひなみ通信】#由比河ひなみ",
@@ -23,15 +32,6 @@
    "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
-   "id": "j-9u-4EGz5M",
-   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "title": "【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
-   "status": "live",
-   "start": "2027-01-01T02:06:14Z",
-   "topic": "talk",
-   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
-  },
-  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -50,15 +50,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "7pQV8213SLY",
-   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-   "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
-   "status": "upcoming",
-   "start": "2027-01-01T03:15:00Z",
-   "topic": "Cooking_Stream",
-   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
-  },
   {
    "id": "uajO1oVjw4Q",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",

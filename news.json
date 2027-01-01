@@ -1,5 +1,21 @@
 [
  {
+  "date": "01/01 11:57",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」已結束，存檔長度 1:34:31",
+  "id": "j-9u-4EGz5M",
+  "type": "ended"
+ },
+ {
+  "date": "01/01 11:57",
+  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
+  "id": "7pQV8213SLY",
+  "type": "live"
+ },
+ {
   "date": "01/01 11:10",
   "ch": "ACHRORA - mekPark",
   "title": "預約新直播",
@@ -382,21 +398,5 @@
   "text": "直播開始：「【ホロ鉄千】Minecraftで鉄を1000個掘るのじゃ！！！【熱千めら/ホロライブ】」",
   "id": "bOU1ay_xOKg",
   "type": "live"
- },
- {
-  "date": "12/30 20:05",
-  "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【#ホロ鉄千】理系チーム、見参！！！！【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "C7qj32DDHZ8",
-  "type": "live"
- },
- {
-  "date": "12/30 19:15",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【Minecraft】ホロ鉄千にむけサバイバル思い出し1時間【水宮枢／ホロライブ】」已結束，存檔長度 1:12:11",
-  "id": "1IrQehBmQZI",
-  "type": "ended"
  }
 ]
