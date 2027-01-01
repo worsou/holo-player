@@ -1,15 +1,6 @@
 {
  "live": [
   {
-   "id": "hUkP_Yb0vIk",
-   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
-   "title": "【雑談】明けましておめでとう✨今年の抱負など！！【ホロライブ  響咲リオナ】",
-   "status": "live",
-   "start": "2027-01-01T08:00:21Z",
-   "topic": "talk",
-   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
-  },
-  {
    "id": "fvUgO4ZlgIw",
    "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
    "title": "2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
@@ -109,6 +100,31 @@
    "start": "2027-01-02T04:00:00Z",
    "topic": "watchalong",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "gJu0alweIbc",
+   "ch": "ACHRORA - mekPark",
+   "title": "【マイクラ】2027年未年🐏羊おみくじ装置を作りながら、あけおめ雑談🥠🎍【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
+   "status": "upcoming",
+   "start": "2027-01-02T07:00:00Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "esQ01EHngts",
+   "ch": "hololive FLOW GLOW",
+   "title": "【お年玉あり！？】巨大だるま落とし&福笑いで初笑いするぞぉぉぉ！！！🎍【#FG新春スペシャル】",
+   "status": "upcoming",
+   "start": "2027-01-02T09:00:00Z",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW",
+    "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+    "Su Ch. 水宮枢 - FLOW GLOW",
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+    "Niko Ch. 虎金妃笑虎 - FLOW GLOW"
+   ],
+   "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   },
   {
    "id": "XRJ-pUOo7gU",
