@@ -1,22 +1,13 @@
 {
  "live": [
   {
-   "id": "xO8ow0SbYiE",
-   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-   "title": "【雑談】明けましておめでとうございます🌟今年の目標　【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "id": "qpm_5yqP6og",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【雑談／freetalk】2027の目標決めるよ〜❕💙【水宮枢／ホロライブ】",
    "status": "live",
-   "start": "2027-01-01T11:59:12Z",
+   "start": "2027-01-01T13:30:17Z",
    "topic": "talk",
-   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
-  },
-  {
-   "id": "f5DUK-eiLXY",
-   "ch": "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-   "title": "【新年初ドパ】命懸けのスロットゲー「CloverPit」でお年玉稼ぐのじゃ！【ホロライブ/熱千めら】",
-   "status": "live",
-   "start": "2027-01-01T09:59:34Z",
-   "topic": "CloverPit",
-   "channel_id": "UC8eitCE9Z6EwUCs-VUi1blg"
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
    "id": "3KAQNVt6YIk",
@@ -37,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "qpm_5yqP6og",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【雑談／freetalk】2027の目標決めるよ〜❕💙【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2027-01-01T13:30:00Z",
-   "topic": "talk",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
   {
    "id": "LBhJTOYBIEc",
    "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
