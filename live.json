@@ -1,6 +1,28 @@
 {
  "live": [
   {
+   "id": "UqdnzH6ANg4",
+   "ch": "ACHRORA - mekPark",
+   "title": "【ホロドリ】謹賀新年！推しを迎えて最高の一年に！【#ひなみ通信】#由比河ひなみ",
+   "status": "live",
+   "start": "2027-01-01T03:05:55Z",
+   "topic": "hololive_Dreams",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "Wtue3tEwpIE",
+   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+   "title": "【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2027-01-01T02:59:09Z",
+   "collab": true,
+   "partners": [
+    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
+   ],
+   "topic": "hololive_Dreams",
+   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
+  },
+  {
    "id": "j-9u-4EGz5M",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
    "title": "【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
@@ -33,31 +55,9 @@
    "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
    "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
    "status": "upcoming",
-   "start": "2027-01-01T03:00:00Z",
+   "start": "2027-01-01T03:15:00Z",
    "topic": "Cooking_Stream",
    "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
-  },
-  {
-   "id": "UqdnzH6ANg4",
-   "ch": "ACHRORA - mekPark",
-   "title": "【ホロドリ】謹賀新年！推しを迎えて最高の一年に！【#ひなみ通信】#由比河ひなみ",
-   "status": "upcoming",
-   "start": "2027-01-01T03:00:00Z",
-   "topic": "hololive_Dreams",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "Wtue3tEwpIE",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2027-01-01T03:00:00Z",
-   "collab": true,
-   "partners": [
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
   },
   {
    "id": "uajO1oVjw4Q",
