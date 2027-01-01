@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 10:20",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
+  "id": "j-9u-4EGz5M",
+  "type": "live"
+ },
+ {
   "date": "01/01 04:51",
   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
   "title": "預約新直播",
@@ -389,14 +397,6 @@
   "title": "開播",
   "text": "直播開始：「【 #ホロドリ  】ポカじゃんで気持ちよくなりたいんです・・・【響咲リオナ/ホロライブ】#ホロドリ」",
   "id": "CkLdQYJCPEU",
-  "type": "live"
- },
- {
-  "date": "12/30 18:11",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【雑談/CHAT 】2026年いろいろあったぞい！！！振り返ろう！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
-  "id": "a_P_MhR5CEI",
   "type": "live"
  }
 ]
