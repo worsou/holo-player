@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "jecx-EoQOcc",
+   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
+   "title": "2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
+   "status": "live",
+   "start": "2027-01-01T06:03:16Z",
+   "topic": "Calligraphy",
+   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
+  },
+  {
    "id": "uajO1oVjw4Q",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
    "title": "【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
@@ -8,15 +17,6 @@
    "start": "2027-01-01T04:00:22Z",
    "topic": "Detroit:_Become_Human",
    "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
-  },
-  {
-   "id": "7pQV8213SLY",
-   "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-   "title": "【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】",
-   "status": "live",
-   "start": "2027-01-01T03:15:00Z",
-   "topic": "Cooking_Stream",
-   "channel_id": "UCGzTVXqMQHa4AgJVJIVvtDQ"
   },
   {
    "id": "UqdnzH6ANg4",
@@ -47,21 +47,21 @@
  ],
  "upcoming": [
   {
-   "id": "jecx-EoQOcc",
-   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-   "title": "2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】",
-   "status": "upcoming",
-   "start": "2027-01-01T06:00:00Z",
-   "topic": "Calligraphy",
-   "channel_id": "UCROQtXcp2loQEmvpe5rhJzQ"
-  },
-  {
    "id": "hUkP_Yb0vIk",
    "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
    "title": "【雑談】明けましておめでとう✨今年の抱負など！！【ホロライブ  響咲リオナ】",
    "status": "upcoming",
    "start": "2027-01-01T08:00:00Z",
    "topic": "talk",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
+   "id": "jaogYM2KlEI",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【新春歌枠】一発目から歌っていくぞおおお！【響咲リオナ/ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-01T10:00:00Z",
+   "topic": "singing",
    "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
