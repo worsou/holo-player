@@ -111,12 +111,12 @@
    "title": "【 #ホロドリ 】リオナと新年ゆるくほろどり【水宮枢／ホロライブ】",
    "status": "upcoming",
    "start": "2027-01-03T04:00:00Z",
-   "topic": "hololive_Dreams",
    "collab": true,
    "partners": [
     "Riona Ch. 響咲リオナ - FLOW GLOW",
     "hololive Dreams ホロライブドリームス"
    ],
+   "topic": "hololive_Dreams",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
@@ -134,12 +134,12 @@
    "title": "【ホロじゃん】リオナと新年一発目のガチャ並走【水宮枢／ホロライブ】",
    "status": "upcoming",
    "start": "2027-01-03T06:00:00Z",
-   "topic": "Mahjong",
    "collab": true,
    "partners": [
     "ホロライブ麻雀 -ホロじゃん-",
     "Riona Ch. 響咲リオナ - FLOW GLOW"
    ],
+   "topic": "Mahjong",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
