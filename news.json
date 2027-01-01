@@ -1,5 +1,37 @@
 [
  {
+  "date": "01/02 01:38",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/04 16:00 開始：「【ゼルダの伝説 時のオカリナ】人生初ゼルダ！リメイク版完全初見でいくよ〜【水宮枢／ホロライブ】」",
+  "id": "2sO2yBbL4jA",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 01:38",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/03 12:00 開始：「【 #ホロドリ 】リオナと新年ゆるくほろどり【水宮枢／ホロライブ】」",
+  "id": "kDlY8uUqp1Q",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 01:38",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/03 14:00 開始：「【ホロじゃん】リオナと新年一発目のガチャ並走【水宮枢／ホロライブ】」",
+  "id": "ZpsPN7W3ZcI",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 01:38",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/02 13:00 開始：「【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】」",
+  "id": "BpA7JrTxURg",
+  "type": "upcoming"
+ },
+ {
   "date": "01/02 00:29",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -366,37 +398,5 @@
   "text": "直播開始：「【雑談＆同時視聴】COUNTDOWN LIVE 2026▷2027【水宮枢／ホロライブ】」",
   "id": "GU3JfKFs9JU",
   "type": "live"
- },
- {
-  "date": "12/31 21:46",
-  "ch": "ACHRORA - mekPark",
-  "title": "開播",
-  "text": "直播開始：「【同時視聴】hololive production COUNTDOWN LIVE 2026▷2027 みんなで盛り上がるぞ～！🐳🐣【#holocountdown2026】#ACHRORA」",
-  "id": "eJltwHcpeJs",
-  "type": "live"
- },
- {
-  "date": "12/31 18:15",
-  "ch": "ACHRORA - mekPark",
-  "title": "直播結束，存檔上架",
-  "text": "「【スーパーマリオブラザーズ】8-4クリアするまで終われない耐久👊‼️りらひな協力リベンジ🍄🔥【コラボ配信】 #琉海垣りらら #由比河ひなみ #ACHRORA」已結束，存檔長度 5:04:26",
-  "id": "EDsQvNg8oEE",
-  "type": "ended"
- },
- {
-  "date": "12/31 18:15",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 12/31 21:15 開始：「【同時視聴】hololive production COUNTDOWN LIVE 2026▷2027 みんなで盛り上がるぞ～！🐳🐣【#holocountdown2026】#ACHRORA」",
-  "id": "eJltwHcpeJs",
-  "type": "upcoming"
- },
- {
-  "date": "12/31 18:15",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 01/01 18:00 開始：「【桃太郎電鉄2】新春あくろら桃鉄🍑🚃2027年ACHRORA始めはコチラ‼️🎍✨【#あくろら桃鉄】#ACHRORA #ACHRORAコラボ」",
-  "id": "eA89YbU78Xs",
-  "type": "upcoming"
  }
 ]

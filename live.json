@@ -55,8 +55,8 @@
    "collab": true,
    "partners": [
     "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
     "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
+    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
     "hololive Dreams ホロライブドリームス"
    ],
    "topic": "hololive_Dreams",
@@ -70,6 +70,15 @@
    "start": "2027-01-02T04:00:00Z",
    "topic": "watchalong",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "BpA7JrTxURg",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-02T05:00:00Z",
+   "topic": "clubhouse51",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
    "id": "gJu0alweIbc",
@@ -97,6 +106,20 @@
    "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
   },
   {
+   "id": "kDlY8uUqp1Q",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【 #ホロドリ 】リオナと新年ゆるくほろどり【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-03T04:00:00Z",
+   "topic": "hololive_Dreams",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW",
+    "hololive Dreams ホロライブドリームス"
+   ],
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
    "id": "ilpj-6yYgsI",
    "ch": "ACHRORA - mekPark",
    "title": "【初心者ソロARK】#9　多分最終回・・・！準備をしてからいざブルードマザー討伐へ！？  【目指せブルードマザー討伐】　#墨汐さやな ＃さやな時間 #ACHRORA ＃ASA",
@@ -104,6 +127,29 @@
    "start": "2027-01-03T04:00:00Z",
    "topic": "ark",
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
+   "id": "ZpsPN7W3ZcI",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【ホロじゃん】リオナと新年一発目のガチャ並走【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-03T06:00:00Z",
+   "topic": "Mahjong",
+   "collab": true,
+   "partners": [
+    "ホロライブ麻雀 -ホロじゃん-",
+    "Riona Ch. 響咲リオナ - FLOW GLOW"
+   ],
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "2sO2yBbL4jA",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【ゼルダの伝説 時のオカリナ】人生初ゼルダ！リメイク版完全初見でいくよ〜【水宮枢／ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-04T08:00:00Z",
+   "topic": "zelda",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
   },
   {
    "id": "XRJ-pUOo7gU",
