@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/01 19:52",
+  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【新春歌枠】一発目から歌っていくぞおおお！【響咲リオナ/ホロライブ】」已結束，存檔長度 1:40:33",
+  "id": "jaogYM2KlEI",
+  "type": "ended"
+ },
+ {
   "date": "01/01 19:03",
   "ch": "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
   "title": "直播結束，存檔上架",
@@ -389,14 +397,6 @@
   "title": "開播",
   "text": "直播開始：「【定期配信＃55】木曜のお昼の１２時はリオナとランチ❤【ホロライブ  響咲リオナ】#リオナとランチ」",
   "id": "tIQkFZtcnd4",
-  "type": "live"
- },
- {
-  "date": "12/31 09:53",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【EN】LET ME SHOW YOU HOW MUCH BETTER I GOT!!!   | Deadlock【Hyakuto Kyoko/Hololive】」",
-  "id": "HZEoqpi2PMM",
   "type": "live"
  }
 ]
