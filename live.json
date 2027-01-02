@@ -1,6 +1,22 @@
 {
  "live": [
   {
+   "id": "esQ01EHngts",
+   "ch": "hololive FLOW GLOW",
+   "title": "【お年玉あり！？】巨大だるま落とし&福笑いで初笑いするぞぉぉぉ！！！🎍【#FG新春スペシャル】",
+   "status": "live",
+   "start": "2027-01-02T09:00:10Z",
+   "collab": true,
+   "partners": [
+    "Riona Ch. 響咲リオナ - FLOW GLOW",
+    "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
+    "Su Ch. 水宮枢 - FLOW GLOW",
+    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+    "Niko Ch. 虎金妃笑虎 - FLOW GLOW"
+   ],
+   "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
+  },
+  {
    "id": "gJu0alweIbc",
    "ch": "ACHRORA - mekPark",
    "title": "【マイクラ】2027年未年🐏羊おみくじ装置を作りながら、あけおめ雑談🥠🎍【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
@@ -28,22 +44,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "esQ01EHngts",
-   "ch": "hololive FLOW GLOW",
-   "title": "【お年玉あり！？】巨大だるま落とし&福笑いで初笑いするぞぉぉぉ！！！🎍【#FG新春スペシャル】",
-   "status": "upcoming",
-   "start": "2027-01-02T09:00:00Z",
-   "collab": true,
-   "partners": [
-    "Riona Ch. 響咲リオナ - FLOW GLOW",
-    "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-    "Su Ch. 水宮枢 - FLOW GLOW",
-    "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-    "Niko Ch. 虎金妃笑虎 - FLOW GLOW"
-   ],
-   "channel_id": "UCu2n3qHuOuQIygREMnWeQWg"
-  },
   {
    "id": "kDlY8uUqp1Q",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",

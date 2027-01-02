@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/02 17:04",
+  "ch": "hololive FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【お年玉あり！？】巨大だるま落とし&福笑いで初笑いするぞぉぉぉ！！！🎍【#FG新春スペシャル】」",
+  "id": "esQ01EHngts",
+  "type": "live"
+ },
+ {
   "date": "01/02 15:40",
   "ch": "ACHRORA - mekPark",
   "title": "開播",
@@ -390,13 +398,5 @@
   "text": "直播開始：「【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
   "id": "7pQV8213SLY",
   "type": "live"
- },
- {
-  "date": "01/01 11:10",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 02/02 11:00 開始：「【弾き語り歌枠】あけおめ！まったり弾き語りで歌い初め♪【#ひなみ通信】#由比河ひなみ　#ACHRORA」",
-  "id": "bpWWpUb3PtM",
-  "type": "upcoming"
  }
 ]
