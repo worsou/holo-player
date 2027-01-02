@@ -711,8 +711,8 @@ let libDay = '';   // 資料庫目前看的日期（YYYYMMDD），空字串＝�
 const TZ = 'Asia/Taipei';
 const VIEWS = ['home', 'members', 'recent', 'music', 'favorites', 'library', 'history'];
 const NAV = [['home', '今日直播', 'home'], ['members', '成員', 'users'], ['recent', '近期直播', 'cal'], ['music', '音樂', 'music'], ['library', '資料庫', 'lib']];
-/* 音樂：只列有曲目的影片（songs＝Holodex 標記的曲目數，由更新腳本寫入） */
-const hasSongs = v => v.songs > 0;
+/* 音樂：有曲目的影片（songs＝Holodex 標記的曲目數，由更新腳本寫入），或主題是 Original_Song */
+const hasSongs = v => v.songs > 0 || /^original_song$/i.test(v.topic || '');
 let liveList = [], liveStamp = 0, liveMsg = '', newsList = [], avatars = {};
 let curId = null, player = null, apiReady = false, pending = null, outOfView = false, started = false;
 
@@ -1173,7 +1173,7 @@ function render(){
     for (const v of liveList) map.set(v.id, { ...map.get(v.id), ...v });
     const M = [...map.values()].filter(hasSongs).sort((x, y) => timeOf(y) - timeOf(x));
     const sc = pagedSec('music', '音樂', M, streamsLoaded ? '還沒有曲目資料' : '讀取中…', musicPage, n => musicPage = n);
-    sc.querySelector('h2').after(el('div', 'subnote', '有曲目的影片（Holodex 標記）'));
+    sc.querySelector('h2').after(el('div', 'subnote', '有曲目的影片（Holodex 標記）與原創曲'));
     root.append(sc);
   } else if (page === 'favorites'){
     const a = favs.map(byId).filter(Boolean);
@@ -1815,7 +1815,7 @@ function tapFx(d, e){   // 點擊特效：水波紋＋亮框
   d.append(w); d.classList.add('hit'); setTimeout(() => { w.remove(); d.classList.remove('hit') }, 500);
 }
 /* 留言裡的 YouTube 表情是圖片網址（後面可能多帶一個冒號），換成小圖 */
-const EMO_RE = /(?::[A-Za-z_][\w\-]*:[ \t]?)?(https:\/\/yt\d\.(?:ggpht|googleusercontent)\.com\/[\w\-\/=.]+)(?:[ \t]?:(?:[A-Za-z_][\w\-]*:|(?![\w])))?/g;   // 圖片網址前後的 :代碼: 一起吃掉
+const EMO_RE = /(?::[^\s:\/]+:[ \t]?)?(https:\/\/yt\d\.(?:ggpht|googleusercontent)\.com\/[\w\-\/=.]+)(?:[ \t]?:(?![^\s:\/]+:[ \t]?https)(?:[A-Za-z_][\w\-]*:|(?![\w])))?/g;   // 圖片網址前後的 :代碼: 一起吃掉
 const emoUrls = t => [...String(t || '').matchAll(EMO_RE)].map(m => m[1]);
 function richText(node, text, urls){   // urls：譯文的網址可能被翻譯模型抄錯，數量相同時依序改用原文的
   const parts = String(text || '').split(EMO_RE), same = urls && urls.length === (parts.length - 1) / 2;
