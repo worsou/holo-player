@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "LBhJTOYBIEc",
+   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+   "title": "【 ＃朝ガオ vol.27】新年あけまして！おめでとうございます！【虎金妃笑虎】",
+   "status": "live",
+   "start": "2027-01-02T00:00:44Z",
+   "topic": "morning",
+   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "LBhJTOYBIEc",
-   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
-   "title": "【 ＃朝ガオ vol.27】新年あけまして！おめでとうございます！【虎金妃笑虎】",
-   "status": "upcoming",
-   "start": "2027-01-02T00:00:00Z",
-   "topic": "morning",
-   "channel_id": "UCuI_opAVX6qbxZY-a-AxFuQ"
-  },
   {
    "id": "fyOtmmuj7tU",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",

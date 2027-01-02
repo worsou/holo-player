@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/02 09:00",
+  "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【 ＃朝ガオ vol.27】新年あけまして！おめでとうございます！【虎金妃笑虎】」",
+  "id": "LBhJTOYBIEc",
+  "type": "live"
+ },
+ {
   "date": "01/02 01:38",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "預約新直播",
@@ -390,13 +398,5 @@
   "text": "「【同時視聴】hololive production COUNTDOWN LIVE 2026▷2027 みんなで盛り上がるぞ～！🐳🐣【#holocountdown2026】#ACHRORA」已結束，存檔長度 2:11:46",
   "id": "eJltwHcpeJs",
   "type": "ended"
- },
- {
-  "date": "12/31 21:46",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【雑談＆同時視聴】COUNTDOWN LIVE 2026▷2027【水宮枢／ホロライブ】」",
-  "id": "GU3JfKFs9JU",
-  "type": "live"
  }
 ]
