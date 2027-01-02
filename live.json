@@ -1,15 +1,6 @@
 {
  "live": [
   {
-   "id": "gJu0alweIbc",
-   "ch": "ACHRORA - mekPark",
-   "title": "【マイクラ】2027年未年🐏羊おみくじ装置を作りながら、あけおめ雑談🥠🎍【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
-   "status": "live",
-   "start": "2027-01-02T07:00:06Z",
-   "topic": "minecraft",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -44,7 +35,6 @@
    "title": "【R.E.P.O.】新年初R.E.P.O.！！楽しむぞ～！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
    "status": "upcoming",
    "start": "2027-01-02T13:30:00Z",
-   "topic": "R.E.P.O.",
    "collab": true,
    "partners": [
     "フブキCh。白上フブキ",
@@ -53,6 +43,7 @@
     "Watame Ch. 角巻わため",
     "Towa Ch. 常闇トワ"
    ],
+   "topic": "R.E.P.O.",
    "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
   },
   {
@@ -83,11 +74,11 @@
    "title": "【ホロじゃん】すちゃと初のガチャ並走✨【ホロライブ  響咲リオナ】",
    "status": "upcoming",
    "start": "2027-01-03T06:00:00Z",
-   "topic": "Mahjong",
    "collab": true,
    "partners": [
     "Su Ch. 水宮枢 - FLOW GLOW"
    ],
+   "topic": "Mahjong",
    "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
   },
   {
