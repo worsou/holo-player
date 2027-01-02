@@ -1,30 +1,6 @@
 {
  "live": [
   {
-   "id": "bpWWpUb3PtM",
-   "ch": "ACHRORA - mekPark",
-   "title": "【弾き語り歌枠】あけおめ！まったり弾き語りで歌い初め♪【#ひなみ通信】#由比河ひなみ　#ACHRORA",
-   "status": "live",
-   "start": "2027-01-02T03:00:11Z",
-   "topic": "singing",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
-  {
-   "id": "lE9SzeNx9Ro",
-   "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-   "title": "【#ホロドリ】アソビ★まわり隊！で大ブーム中！？ポカジャンで遊ぶよー！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】",
-   "status": "live",
-   "start": "2027-01-02T02:59:18Z",
-   "collab": true,
-   "partners": [
-    "Sopia Ch. 宙科そぴあ ‐ アソビ★まわり隊!",
-    "Mela Ch. 熱千めら‐ アソビ★まわり隊!",
-    "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!"
-   ],
-   "topic": "hololive_Dreams",
-   "channel_id": "UCSjQDxud2HkAO2DVD3lwxmw"
-  },
-  {
    "id": "fyOtmmuj7tU",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
    "title": "【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",

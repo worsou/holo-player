@@ -1,5 +1,21 @@
 [
  {
+  "date": "01/02 12:43",
+  "ch": "ACHRORA - mekPark",
+  "title": "直播結束，存檔上架",
+  "text": "「【弾き語り歌枠】あけおめ！まったり弾き語りで歌い初め♪【#ひなみ通信】#由比河ひなみ　#ACHRORA」已結束，存檔長度 1:10:53",
+  "id": "bpWWpUb3PtM",
+  "type": "ended"
+ },
+ {
+  "date": "01/02 12:43",
+  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
+  "title": "直播結束，存檔上架",
+  "text": "「【#ホロドリ】アソビ★まわり隊！で大ブーム中！？ポカジャンで遊ぶよー！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 1:11:59",
+  "id": "lE9SzeNx9Ro",
+  "type": "ended"
+ },
+ {
   "date": "01/02 11:16",
   "ch": "ACHRORA - mekPark",
   "title": "開播",
@@ -381,22 +397,6 @@
   "title": "預約新直播",
   "text": "預計 01/01 10:00 開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
   "id": "j-9u-4EGz5M",
-  "type": "upcoming"
- },
- {
-  "date": "01/01 04:51",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 01/01 12:00 開始：「【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
-  "id": "uajO1oVjw4Q",
-  "type": "upcoming"
- },
- {
-  "date": "01/01 04:51",
-  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 01/01 11:00 開始：「【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
-  "id": "7pQV8213SLY",
   "type": "upcoming"
  }
 ]
