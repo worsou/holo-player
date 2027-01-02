@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "gJu0alweIbc",
+   "ch": "ACHRORA - mekPark",
+   "title": "【マイクラ】2027年未年🐏羊おみくじ装置を作りながら、あけおめ雑談🥠🎍【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
+   "status": "live",
+   "start": "2027-01-02T07:00:06Z",
+   "topic": "minecraft",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "gJu0alweIbc",
-   "ch": "ACHRORA - mekPark",
-   "title": "【マイクラ】2027年未年🐏羊おみくじ装置を作りながら、あけおめ雑談🥠🎍【#琉海垣りらら #りららだいびんぐ#ACHRORA】",
-   "status": "upcoming",
-   "start": "2027-01-02T07:00:00Z",
-   "topic": "minecraft",
-   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
-  },
   {
    "id": "esQ01EHngts",
    "ch": "hololive FLOW GLOW",
