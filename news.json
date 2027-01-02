@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/02 17:38",
+  "ch": "hololive FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【お年玉あり！？】巨大だるま落とし&福笑いで初笑いするぞぉぉぉ！！！🎍【#FG新春スペシャル】」已結束，存檔長度 30:35",
+  "id": "esQ01EHngts",
+  "type": "ended"
+ },
+ {
   "date": "01/02 17:04",
   "ch": "hololive FLOW GLOW",
   "title": "開播",
@@ -390,13 +398,5 @@
   "text": "「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」已結束，存檔長度 1:34:31",
   "id": "j-9u-4EGz5M",
   "type": "ended"
- },
- {
-  "date": "01/01 11:57",
-  "ch": "Vivi Ch. 綺々羅々ヴィヴィ - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【カメラ有】料理する！！オムライスリベンジ！！【#綺々羅々ヴィヴィ #hololive  #FLOWGLOW】」",
-  "id": "7pQV8213SLY",
-  "type": "live"
  }
 ]
