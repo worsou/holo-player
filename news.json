@@ -1,5 +1,21 @@
 [
  {
+  "date": "01/02 14:54",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】」已結束，存檔長度 1:44:32",
+  "id": "BpA7JrTxURg",
+  "type": "ended"
+ },
+ {
+  "date": "01/02 14:54",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "直播結束，存檔上架",
+  "text": "「【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】」已結束，存檔長度 4:51:11",
+  "id": "fyOtmmuj7tU",
+  "type": "ended"
+ },
+ {
   "date": "01/02 13:25",
   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
   "title": "開播",
@@ -381,22 +397,6 @@
   "title": "開播",
   "text": "直播開始：「【ホロドリ】謹賀新年！推しを迎えて最高の一年に！【#ひなみ通信】#由比河ひなみ」",
   "id": "UqdnzH6ANg4",
-  "type": "live"
- },
- {
-  "date": "01/01 11:09",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "開播",
-  "text": "直播開始：「【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
-  "id": "Wtue3tEwpIE",
-  "type": "live"
- },
- {
-  "date": "01/01 10:20",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
-  "id": "j-9u-4EGz5M",
   "type": "live"
  }
 ]
