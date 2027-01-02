@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "BpA7JrTxURg",
+   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+   "title": "【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】",
+   "status": "live",
+   "start": "2027-01-02T05:00:21Z",
+   "topic": "clubhouse51",
+   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
    "id": "fyOtmmuj7tU",
    "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
    "title": "【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
@@ -28,15 +37,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "BpA7JrTxURg",
-   "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-   "title": "【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】",
-   "status": "upcoming",
-   "start": "2027-01-02T05:00:00Z",
-   "topic": "clubhouse51",
-   "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
-  },
   {
    "id": "gJu0alweIbc",
    "ch": "ACHRORA - mekPark",

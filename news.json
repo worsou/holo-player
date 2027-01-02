@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/02 13:25",
+  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【アソビ大全】1回は勝ちたい…👊【水宮枢／ホロライブ】」",
+  "id": "BpA7JrTxURg",
+  "type": "live"
+ },
+ {
   "date": "01/02 12:43",
   "ch": "ACHRORA - mekPark",
   "title": "直播結束，存檔上架",
@@ -390,13 +398,5 @@
   "text": "直播開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
   "id": "j-9u-4EGz5M",
   "type": "live"
- },
- {
-  "date": "01/01 04:51",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "預約新直播",
-  "text": "預計 01/01 10:00 開始：「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
-  "id": "j-9u-4EGz5M",
-  "type": "upcoming"
  }
 ]
