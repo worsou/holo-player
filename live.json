@@ -29,6 +29,33 @@
  ],
  "upcoming": [
   {
+   "id": "EK3VViZP3EM",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【メンバーシップ限定】年賀状サイン会🖊【響咲リオナ/ホロライブ】",
+   "status": "upcoming",
+   "start": "2027-01-02T13:00:00Z",
+   "member": true,
+   "topic": "membersonly",
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
+   "id": "gqm6IOKPFPQ",
+   "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+   "title": "【R.E.P.O.】新年初R.E.P.O.！！楽しむぞ～！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中",
+   "status": "upcoming",
+   "start": "2027-01-02T13:30:00Z",
+   "topic": "R.E.P.O.",
+   "collab": true,
+   "partners": [
+    "フブキCh。白上フブキ",
+    "Flare Ch. 不知火フレア",
+    "Polka Ch. 尾丸ポルカ",
+    "Watame Ch. 角巻わため",
+    "Towa Ch. 常闇トワ"
+   ],
+   "channel_id": "UCy9mgxB8pn2C4aNK_MPthDQ"
+  },
+  {
    "id": "kDlY8uUqp1Q",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
    "title": "【 #ホロドリ 】リオナと新年ゆるくほろどり【水宮枢／ホロライブ】",
@@ -51,6 +78,19 @@
    "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
+   "id": "u2SGqTpKI5Y",
+   "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+   "title": "【ホロじゃん】すちゃと初のガチャ並走✨【ホロライブ  響咲リオナ】",
+   "status": "upcoming",
+   "start": "2027-01-03T06:00:00Z",
+   "topic": "Mahjong",
+   "collab": true,
+   "partners": [
+    "Su Ch. 水宮枢 - FLOW GLOW"
+   ],
+   "channel_id": "UC9LSiN9hXI55svYEBrrK-tw"
+  },
+  {
    "id": "ZpsPN7W3ZcI",
    "ch": "Su Ch. 水宮枢 - FLOW GLOW",
    "title": "【ホロじゃん】リオナと新年一発目のガチャ並走【水宮枢／ホロライブ】",
@@ -71,6 +111,14 @@
    "start": "2027-01-04T08:00:00Z",
    "topic": "zelda",
    "channel_id": "UCjk2nKmHzgH5Xy-C5qYRd5A"
+  },
+  {
+   "id": "95eBn2NglRc",
+   "ch": "ACHRORA - mekPark",
+   "title": "【待機所】1月7日に会おうねっ（◜~◝⸝⸝）【#ひなみ通信】#由比河ひなみ #ACHRORA",
+   "status": "upcoming",
+   "start": "2027-01-07T14:00:00Z",
+   "channel_id": "UChpRPsAeSZn5DistGacR3iA"
   },
   {
    "id": "XRJ-pUOo7gU",

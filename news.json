@@ -1,5 +1,37 @@
 [
  {
+  "date": "01/02 18:21",
+  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/03 14:00 開始：「【ホロじゃん】すちゃと初のガチャ並走✨【ホロライブ  響咲リオナ】」",
+  "id": "u2SGqTpKI5Y",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 18:21",
+  "ch": "Riona Ch. 響咲リオナ - FLOW GLOW",
+  "title": "預約新直播",
+  "text": "預計 01/02 21:00 開始：「【メンバーシップ限定】年賀状サイン会🖊【響咲リオナ/ホロライブ】」",
+  "id": "EK3VViZP3EM",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 18:21",
+  "ch": "ACHRORA - mekPark",
+  "title": "預約新直播",
+  "text": "預計 01/07 22:00 開始：「【待機所】1月7日に会おうねっ（◜~◝⸝⸝）【#ひなみ通信】#由比河ひなみ #ACHRORA」",
+  "id": "95eBn2NglRc",
+  "type": "upcoming"
+ },
+ {
+  "date": "01/02 18:21",
+  "ch": "Tsuzuri Ch. 鈴鳴つづり ‐ アソビ★まわり隊!",
+  "title": "預約新直播",
+  "text": "預計 01/02 21:30 開始：「【R.E.P.O.】新年初R.E.P.O.！！楽しむぞ～！！【鈴鳴つづり/ホロライブ/アソビ★まわり隊！】 #ホロライブ #アソビまわり隊  #つづり配達中」",
+  "id": "gqm6IOKPFPQ",
+  "type": "upcoming"
+ },
+ {
   "date": "01/02 17:38",
   "ch": "hololive FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -366,37 +398,5 @@
   "text": "預計 01/01 14:00 開始：「2027年 書き初め配信【宙科そぴあ/ホロライブ/アソビ★まわり隊！】」",
   "id": "jecx-EoQOcc",
   "type": "upcoming"
- },
- {
-  "date": "01/01 12:51",
-  "ch": "Kyoko Ch. 百灯キョーコ ‐ アソビ★まわり隊!",
-  "title": "直播結束，存檔上架",
-  "text": "「【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」已結束，存檔長度 1:13:34",
-  "id": "Wtue3tEwpIE",
-  "type": "ended"
- },
- {
-  "date": "01/01 12:05",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "開播",
-  "text": "直播開始：「【Detroit: Become Human 】新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
-  "id": "uajO1oVjw4Q",
-  "type": "live"
- },
- {
-  "date": "01/01 12:05",
-  "ch": "ACHRORA - mekPark",
-  "title": "預約新直播",
-  "text": "預計 01/02 12:00 開始：「【 同時視聴 】あけおめ～🥳ドラゴンボールZ 神と神　一緒に見よ～🖤　#墨汐さやな ＃さやな時間　#ACHRORA」",
-  "id": "r4PXwvUoXIc",
-  "type": "upcoming"
- },
- {
-  "date": "01/01 11:57",
-  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【雑談/CHAT 】2027！あけましておめでとう！！！！！！！！！【#輪堂千速 / #hololive #FLOWGLOW 】」已結束，存檔長度 1:34:31",
-  "id": "j-9u-4EGz5M",
-  "type": "ended"
  }
 ]
