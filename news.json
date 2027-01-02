@@ -1,5 +1,13 @@
 [
  {
+  "date": "01/02 10:31",
+  "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+  "title": "開播",
+  "text": "直播開始：「【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】」",
+  "id": "fyOtmmuj7tU",
+  "type": "live"
+ },
+ {
   "date": "01/02 09:52",
   "ch": "Niko Ch. 虎金妃笑虎 - FLOW GLOW",
   "title": "直播結束，存檔上架",
@@ -390,13 +398,5 @@
   "text": "預計 01/01 11:00 開始：「【#ホロドリ】デカマンダーであけおめポカジャン！！【百灯キョーコ/ホロライブ/アソビ★まわり隊！】」",
   "id": "Wtue3tEwpIE",
   "type": "upcoming"
- },
- {
-  "date": "01/01 00:54",
-  "ch": "Su Ch. 水宮枢 - FLOW GLOW",
-  "title": "直播結束，存檔上架",
-  "text": "「【雑談＆同時視聴】COUNTDOWN LIVE 2026▷2027【水宮枢／ホロライブ】」已結束，存檔長度 3:18:41",
-  "id": "GU3JfKFs9JU",
-  "type": "ended"
  }
 ]

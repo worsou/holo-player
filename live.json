@@ -1,6 +1,15 @@
 {
  "live": [
   {
+   "id": "fyOtmmuj7tU",
+   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
+   "title": "【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
+   "status": "live",
+   "start": "2027-01-02T02:01:41Z",
+   "topic": "Detroit:_Become_Human",
+   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
+  },
+  {
    "id": "3KAQNVt6YIk",
    "ch": "hololive FLOW GLOW",
    "title": "FLOW GLOW Station 2.0",
@@ -19,15 +28,6 @@
   }
  ],
  "upcoming": [
-  {
-   "id": "fyOtmmuj7tU",
-   "ch": "Chihaya Ch. 輪堂 千速 - FLOW GLOW",
-   "title": "【Detroit: Become Human #2　新年1発目はデトロイト！！！！選択するぞ！！！【#輪堂千速 / #hololive #FLOWGLOW 】",
-   "status": "upcoming",
-   "start": "2027-01-02T02:00:00Z",
-   "topic": "Detroit:_Become_Human",
-   "channel_id": "UCKMWFR6lAstLa7Vbf5dH7ig"
-  },
   {
    "id": "bpWWpUb3PtM",
    "ch": "ACHRORA - mekPark",
